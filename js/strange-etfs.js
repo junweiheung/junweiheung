@@ -175,10 +175,10 @@ const niceTicks = (lo, hi, n = 4) => {
   const s = document.getElementById('vixSvg'); if (!s) return;
   if (NARROW) s.setAttribute('viewBox', '0 0 680 300');
   const L = NARROW ? 80 : 62, R = NARROW ? 520 : 540, T = 16, B = NARROW ? 262 : 228, N = 24, SPIKE = 18, JUMP = 1.15;
-  let shock = 0, ch = null;
+  let shock = 0, ch = null, animId = 0, playT = N;
   const lines = [['Long volatility (like VXX)', '#2f5f9e'], ['Short volatility (like XIV)', '#b06a1d']].map(([n, col]) => ({ col, p: mk('path', { fill: 'none', stroke: col, 'stroke-width': 3 }, s), t: say(s, 0, 0, '', { 'font-size': 11.5 * FS, 'font-weight': 700, fill: col }) }));
   const dead = say(s, 0, 0, '', { 'font-size': 12 * FS, 'font-weight': 800, fill: RED });
-  function draw() {
+  function draw(limit = N) {
     const c = val('vixC') / 100; setT('vixCV', (c * 100) + '%');
     const roll = c / (1 + c), lo = [100], sh = [100];
     for (let t = 1; t <= N; t++) {
@@ -191,12 +191,15 @@ const niceTicks = (lo, hi, n = 4) => {
     if (ch) ch.g.remove();
     ch = lineChart(s, { L, R, T, B, xMax: N, yMin: 0, yMax: hi, xTicks: [0, 6, 12, 18, 24], yTicks: niceTicks(0, hi), xFmt: (t) => t ? 'mo ' + t : 'start', yFmt: (v) => '$' + Math.round(v) });
     s.insertBefore(ch.g, s.firstChild);
+    const kMax = Math.max(0, Math.min(N, Math.round(limit)));
     [lo, sh].forEach((arr, k) => {
-      lines[k].p.setAttribute('d', 'M' + arr.map((v, i) => ch.X(i) + ' ' + ch.Y(v)).join(' L'));
-      lines[k].t.setAttribute('x', R + 6); lines[k].t.setAttribute('y', ch.Y(arr[N]) + 4 + (k && Math.abs(ch.Y(lo[N]) - ch.Y(arr[N])) < 16 * FS ? 16 * FS : 0));
-      lines[k].t.textContent = '$' + arr[N].toFixed(0) + (NARROW ? '' : k ? ' short vol' : ' long vol');
+      const sub = arr.slice(0, kMax + 1);
+      lines[k].p.setAttribute('d', 'M' + sub.map((v, i) => ch.X(i) + ' ' + ch.Y(v)).join(' L'));
+      lines[k].t.setAttribute('x', (kMax === N ? R : ch.X(kMax)) + 6);
+      lines[k].t.setAttribute('y', ch.Y(arr[kMax]) + 4 + (k && Math.abs(ch.Y(lo[kMax]) - ch.Y(arr[kMax])) < 16 * FS ? 16 * FS : 0));
+      lines[k].t.textContent = '$' + arr[kMax].toFixed(0) + (NARROW ? '' : k ? ' short vol' : ' long vol');
     });
-    dead.textContent = shock ? 'terminated' : '';
+    dead.textContent = shock && kMax >= SPIKE ? 'terminated' : '';
     dead.setAttribute('x', ch.X(SPIKE) + 6); dead.setAttribute('y', ch.Y(0) - 8);
     document.getElementById('vixWhy').textContent = c === 0
       ? 'With no contango, rolling costs nothing and both funds stay at $100 while the VIX is flat.'
@@ -204,6 +207,145 @@ const niceTicks = (lo, hi, n = 4) => {
         ? `For 17 months the short-volatility fund grows steadily, to $${sh[SPIKE - 1].toFixed(0)}, while the long fund bleeds to $${lo[SPIKE - 1].toFixed(0)}. Then one day of panic: the futures jump 115%, the long fund more than doubles, and the short fund, which owes the inverse of a 115% rise, is wiped out. That's what happened to XIV.`
         : `Rolling futures ${c * 100}% above today's level each month costs the long fund about ${(roll * 100).toFixed(1)}% a month, leaving $${lo[N].toFixed(0)} after two years though the VIX never moved. The fund betting against volatility collects that cost and grows to $${sh[N].toFixed(0)}, for as long as nothing goes wrong.`;
   }
-  seg('vixShock', (v) => { shock = +v; draw(); });
-  bind(['vixC'], draw); draw();
+  const playBtn = document.getElementById('vixPlay');
+  if (playBtn) playBtn.addEventListener('click', () => {
+    if (reduced) { draw(N); return; }
+    cancelAnimationFrame(animId);
+    playT = 0;
+    const t0 = performance.now(), dur = 2200;
+    const tick = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      playT = p * N;
+      draw(playT);
+      if (p < 1) animId = requestAnimationFrame(tick);
+    };
+    animId = requestAnimationFrame(tick);
+  });
+  seg('vixShock', (v) => { shock = +v; cancelAnimationFrame(animId); draw(N); });
+  bind(['vixC'], () => { cancelAnimationFrame(animId); draw(N); });
+  draw(N);
+})();
+
+/* ---------------- Interactive ETF Field Guide ---------------- */
+(function () {
+  const pills = document.getElementById('dirPills'), grid = document.getElementById('dirGrid');
+  if (!pills || !grid) return;
+  const ETFS = [
+    { tk: 'VOO', name: 'Vanguard S&P 500 ETF', fee: '0.03%', cat: 'bench', desc: 'Owns the 500 largest US stocks. The cheap yardstick everything else on this page is measured against.', tag: 'US-domiciled · Benchmark' },
+    { tk: 'VWRA', name: 'Vanguard FTSE All-World UCITS', fee: '0.14%', cat: 'bench', desc: 'Roughly 4,000 global stocks, accumulating dividends in Ireland (15% US dividend tax vs 30%).', tag: 'Irish-domiciled' },
+    { tk: 'NANC', name: 'Unusual Whales Democratic ETF', fee: '0.74%', cat: 'pol', desc: 'Copies disclosed stock purchases of Democratic members of Congress and their spouses.', tag: '45-day disclosure lag' },
+    { tk: 'GOP', name: 'Unusual Whales Republican ETF', fee: '0.74%', cat: 'pol', desc: 'Copies disclosed trades of Republican lawmakers (formerly ticker KRUZ).', tag: '45-day disclosure lag' },
+    { tk: 'DEMZ', name: 'Democratic Large Cap Core ETF', fee: '0.45%', cat: 'pol', desc: 'Holds large US companies whose employees donate predominantly to Democrats.', tag: 'Values-screened' },
+    { tk: 'SARK', name: 'Tradr 1X Short Innovation Daily', fee: '0.75%', cat: 'inv', desc: 'Delivers the daily opposite of Cathie Wood’s ARKK using swaps. Up >110% in year one.', tag: 'Daily reset' },
+    { tk: 'SJIM', name: 'Inverse Cramer Tracker ETF', fee: '1.20%', cat: 'inv', desc: 'Bet against TV host Jim Cramer’s stock picks. Lost ~15% and closed after 11 months.', tag: 'Closed Feb 2024', dead: true },
+    { tk: 'TQQQ', name: 'ProShares UltraPro QQQ (3×)', fee: '~0.88%', cat: 'inv', desc: 'Targets 3× the daily return of the Nasdaq-100. Huge gains in trends; brutal decay in chop.', tag: '3× daily leverage' },
+    { tk: 'NVDL', name: 'GraniteShares 2× Long NVDA Daily', fee: '~1.15%', cat: 'inv', desc: 'Wraps a single company—Nvidia—with 2× daily leverage via swaps.', tag: 'Single-stock 2×' },
+    { tk: 'JEPI', name: 'JPMorgan Equity Premium Income', fee: '0.35%', cat: 'inc', desc: 'Holds defensive US stocks and sells call options via ELNs for monthly income.', tag: 'Caps upside' },
+    { tk: 'TSLY', name: 'YieldMax TSLA Option Income', fee: '1.07%', cat: 'inc', desc: 'Sells synthetic covered calls on Tesla to pay huge monthly yields while capping gains.', tag: 'Principal erosion risk' },
+    { tk: 'VXX', name: 'iPath Series B S&P 500 VIX ETN', fee: '0.89%', cat: 'vol', desc: 'Rolls short-term VIX futures continuously; bleeds steadily in calm contango markets.', tag: 'Futures roll decay' },
+    { tk: 'XIV', name: 'VelocityShares Daily Inverse VIX', fee: '1.35%', cat: 'vol', desc: 'Bet against VIX futures daily. Lost >90% in one evening on 5 Feb 2018 (“Volmageddon”).', tag: 'Terminated 2018', dead: true },
+    { tk: 'IBIT', name: 'iShares Bitcoin Trust', fee: '0.25%', cat: 'vol', desc: 'Holds spot bitcoin inside a Wall Street ETF wrapper—24/7 crypto on 9:30–4:00 equity rails.', tag: 'Spot crypto' },
+    { tk: 'UFO', name: 'Procure Space ETF', fee: '0.75%', cat: 'thm', desc: 'Tracks satellite, rocket and space-economy companies worldwide.', tag: 'Narrow theme' },
+    { tk: 'PAWZ', name: 'ProShares Pet Care ETF', fee: '0.50%', cat: 'thm', desc: 'Invests in pet food, veterinary diagnostics and animal-health firms.', tag: 'Narrow theme' }
+  ];
+  const CATS = [
+    ['all', 'All (16)'],
+    ['bench', 'Benchmarks'],
+    ['pol', 'Politics'],
+    ['inv', 'Inverse & 2×/3×'],
+    ['inc', 'Option income'],
+    ['vol', 'Volatility & crypto'],
+    ['thm', 'Thematic']
+  ];
+  let active = 'all';
+  pills.innerHTML = CATS.map(([k, l]) => `<button type="button" data-cat="${k}" aria-pressed="${k === 'all'}">${l}</button>`).join('');
+  function render() {
+    const list = active === 'all' ? ETFS : ETFS.filter((e) => e.cat === active);
+    grid.innerHTML = list.map((e, i) => `<div class="dir-item${e.dead ? ' dead' : ''}" style="animation-delay:${Math.min(i * 25, 200)}ms">
+      <div class="dir-top"><span class="dir-tk">${e.tk}</span><span class="dir-fee">${e.fee}/yr</span></div>
+      <div class="dir-name">${e.name}</div>
+      <p class="dir-desc">${e.desc}</p>
+      <span class="dir-tag">${e.tag}</span>
+    </div>`).join('');
+  }
+  pills.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-cat]'); if (!b) return;
+    active = b.dataset.cat;
+    pills.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  });
+  render();
+})();
+
+/* ---------------- Animated 1x / 2x / 3x daily-reset visual ---------------- */
+(function () {
+  const bars = document.getElementById('levBars'), stepEl = document.getElementById('levStep');
+  const moveEl = document.getElementById('levMove'), whyEl = document.getElementById('levWhy');
+  if (!bars || !stepEl || !moveEl || !whyEl) return;
+
+  const PATHS = {
+    chop:  [0.10, -0.10, 0.10, -0.10],
+    rally: [0.05,  0.05, 0.05,  0.05]
+  };
+  let mode = 'chop', timer = 0;
+
+  function series(r) {
+    const out = [[100, 100, 100]];
+    r.forEach((d, i) => {
+      const [a, b, c] = out[i];
+      out.push([a * (1 + d), b * (1 + 2 * d), c * (1 + 3 * d)]);
+    });
+    return out;
+  }
+
+  function show(day) {
+    const r = PATHS[mode], seq = series(r), vals = seq[day];
+    stepEl.textContent = day === 0 ? 'Start · Day 0' : `Day ${day} of 4`;
+    moveEl.textContent = day === 0 ? 'All funds at $100' : `Underlying move: ${r[day - 1] > 0 ? '+' : ''}${Math.round(r[day - 1] * 100)}%`;
+    const meta = [
+      ['1× Stock', 'No leverage', 'x1'],
+      ['2× Daily (NVDL)', '2× each day via swap', 'x2'],
+      ['3× Daily (TQQQ)', '3× each day via swap', 'x3']
+    ];
+    bars.innerHTML = meta.map(([name, sub, cls], k) => {
+      const w = Math.min(100, Math.max(4, (vals[k] / 200) * 100)).toFixed(1);
+      return `<div class="lev-row">
+        <div class="lev-lbl">${name}<small>${sub}</small></div>
+        <div class="lev-track"><div class="lev-fill ${cls}" style="width:${w}%"></div></div>
+        <div class="lev-num">$${vals[k].toFixed(2)}</div>
+      </div>`;
+    }).join('');
+    const fin = seq[4];
+    whyEl.textContent = mode === 'chop'
+      ? `After four choppy days (+10%, −10%, +10%, −10%), the stock is at $${fin[0].toFixed(2)} (−2.0%). The 2× fund is down to $${fin[1].toFixed(2)} (−7.8%), and the 3× fund is down to $${fin[2].toFixed(2)} (−17.2%).`
+      : `After four steady +5% days, the stock reaches $${fin[0].toFixed(2)} (+21.6%). Compounding pushes the 2× fund to $${fin[1].toFixed(2)} (+46.4%) and the 3× fund to $${fin[2].toFixed(2)} (+74.9%).`;
+  }
+
+  function play() {
+    clearInterval(timer);
+    if (reduced) { show(4); return; }
+    let d = 0;
+    show(0);
+    timer = setInterval(() => {
+      d += 1;
+      show(d);
+      if (d >= 4) clearInterval(timer);
+    }, 650);
+  }
+
+  seg('levMode', (v) => { mode = v; play(); });
+  const btn = document.getElementById('levPlay');
+  if (btn) btn.addEventListener('click', play);
+
+  // Auto-play once when scrolled into view
+  const fig = document.getElementById('levFig');
+  if (fig && !reduced) {
+    const io = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      play();
+    }, { threshold: 0.35 });
+    io.observe(fig);
+  }
+  show(reduced ? 4 : 0);
 })();

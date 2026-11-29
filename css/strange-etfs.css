@@ -67,3 +67,42 @@ table.cmp td:first-child{font-weight:700;color:var(--ink);width:150px}
 
 .po-ctl .seg+.seg{margin-left:4px}
 
+/* ---------- Animations on SVG bars & chart lines ---------- */
+#domSvg .gb{transition:width .35s cubic-bezier(.22,1,.36,1),x .35s cubic-bezier(.22,1,.36,1)}
+#feeSvg path,#drSvg path,#vixSvg path{transition:opacity .25s ease}
+
+/* ---------- Interactive ETF Field Guide ---------- */
+.dir-pills{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px;font-family:var(--sans)}
+.dir-pills button{font-family:var(--sans);font-size:12px;font-weight:700;background:#f3efe6;color:var(--ink2);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.dir-pills button[aria-pressed="true"]{background:#0d0d0f;color:#fff;border-color:#0d0d0f}
+.dir-pills button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.dir-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-family:var(--sans)}
+.dir-item{background:#fff;border:1px solid var(--rule);border-left:3px solid var(--ink);padding:11px 13px;animation:dirIn .28s ease both}
+.dir-item.dead{border-left-color:#c2412d;background:#fdf8f7}
+.dir-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.dir-tk{font-weight:800;font-size:15px;color:var(--ink);letter-spacing:.02em}
+.dir-fee{font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.dir-name{font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+.dir-desc{font-size:12.5px;line-height:1.45;color:var(--ink2);margin:0}
+.dir-tag{display:inline-block;margin-top:6px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a5a00;background:#f7f1e1;padding:2px 7px;border-radius:999px}
+.dir-item.dead .dir-tag{color:#a3141f;background:#fbe4e5}
+@keyframes dirIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.dir-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  #domSvg .gb,.dir-item,.lev-fill{transition:none!important;animation:none!important}
+}
+
+/* ---------- Animated 1x / 2x / 3x daily-reset visual ---------- */
+.lev-day{font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--ink2);margin:4px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.lev-day b{color:var(--ink)}
+.lev-bars{display:grid;gap:10px;font-family:var(--sans)}
+.lev-row{display:grid;grid-template-columns:130px 1fr 68px;align-items:center;gap:10px}
+.lev-lbl{font-size:13px;font-weight:700;color:var(--ink)}
+.lev-lbl small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.lev-track{height:22px;background:#ece8df;border-radius:4px;position:relative;overflow:hidden}
+.lev-track::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(0,0,0,.18)}
+.lev-fill{height:100%;border-radius:4px;transition:width .42s cubic-bezier(.22,1,.36,1)}
+.lev-fill.x1{background:#2f5f9e}.lev-fill.x2{background:#b06a1d}.lev-fill.x3{background:#c2412d}
+.lev-num{font-size:14px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+@media(max-width:560px){.lev-row{grid-template-columns:1fr 62px}.lev-lbl{grid-column:1/-1}}
+

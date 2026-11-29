@@ -50,7 +50,8 @@
     <a href="#s3">3. Trading like Congress</a>
     <a href="#s4">4. Betting against someone</a>
     <a href="#s5">5. Trading fear: the VIX</a>
-    <a href="#s6">6. What they have in common</a>
+    <a href="#s6">6. Single stocks, options &amp; hype</a>
+    <a href="#s7">7. What they have in common</a>
     <a href="#sources">Sources</a>
   </aside>
 
@@ -142,7 +143,7 @@
     <div class="ft">The cost of rolling futures</div>
     <div class="fs">$100 in a fund holding VIX futures and $100 in one betting against them, with the VIX itself flat</div>
     <div class="po-ctl"><label for="vixC">Contango: next month's future priced <b id="vixCV">5%</b> above today's</label><input type="range" id="vixC" min="0" max="10" step="0.5" value="5"></div>
-    <div class="po-ctl" role="group" aria-label="Volatility shock"><div class="seg" id="vixShock"><button type="button" data-v="0" aria-pressed="true">Calm year</button><button type="button" data-v="1" aria-pressed="false">Add a one-day spike in month 18</button></div></div>
+    <div class="po-ctl" role="group" aria-label="Volatility shock"><div class="seg" id="vixShock"><button type="button" data-v="0" aria-pressed="true">Calm year</button><button type="button" data-v="1" aria-pressed="false">Add a one-day spike in month 18</button></div><button type="button" class="ghost" id="vixPlay">Play 24 months</button></div>
     <svg id="vixSvg" viewBox="0 0 680 260" role="img" aria-label="Interactive chart over 24 months: the long-volatility fund decays steadily while the short-volatility fund grows, until an optional one-day volatility spike wipes the short fund out."></svg>
     <p class="po-why" id="vixWhy"></p>
     <figcaption>Illustrative: the roll cost is applied monthly, and the spike is a one-day rise of 115% in the futures the funds hold, close to the move of 5 February 2018. Real products also have fees and track a blend of two contracts.</figcaption>
@@ -150,7 +151,36 @@
 
   <p class="t">If long-volatility products bleed money, why not bet against them? For years that worked brilliantly. <b>XIV</b>, an exchange-traded note issued by Credit Suisse, delivered the inverse of short-term VIX futures each day, and it built a large following. Then, on <b>5 February 2018</b>, the VIX had its largest one-day rise on record, about 115%. XIV's value fell more than 90% after the close, triggering a clause in its terms that let Credit Suisse wind it up. The note was shut down within weeks<sup class="fn"><a href="#src-12" id="ref-12">12</a></sup>. Traders called the day "Volmageddon".</p>
 
-  <h2 id="s6"><span class="n">Part 6</span>What they have in common</h2>
+  <h2 id="s6"><span class="n">Part 6</span>Single stocks, options and hype</h2>
+  <p class="t">The ETF format has stretched even further than politics and volatility. Three newer waves show how far a fund wrapper can bend:</p>
+  <p class="t"><b>Single-stock and 3× leveraged ETFs.</b> An ETF used to mean spreading your risk across hundreds of companies. Funds such as <b>NVDL</b> (GraniteShares 2× Long NVDA Daily, ~1.15% net fee) wrap a <i>single</i> company—Nvidia—and aim for double its move each day, while <b>TQQQ</b> (~0.88%–0.94%) aims for triple the Nasdaq-100’s daily move<sup class="fn"><a href="#src-13" id="ref-13">13</a></sup>.</p>
+  <p class="t">Why buy NVDL instead of Nvidia stock? On any single day, <b>$1,000 in NVDL gives you the same gain or loss as $2,000 in Nvidia</b>—without opening a margin loan. Instead of you borrowing cash from a broker (and risking a margin call), the fund pays a bank via a side contract—a <b>swap</b>—to deliver twice the daily move, so it works in a normal cash or retirement account and the most you can lose is what you put in.</p>
+  <p class="t">The catch is the <b>daily reset</b>: in a steady rally gains snowball, but in a choppy market (up 10% today, down 10% tomorrow) you lose more than twice as much—on top of the annual fee and the bank’s hidden financing cost.</p>
+
+  <figure class="fig rv" id="levFig">
+    <div class="ft">See the daily reset in action</div>
+    <div class="fs">$100 invested in the stock (1×), a 2× daily fund (like NVDL) and a 3× daily fund (like TQQQ)</div>
+    <div class="po-ctl" role="group" aria-label="Leverage path">
+      <div class="seg" id="levMode"><button type="button" data-v="chop" aria-pressed="true">Choppy (+10% / −10%)</button><button type="button" data-v="rally" aria-pressed="false">Steady rally (+5%/day)</button></div>
+      <button type="button" class="ghost" id="levPlay">Replay</button>
+    </div>
+    <div class="lev-day"><span id="levStep">Start · Day 0</span><span id="levMove">All funds at $100</span></div>
+    <div class="lev-bars" id="levBars"></div>
+    <p class="po-why" id="levWhy"></p>
+    <figcaption>Illustrative 4-day simulation, before fees and swap financing costs. The dashed centre line marks the starting $100.</figcaption>
+  </figure>
+  <p class="t"><b>Option-income (“boomer candy”) ETFs.</b> Funds such as JPMorgan’s <b>JEPI</b> (0.35%) and single-stock YieldMax funds like <b>TSLY</b> (1.07%) sell call options to turn stock swings into eye-catching monthly payouts. The catch is structural: selling calls caps your upside when the underlying stock surges, and high distributions can come partly out of your own principal<sup class="fn"><a href="#src-14" id="ref-14">14</a></sup>.</p>
+  <p class="t"><b>Spot crypto and hyper-niche themes.</b> BlackRock’s <b>IBIT</b> (0.25%) wrapped 24/7 bitcoin into a 9:30–4:00 stock-exchange fund, while thematic funds package narrow slices—from space (<b>UFO</b>, 0.75%) to pet care (<b>PAWZ</b>, 0.50%). Many thematic launches arrive near the top of a hype cycle and quietly shut down if assets dry up.</p>
+
+  <figure class="fig rv" id="dirFig">
+    <div class="ft">A field guide to 16 ETFs</div>
+    <div class="fs">Filter by strategy to compare what each fund holds, its fee and the catch</div>
+    <div class="dir-pills" id="dirPills" role="group" aria-label="Filter ETFs by category"></div>
+    <div class="dir-grid" id="dirGrid"></div>
+    <figcaption>Expense ratios and statuses are from published fund documents and reporting; check current prospectuses before investing.</figcaption>
+  </figure>
+
+  <h2 id="s7"><span class="n">Part 7</span>What they have in common</h2>
   <p class="t">Every fund on this page is a real product, legally sold, with a clear rulebook. But they share some patterns worth knowing before buying anything like them.</p>
 
   <div class="cards">
@@ -190,6 +220,8 @@
     <li id="src-10"><span class="src-n">10</span>The Inverse Cramer Tracker ETF's assets, returns and closure: <a href="https://www.etf.com/sections/news/inverse-jim-cramer-etf-shuttered" target="_blank" rel="noopener">ETF.com, "Inverse Jim Cramer ETF shuttered"</a> and <a href="https://www.wealthmanagement.com/etfs/jim-cramer-etfs-are-history-closure-struggling-short-fund" target="_blank" rel="noopener">WealthManagement.com</a>. <a class="src-back" href="#ref-10" aria-label="Back to the text">↩</a></li>
     <li id="src-11"><span class="src-n">11</span>How the VIX is calculated: <a href="https://www.cboe.com/tradable_products/vix/" target="_blank" rel="noopener">Cboe, VIX index</a>; contango and the long-run decay of VIX futures products: <a href="https://britannica.com/money/volatility-etfs-explained" target="_blank" rel="noopener">Britannica Money, "Volatility ETFs explained"</a> and <a href="https://math.nyu.edu/inmemoriam/avellaneda/VIXETPS.pdf" target="_blank" rel="noopener">Marco Avellaneda, on VIX exchange-traded products (NYU)</a>. <a class="src-back" href="#ref-11" aria-label="Back to the text">↩</a></li>
     <li id="src-12"><span class="src-n">12</span>XIV's acceleration event on 5 February 2018: <a href="https://www.credit-suisse.com/articles/media-releases/2018/02/en/credit-suisse-announces-event-acceleration-xiv-etn.html" target="_blank" rel="noopener">Credit Suisse press release</a> and <a href="https://www.etf.com/sections/news/inverse-vix-etn-shuts-down" target="_blank" rel="noopener">ETF.com, "Inverse VIX ETN shuts down"</a>; the episode's causes: <a href="https://rpc.cfainstitute.org/en/research/financial-analysts-journal/2021/volmageddon-failure-short-volatility-products" target="_blank" rel="noopener">Financial Analysts Journal, "Volmageddon and the failure of short volatility products"</a>. <a class="src-back" href="#ref-12" aria-label="Back to the text">↩</a></li>
+    <li id="src-13"><span class="src-n">13</span>Single-stock and leveraged ETF expense ratios and mechanics: GraniteShares NVDL (1.15% net cap) and ProShares TQQQ (~0.88%–0.94%) prospectuses and fund pages. <a class="src-back" href="#ref-13" aria-label="Back to the text">↩</a></li>
+    <li id="src-14"><span class="src-n">14</span>Covered-call and spot-crypto ETFs: JPMorgan JEPI (0.35%), YieldMax TSLY (1.07%), BlackRock IBIT (0.25%), Procure UFO (0.75%) and ProShares PAWZ (0.50%) fund documents. <a class="src-back" href="#ref-14" aria-label="Back to the text">↩</a></li>
   </ul>
   <p class="end">Educational only. Not investment, legal or tax advice, and not a recommendation to buy or sell any fund named. Fees, names, holdings and performance change; check each fund's current prospectus and factsheet.</p>
 </article>

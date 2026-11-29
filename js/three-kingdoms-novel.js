@@ -85,6 +85,14 @@ window.TK_NOVEL = {
       n: ['Guan Yu ambushes the fleeing Cao Cao, then lets him pass to repay an old debt.', '关羽在华容道截住败逃的曹操，念旧情放他过去。'],
       h: ['Cao Cao did retreat through the mud at Huarong, but nobody ambushed him there.', '曹操确实经华容道在泥泞中撤退，但没有人在那里伏击。'],
       q: { src: '裴注引《山阳公载记》', c: '公船舰为备所烧，引军从华容道步归，遇泥泞，道不通，天又大风，悉使羸兵负草填之，骑乃得过。', en: 'With his ships burned by Liu Bei, Cao Cao led his army back on foot by the Huarong road. It was mud and impassable, and a gale was blowing; he had his weakest soldiers carry grass to fill the road so the cavalry could get through.' } },
+    { v: 'fiction', s: ['Guan Yu and Huang Zhong at Changsha', '关云长义释黄汉升'],
+      n: ['Guan Yu attacks Changsha and duels its veteran general Huang Zhong. When Huang Zhong’s horse stumbles, Guan Yu spares him; the next day Huang Zhong repays him by shooting an arrow into the tassel of Guan Yu’s helmet instead of his head. The governor Han Xuan takes this for treachery and orders Huang Zhong beheaded, until Wei Yan kills Han Xuan and opens the gates.', '关羽攻打长沙，与老将黄忠交战。黄忠马失前蹄，关羽不杀；次日黄忠一箭射中关羽盔缨相报。太守韩玄疑其通敌，要斩黄忠，魏延杀韩玄、献城。'],
+      h: ['No duel, no arrow, no coup. After Red Cliffs Liu Bei marched south and Changsha’s governor Han Xuan surrendered, along with the governors of three neighbouring commanderies. Huang Zhong, an officer under Han Xuan, joined Liu Bei then and followed him into Shu.', '史书没有比武、射盔缨，也没有献城。赤壁之战后刘备南征，长沙太守韩玄与另外三郡太守一同投降。原在韩玄麾下的黄忠此时归附刘备，随后跟随入蜀。'],
+      q: { src: '《先主传》', c: '先主表琦为荆州刺史，又南征四郡。武陵太守金旋、长沙太守韩玄、桂阳太守赵范、零陵太守刘度皆降。', en: 'Liu Bei recommended Liu Qi as Inspector of Jing, then marched south against four commanderies. Their administrators, Jin Xuan of Wuling, Han Xuan of Changsha, Zhao Fan of Guiyang and Liu Du of Lingling, all surrendered.' } },
+    { v: 'fiction', s: ['Wei Yan’s “rebel bone”', '魏延脑后有反骨'],
+      n: ['When Wei Yan hands over Changsha, Zhuge Liang orders him beheaded: the bone at the back of his skull sticks out, a sign he will one day betray his master. Liu Bei talks him out of it, and Zhuge Liang’s warning hangs over Wei Yan for the rest of the novel.', '魏延献长沙来投，诸葛亮说他脑后有反骨，日后必反，喝令斩之，经刘备劝阻才作罢。此后“反骨”之说贯穿魏延在小说中的一生。'],
+      h: ['No rebel bone appears in the history or in Pei Songzhi’s notes, and Wei Yan had nothing to do with Changsha. He followed Liu Bei into Shu as one of his own retainers and rose on his war record. In 219 Liu Bei passed over Zhang Fei to make him governor of Hanzhong, the most exposed post in the kingdom.', '史书和裴注中都没有“反骨”之说，魏延也与长沙无关。他是以部曲身份随刘备入蜀、凭战功升迁的。219年刘备没有选张飞，而是破格任命魏延镇守汉中这一前线重地。'],
+      q: { src: '《魏延传》', c: '先主为汉中王，迁治成都，当得重将以镇汉川，众论以为必在张飞，飞亦以心自许。先主乃拔延为督汉中镇远将军，领汉中太守，一军尽惊。', en: 'When Liu Bei became King of Hanzhong and moved his seat to Chengdu, he needed a senior general to hold Hanzhong. Everyone assumed it would be Zhang Fei, and Zhang Fei thought so too. Instead Liu Bei promoted Wei Yan to command Hanzhong. The whole army was astonished.' } },
     { v: 'fiction', s: ['Zhou Yu angered to death three times', '三气周瑜'],
       n: ['Outwitted again and again by Zhuge Liang, Zhou Yu dies of rage.', '周瑜屡被诸葛亮算计，气急而死。'],
       h: ['He fell ill and died on the road while preparing to invade Yi.', '周瑜是在准备西取益州的途中病逝的。'],
@@ -124,6 +132,10 @@ window.TK_NOVEL = {
     { v: 'fiction', s: ['The seven-star lamps at Wuzhang', '五丈原禳星'],
       n: ['The dying Zhuge Liang lights lamps to extend his life; Wei Yan knocks one over and dooms him.', '诸葛亮病重时点七星灯禳星续命，被魏延闯入踏灭。'],
       h: ['He simply fell ill and died in camp.', '诸葛亮是在军中病逝的，没有禳星之事。'],
-      q: { src: '《诸葛亮传》', c: '其年八月，亮疾病，卒于军，时年五十四。', en: 'In the eighth month of that year Zhuge Liang fell ill and died with the army, aged fifty-four.' } }
+      q: { src: '《诸葛亮传》', c: '其年八月，亮疾病，卒于军，时年五十四。', en: 'In the eighth month of that year Zhuge Liang fell ill and died with the army, aged fifty-four.' } },
+    { v: 'stretched', s: ['“Who dares to kill me?”: Wei Yan’s end', '魏延之死（谁敢杀我）'],
+      n: ['After Zhuge Liang’s death Wei Yan rebels, as foretold. Before the walls he shouts three times, “Who dares to kill me?” Ma Dai, following a plan Zhuge Liang left in a sealed silk bag, answers “I dare!” and cuts him down.', '诸葛亮死后魏延果然造反，在阵前连呼三声“谁敢杀我”，马岱依诸葛亮留下的锦囊之计应声“吾敢杀汝”，将其斩于马下。'],
+      h: ['Ma Dai did kill him, but on the orders of Yang Yi, the chief of staff Wei Yan had feuded with for years, after the two fought over who would lead the army home. Yang Yi trampled Wei Yan’s head and had his family wiped out. Chen Shou judged that Wei Yan never meant to defect to Wei: he wanted to be rid of Yang Yi and take Zhuge Liang’s place.', '马岱确实斩了魏延，但奉的是杨仪之命。两人积怨多年，诸葛亮死后又为由谁率军撤退而火并。杨仪起身践踏魏延首级，夷其三族。陈寿认为魏延并无北降曹魏之意，只是想除掉杨仪、接替诸葛亮。'],
+      q: { src: '《魏延传》', c: '原延意不北降魏而南还者，但欲除杀仪等。平日诸将素不同，冀时论必当以代亮。本指如此。不便背叛。', en: 'Wei Yan’s aim in heading south rather than north to surrender to Wei was only to get rid of Yang Yi and the others. He had long been at odds with the other generals, and hoped opinion would make him Zhuge Liang’s successor. That was all he meant; he did not intend to rebel.' } }
   ]
 };

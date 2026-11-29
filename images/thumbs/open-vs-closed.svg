@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <style>
+    text{font-family:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+    .st{opacity:0;animation:in .45s ease-out forwards}
+    .s1{animation-delay:.08s}.s2{animation-delay:.22s}.s3{animation-delay:.36s}.s4{animation-delay:.5s}
+    @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){.st{animation:none;opacity:1}}
+  </style>
+  <rect width="1600" height="900" fill="#0d0d0f"/>
+  <text x="120" y="130" fill="#fff" font-size="56" font-weight="700">Open weights, closed doors</text>
+  <text x="120" y="184" fill="#8d8a84" font-size="28">What you actually get—and what stays locked—across four tiers of AI</text>
+
+  <g class="st s1">
+    <rect x="120" y="270" width="315" height="470" rx="10" fill="#17171b" stroke="#a3141f" stroke-width="3"/>
+    <text x="150" y="330" fill="#ff5a63" font-size="20" font-weight="800">CLOSED API</text>
+    <text x="150" y="376" fill="#fff" font-size="28" font-weight="700">GPT · Claude · Gemini</text>
+    <text x="150" y="445" fill="#9d9a93" font-size="21">Weights: withheld</text>
+    <text x="150" y="485" fill="#9d9a93" font-size="21">Data: undisclosed</text>
+    <text x="150" y="525" fill="#9d9a93" font-size="21">Kill switch: provider</text>
+    <rect x="150" y="610" width="255" height="86" rx="6" fill="#251316"/>
+    <text x="170" y="648" fill="#ff8a8f" font-size="18" font-weight="700">Zero setup · per token</text>
+    <text x="170" y="676" fill="#cfcbc3" font-size="17">Frontier reasoning lead</text>
+  </g>
+
+  <g class="st s2">
+    <rect x="465" y="270" width="315" height="470" rx="10" fill="#17171b" stroke="#e07a1f" stroke-width="3"/>
+    <text x="495" y="330" fill="#f0b23a" font-size="20" font-weight="800">GATED WEIGHTS</text>
+    <text x="495" y="376" fill="#fff" font-size="28" font-weight="700">Llama 3 &amp; 4</text>
+    <text x="495" y="445" fill="#cfcbc3" font-size="21">Weights: downloadable</text>
+    <text x="495" y="485" fill="#9d9a93" font-size="21">Data: summary only</text>
+    <text x="495" y="525" fill="#9d9a93" font-size="21">Licence: 700M MAU cap</text>
+    <rect x="495" y="610" width="255" height="86" rx="6" fill="#231c12"/>
+    <text x="515" y="648" fill="#f0c56a" font-size="18" font-weight="700">Runs anywhere</text>
+    <text x="515" y="676" fill="#cfcbc3" font-size="17">Custom terms apply</text>
+  </g>
+
+  <g class="st s3">
+    <rect x="810" y="270" width="315" height="470" rx="10" fill="#17171b" stroke="#2463d6" stroke-width="3"/>
+    <text x="840" y="330" fill="#8fb3ff" font-size="20" font-weight="800">PERMISSIVE WEIGHTS</text>
+    <text x="840" y="376" fill="#fff" font-size="28" font-weight="700">DeepSeek · Qwen · Mistral</text>
+    <text x="840" y="445" fill="#cfcbc3" font-size="21">Weights: MIT / Apache</text>
+    <text x="840" y="485" fill="#9d9a93" font-size="21">Data: not released</text>
+    <text x="840" y="525" fill="#cfcbc3" font-size="21">Kill switch: none</text>
+    <rect x="840" y="610" width="255" height="86" rx="6" fill="#141c2b"/>
+    <text x="860" y="648" fill="#8fb3ff" font-size="18" font-weight="700">No user-count cap</text>
+    <text x="860" y="676" fill="#cfcbc3" font-size="17">Still not reproducible</text>
+  </g>
+
+  <g class="st s4">
+    <rect x="1155" y="270" width="325" height="470" rx="10" fill="#17171b" stroke="#2f7a4a" stroke-width="3"/>
+    <text x="1185" y="330" fill="#8fd19e" font-size="20" font-weight="800">TRUE OPEN SOURCE</text>
+    <text x="1185" y="376" fill="#fff" font-size="28" font-weight="700">OSAID 1.0 (OLMo)</text>
+    <text x="1185" y="445" fill="#cfcbc3" font-size="21">Weights: downloadable</text>
+    <text x="1185" y="485" fill="#cfcbc3" font-size="21">Code: full training code</text>
+    <text x="1185" y="525" fill="#cfcbc3" font-size="21">Data: documented</text>
+    <rect x="1185" y="610" width="265" height="86" rx="6" fill="#142419"/>
+    <text x="1205" y="648" fill="#8fd19e" font-size="18" font-weight="700">Reproducible science</text>
+    <text x="1205" y="676" fill="#cfcbc3" font-size="17">Rare at frontier scale</text>
+  </g>
+</svg>

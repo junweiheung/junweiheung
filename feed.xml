@@ -8,6 +8,14 @@
   <language>en-sg</language>
   <lastBuildDate>Sat, 28 Nov 2026 01:00:00 GMT</lastBuildDate>
   <item>
+    <title>Open Weights, Closed Doors: Open vs Closed AI Models</title>
+    <link>https://junweiheung.github.io/junweiheung/html/explainers/open-vs-closed.html</link>
+    <guid isPermaLink="false">bottleneck-open-vs-closed</guid>
+    <pubDate>Sat, 28 Nov 2026 01:00:00 GMT</pubDate>
+    <category>AI models</category>
+    <description>Half of AI&apos;s biggest labs sell answers through a locked API; the other half give away the model&apos;s weights for free. Yet almost none of those &quot;open&quot; models are open source in the way Linux is. What separates them, and when running your own beats renting.</description>
+  </item>
+  <item>
     <title>An ETF for Every Theory: The Strangest Funds</title>
     <link>https://junweiheung.github.io/junweiheung/html/explainers/strange-etfs.html</link>
     <guid isPermaLink="false">bottleneck-strange-etfs</guid>
@@ -238,14 +246,6 @@
     <pubDate>Thu, 19 Nov 2026 01:00:00 GMT</pubDate>
     <category>Shipping insurance</category>
     <description>Whenever a big ship hits something, a bill lands on a company you have almost certainly never heard of. Twelve mutual clubs insure about 90% of the world&apos;s ocean-going tonnage and share one tower of cover. In 2024 a Singapore-flagged ship pushed it to its last layer.</description>
-  </item>
-  <item>
-    <title>From a $2 Stock to the Trillion-Dollar Club: How AMD Came Back</title>
-    <link>https://junweiheung.github.io/junweiheung/html/explainers/amd.html</link>
-    <guid isPermaLink="false">bottleneck-amd</guid>
-    <pubDate>Thu, 19 Nov 2026 01:00:00 GMT</pubDate>
-    <category>Semiconductors</category>
-    <description>In July 2015 AMD closed at $1.62 and analysts wondered if it would survive. Under Lisa Su it passed Intel, won OpenAI as an AI-chip customer, and briefly topped $1 trillion in September 2026.</description>
   </item>
 </channel>
 </rss>

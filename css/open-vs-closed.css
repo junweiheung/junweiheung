@@ -1,0 +1,121 @@
+/* Page-specific styles for Open Weights, Closed Doors (html/explainers/open-vs-closed.html).
+   Shared: bottleneck.css + article.css. */
+
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:6px;overflow:hidden;max-width:100%}
+.seg button{font-family:var(--sans);font-size:12.5px;font-weight:700;background:#f3efe6;color:var(--ink2);border:0;padding:7px 11px;cursor:pointer;transition:background .2s,color .2s}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+
+/* ---------- Part 1: openness spectrum tablist ---------- */
+.sp-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;position:relative;font-family:var(--sans)}
+.sp-tabs button{position:relative;z-index:1;font-family:var(--sans);font-size:12.5px;font-weight:700;background:transparent;color:var(--ink2);border:1px solid var(--rule);border-radius:999px;padding:7px 13px;cursor:pointer;transition:color .25s,border-color .25s}
+.sp-tabs button[aria-selected="true"]{color:#fff;border-color:transparent}
+.sp-tabs .tab-ind{position:absolute;left:0;top:0;z-index:0;border-radius:999px;background:var(--ink);pointer-events:none;box-sizing:border-box}
+.sp-tabs.ready .tab-ind{transition:transform .38s cubic-bezier(.22,1,.36,1),width .38s cubic-bezier(.22,1,.36,1),height .38s cubic-bezier(.22,1,.36,1)}
+.sp-tabs [role="tab"]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+.sp-panel{background:#fff;border:1px solid var(--rule);border-top:4px solid var(--ink);padding:16px 18px;font-family:var(--sans);transition:opacity .16s ease}
+.sp-panel.is-out{opacity:0}
+.sp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;margin-bottom:10px}
+.sp-head h4{margin:0;font-family:var(--serif);font-size:21px;color:var(--ink)}
+.sp-ex{font-size:12px;font-weight:700;color:var(--muted)}
+.sp-desc{margin:0 0 14px;font-size:14.5px;line-height:1.55;color:var(--ink2)}
+.sp-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sp-cell{background:#f7f4ec;border:1px solid #e7e1d3;border-radius:4px;padding:9px 10px}
+.sp-cell b{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.sp-cell span{font-size:13px;font-weight:700;color:var(--ink);line-height:1.3;display:block}
+.sp-cell.yes span{color:#1f5a2e}
+.sp-cell.no span{color:#a3141f}
+.sp-cell.part span{color:#8a5a00}
+@media(max-width:740px){.sp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- Part 2: capability gap visual ---------- */
+.gap-rows{display:grid;gap:12px;font-family:var(--sans);margin:6px 0 4px}
+.gap-row{background:#fff;border:1px solid var(--rule);padding:12px 14px}
+.gap-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;font-size:13px}
+.gap-top b{color:var(--ink)}
+.gap-top span{font-weight:700;color:var(--red,#a3141f);font-variant-numeric:tabular-nums}
+.gap-track{height:12px;background:#ece8df;border-radius:6px;position:relative;overflow:hidden}
+.gap-open{height:100%;background:#2463d6;border-radius:6px 0 0 6px}
+.gap-note{font-size:12.5px;color:var(--ink2);margin:6px 0 0;line-height:1.45}
+
+/* ---------- Part 3: rent vs self-host calculator ---------- */
+.calc-ctl{display:grid;gap:12px;font-family:var(--sans);margin:4px 0 16px}
+.calc-row{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;font-size:13px;color:var(--ink2)}
+.calc-row .lbl{min-width:110px;font-weight:700;color:var(--ink)}
+.calc-row input[type="range"]{flex:1;min-width:180px;accent-color:var(--ink)}
+.calc-val{min-width:110px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.calc-bars{display:grid;gap:10px;font-family:var(--sans)}
+.cb-row{display:grid;grid-template-columns:170px 1fr 96px;align-items:center;gap:10px}
+.cb-name{font-size:13px;font-weight:700;color:var(--ink)}
+.cb-name small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
+.cb-track{height:22px;background:#ece8df;border-radius:4px;overflow:hidden;position:relative}
+.cb-fill{height:100%;border-radius:4px;transition:width .3s ease}
+.cb-fill.closed{background:#a3141f}
+.cb-fill.hosted{background:#2463d6}
+.cb-fill.self{background:#2f7a4a}
+.cb-num{font-size:14px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.calc-sum{margin:12px 0 0;padding:10px 12px;background:#f3efe6;border-left:3px solid var(--ink);font-family:var(--sans);font-size:13.5px;line-height:1.5;color:var(--ink2)}
+@media(max-width:600px){
+  .cb-row{grid-template-columns:1fr 82px}
+  .cb-name{grid-column:1/-1}
+}
+
+/* ---------- Part 4: comparison table ---------- */
+.tbl-wrap{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:13.5px}
+table.cmp th,table.cmp td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.45}
+table.cmp th{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:#f7f4ec;border-top:1px solid var(--rule)}
+table.cmp td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .sp-tabs.ready .tab-ind,.sp-panel,.cb-fill{transition:none!important}
+  .scroll-cue,.crown-pill,.gate-out{transition:none!important;animation:none!important}
+}
+
+/* ---------- scroll cue ---------- */
+.scroll-cue{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 0;display:inline-flex;align-items:center;gap:6px;animation:cueBob 2s ease-in-out infinite}
+@keyframes cueBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+
+/* ---------- inline expandable definitions (Knife Country vibe) ---------- */
+details.kdef{margin:18px 0 22px;background:#f7f4ec;border:1px solid #e4decb;border-left:3px solid var(--ink);border-radius:4px;font-family:var(--sans)}
+details.kdef summary{cursor:pointer;padding:11px 14px;font-size:13.5px;font-weight:700;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.kdef summary::-webkit-details-marker{display:none}
+details.kdef summary::after{content:"+";font-size:16px;font-weight:800;color:var(--muted);transition:transform .2s}
+details.kdef[open] summary::after{content:"−"}
+details.kdef .kdef-body{padding:0 14px 12px;font-size:14px;line-height:1.55;color:var(--ink2);border-top:1px solid #eae4d4;padding-top:10px}
+
+/* ---------- Part 5: "Test the gate" interactive ---------- */
+.gate-ctl{display:grid;gap:10px;font-family:var(--sans);margin:4px 0 14px}
+.gate-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13px;color:var(--ink2)}
+.gate-row .lbl{min-width:92px;font-weight:700;color:var(--ink)}
+.gate-out{background:#0d0d0f;color:#eee;border-radius:6px;padding:14px 16px;font-family:var(--sans);transition:opacity .15s ease}
+.gate-out.is-out{opacity:.35}
+.gate-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.gate-badge{padding:3px 8px;border-radius:999px;font-size:11px}
+.gate-badge.ok{background:#183a24;color:#8fd19e}
+.gate-badge.blk{background:#3d1519;color:#ff8a8f}
+.gate-badge.warn{background:#382a10;color:#f0c56a}
+.gate-prompt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:#b9b5ad;background:#17171b;padding:8px 10px;border-radius:4px;margin-bottom:10px}
+.gate-reply{font-size:14px;line-height:1.5;color:#f4f2ec;margin:0 0 8px}
+.gate-note{font-size:12px;color:#9d9a93;margin:0;border-top:1px solid #26262c;padding-top:8px}
+
+/* ---------- Floating Frontier Crown tracker ---------- */
+.crown-wrap{position:fixed;right:18px;bottom:18px;z-index:45;font-family:var(--sans);display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:calc(100vw - 36px)}
+.crown-pill{display:inline-flex;align-items:center;gap:8px;background:#0d0d0f;color:#fff;border:1px solid #2e2e36;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:transform .2s,border-color .2s}
+.crown-pill:hover{transform:translateY(-1px);border-color:#f0b23a}
+.crown-pill:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.crown-dot{width:8px;height:8px;border-radius:50%;background:#f0b23a;flex:none}
+.crown-pill small{color:#9d9a93;font-weight:600;font-size:11px}
+.crown-drawer{width:min(320px,calc(100vw - 36px));background:#fff;border:1px solid var(--rule);border-top:3px solid #0d0d0f;border-radius:6px;padding:12px 14px;box-shadow:0 14px 36px rgba(0,0,0,.18);display:none}
+.crown-drawer.open{display:block}
+.crown-drawer h5{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.crown-list{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:12.5px;line-height:1.4}
+.crown-list li{display:grid;grid-template-columns:68px 1fr;gap:8px;padding:5px 7px;border-radius:4px;color:var(--ink2)}
+.crown-list li.on{background:#f7f4ec;color:var(--ink);font-weight:700}
+.crown-list li b{color:var(--ink)}
+@media(max-width:640px){
+  .crown-wrap{right:12px;bottom:12px}
+  .crown-pill{padding:7px 11px;font-size:11.5px}
+}

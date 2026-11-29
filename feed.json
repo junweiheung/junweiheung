@@ -13,6 +13,28 @@
   "language": "en-SG",
   "items": [
     {
+      "id": "open-vs-closed",
+      "url": "https://junweiheung.github.io/junweiheung/html/explainers/open-vs-closed.html",
+      "title": "Open Weights, Closed Doors: Open vs Closed AI Models",
+      "summary": "Half of AI's biggest labs sell answers through a locked API; the other half give away the model's weights for free. Yet almost none of those \"open\" models are open source in the way Linux is. What separates them, and when running your own beats renting.",
+      "content_text": "Half of AI's biggest labs sell answers through a locked API; the other half give away the model's weights for free. Yet almost none of those \"open\" models are open source in the way Linux is. What separates them, and when running your own beats renting.",
+      "date_published": "2026-11-28T09:00:00+08:00",
+      "tags": [
+        "AI models"
+      ],
+      "image": "https://junweiheung.github.io/junweiheung/images/thumbs/png/open-vs-closed.png",
+      "_bottleneck": {
+        "short": "Open vs closed AI",
+        "topic": "AI models",
+        "readMins": 11,
+        "stat": {
+          "big": "<1% → 3.4%",
+          "text": "The capability gap between top open and closed models: narrowed in 2024, reopened by test-time reasoning in 2025–2026."
+        },
+        "png": "https://junweiheung.github.io/junweiheung/images/thumbs/png/open-vs-closed.png"
+      }
+    },
+    {
       "id": "strange-etfs",
       "url": "https://junweiheung.github.io/junweiheung/html/explainers/strange-etfs.html",
       "title": "An ETF for Every Theory: The Strangest Funds",
@@ -648,28 +670,6 @@
           "text": "Share of the world's ocean-going tonnage covered for liability by the International Group's 12 clubs, by the clubs' own description."
         },
         "png": "https://junweiheung.github.io/junweiheung/images/thumbs/png/pi-clubs.png"
-      }
-    },
-    {
-      "id": "amd",
-      "url": "https://junweiheung.github.io/junweiheung/html/explainers/amd.html",
-      "title": "From a $2 Stock to the Trillion-Dollar Club: How AMD Came Back",
-      "summary": "In July 2015 AMD closed at $1.62 and analysts wondered if it would survive. Under Lisa Su it passed Intel, won OpenAI as an AI-chip customer, and briefly topped $1 trillion in September 2026.",
-      "content_text": "In July 2015 AMD closed at $1.62 and analysts wondered if it would survive. Under Lisa Su it passed Intel, won OpenAI as an AI-chip customer, and briefly topped $1 trillion in September 2026.",
-      "date_published": "2026-11-19T09:00:00+08:00",
-      "tags": [
-        "Semiconductors"
-      ],
-      "image": "https://junweiheung.github.io/junweiheung/images/thumbs/png/amd.png",
-      "_bottleneck": {
-        "short": "How AMD came back",
-        "topic": "Semiconductors",
-        "readMins": 19,
-        "stat": {
-          "big": "$1.62",
-          "text": "AMD's lowest close, July 2015, nine months into Lisa Su's time as CEO. Its market value was under $2 billion."
-        },
-        "png": "https://junweiheung.github.io/junweiheung/images/thumbs/png/amd.png"
       }
     }
   ]

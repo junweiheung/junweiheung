@@ -7,10 +7,58 @@
 window.TK_DATA = {
   steps: [
     { id: '155', y: 155, yr: '155', era: '永寿元年',
-      own: { liang: 'han', bing: 'han', sili: 'han', ji: 'han', you: 'han', liaodong: 'han', qing: 'han', yan: 'han', xu: 'han', yu: 'han', huainan: 'han', jiangdong: 'han', jingN: 'han', jingS: 'han', hanzhong: 'han', yi: 'han', jiao: 'han' },
+      own: { liang: 'han', bing: 'han', sili: 'han', ji: 'han', you: 'han', liaodong: 'han', qing: 'han', yan: 'han', xu: 'han', yu: 'han', huainan: 'han', jiangdong: 'han', jingN: 'han', jingS: 'han', hanzhong: 'han', yi: 'han', jiao: 'han', jiaozhi: 'han' },
       zh: { t: '曹操出生', x: '汉桓帝在位，宦官势力如日中天。这一年，曹操出生于沛国谯县。他的家世是一生的软肋：养祖父曹腾是历事四帝的宦官，官至中常侍、大长秋，封费亭侯；父亲曹嵩是曹腾的养子，生父是谁，陈寿说已无从查考。《武帝纪》没有写他的生年，155年是由他去世时“年六十六”倒推出来的。' },
       en: { t: 'Cao Cao is born', x: 'Emperor Huan reigns and the palace eunuchs are at the height of their power. Cao Cao is born in Qiao county, Pei. His ancestry will dog him all his life: his grandfather by adoption, Cao Teng, was a eunuch who served four emperors and was made a marquis, and his father Cao Song was Cao Teng’s adopted son, whose real parentage Chen Shou says no one could trace. The annals give no birth year; 155 is worked back from his age at death.' },
       q: { s: '《武帝纪》', c: '太祖武皇帝，沛国谯人也，姓曹，讳操，字孟德，汉相国参之后。桓帝世，曹腾为中常侍大长秋，封费亭侯。养子嵩嗣，官至太尉，莫能审其生出本末。', en: 'Emperor Wu was a man of Qiao in Pei, surnamed Cao, named Cao, styled Mengde, a descendant of the Han chancellor Cao Can. In Emperor Huan’s reign Cao Teng was a palace attendant and was enfeoffed as Marquis of Feiting. His adopted son Song succeeded him and rose to Grand Commandant; no one could establish where he came from.' } },
+
+    { id: '157', y: 157, yr: '156–158', era: '永寿二年至延熹元年',
+      own: {},
+      zh: { t: '五千六百万人', x: '157年的户口登记约有五千六百五十万人（刘昭注引《帝王世纪》）。到280年晋朝统一时，登记在册的人口还不到这个数字的三分之一（见第五部分）。这几年史书记下的多是灾异：156年十二月京师地震，157年七月河东地裂。' },
+      en: { t: 'Fifty-six million people', x: 'The registers of 157 count about 56.5 million people (the Diwang Shiji, as quoted by Liu Zhao). When Jin reunites the country in 280, its registers will hold fewer than a third as many (see Part 5). For these years the annals record mostly omens: an earthquake at the capital in the twelfth month of 156, the earth splitting open in Hedong in the seventh month of 157.' },
+      q: { s: '《后汉书·孝桓帝纪》', c: '秋七月，河东地裂。', en: 'In the seventh month of autumn the earth split open in Hedong.' } },
+
+    { id: '159', y: 159, yr: '159', era: '延熹二年',
+      own: {},
+      zh: { t: '梁冀之死', x: '出身外戚的大将军梁冀长期把持朝政。八月，桓帝依靠宦官单超、徐璜、具瑗、左悺、唐衡发兵包围梁冀府第，梁冀与妻子自杀。事后这五名宦官同时被封为县侯。皇帝借宦官之手夺回了权力，宦官从此成为朝中最强的势力。' },
+      en: { t: 'The fall of Liang Ji', x: 'The Grand General Liang Ji, of the empress’s family, has run the court for years. In the eighth month Emperor Huan turns to five eunuchs, Shan Chao, Xu Huang, Ju Yuan, Zuo Guan and Tang Heng, who send troops round Liang Ji’s mansion; Liang Ji and his wife kill themselves. All five eunuchs are made county marquises. The emperor has taken power back, but through the eunuchs, who are now the strongest force at court.' },
+      q: { s: '《后汉书·孝桓帝纪》', c: '其封超等五人为县侯，勋等七人为亭侯。', en: 'Let Shan Chao and the other four be made county marquises, and Xun and the other six village marquises.' } },
+
+    { id: '161', y: 161, yr: '161', era: '延熹四年',
+      own: {},
+      zh: { t: '刘备出生', x: '正月天下大疫；六月京兆、扶风和凉州地震。西北的羌人时叛时降，段熲等将领连年征讨。这一年，刘备出生于涿郡涿县。《先主传》没有记载他的生年，161年是由他去世时“年六十三”倒推出来的。' },
+      en: { t: 'Liu Bei is born', x: 'A great epidemic in the first month; in the sixth, earthquakes in the capital region and Liang province. In the north-west the Qiang rise again and again, and generals such as Duan Jiong campaign against them year after year. Liu Bei is born in Zhuo county. His biography gives no birth year; 161 is worked back from his age at death, sixty-three by the Chinese count.' },
+      q: { s: '《先主传》', c: '先主姓刘，讳备，字玄德，涿郡涿县人，汉景帝子中山靖王胜之后也。', en: 'The First Sovereign was surnamed Liu, named Bei, styled Xuande, a man of Zhuo county in Zhuo commandery, descended from Liu Sheng, Prince Jing of Zhongshan, a son of Emperor Jing of Han.' } },
+
+    { id: '163', y: 163, yr: '162–165', era: '延熹五至八年',
+      own: {},
+      zh: { t: '南方民变与窦皇后', x: '162年起，长沙、零陵一带接连有人起事，攻打桂阳、苍梧、南海、交阯，朝廷派兵征讨，数年才由荆州刺史度尚平定。164年十月桓帝南巡，到章陵祭祀祖宅。165年，桓帝废黜邓皇后，八月开始按田亩征收税钱，十月立贵人窦氏为皇后。这位窦皇后和她的父亲窦武，几年后将决定谁来继承皇位。' },
+      en: { t: 'Southern revolts and a new empress', x: 'From 162 rebels rise around Changsha and Lingling and attack Guiyang, Cangwu, Nanhai and Jiaozhi; it takes several years and several commanders before Du Shang, Inspector of Jing, puts them down. In the tenth month of 164 Emperor Huan tours the south and sacrifices at his family’s old home at Zhangling. In 165 he deposes Empress Deng; in the eighth month a cash tax is laid on farmland for the first time, and in the tenth he makes the concubine Dou his empress. She and her father, Dou Wu, will choose the next emperor.' },
+      q: { s: '《后汉书·孝桓帝纪》', c: '长沙、零陵贼起，攻桂阳、苍梧、南海、交址。', en: 'Rebels rose in Changsha and Lingling and attacked Guiyang, Cangwu, Nanhai and Jiaozhi.' } },
+
+    { id: '166', y: 166, yr: '166', era: '延熹九年',
+      own: {},
+      zh: { t: '第一次党锢', x: '司隶校尉李膺等官员依法惩治宦官的亲党。宦官一方上书，诬告他们结交太学生、结为朋党、诽谤朝廷。桓帝大怒，李膺等二百余人被捕入狱，名字登记在官府，这是第一次“党锢之祸”。同年司隶、豫州大饥，饿死的人有十分之四五。' },
+      en: { t: 'The first Partisan Prohibition', x: 'Officials led by Li Ying, Director of Retainers, have been punishing the eunuchs’ clients. The eunuchs’ side accuses them of forming a faction with the students of the Imperial Academy and slandering the court. The furious emperor has Li Ying and more than two hundred others jailed and their names entered in the government registers: the first of the Disasters of Partisan Prohibition. The same year famine in the capital province and Yu kills four or five people in every ten.' },
+      q: { s: '《后汉书·孝桓帝纪》', c: '司隶校尉李膺等二百馀人受诬为党人，并坐下狱，书名王府。', en: 'Li Ying, Director of Retainers, and more than two hundred others were falsely accused of being partisans and jailed, and their names were written in the government registers.' } },
+
+    { id: '168', y: 168, yr: '167–168', era: '永康元年 / 建宁元年',
+      own: {},
+      zh: { t: '灵帝即位', x: '167年六月大赦，党人获释回乡，但终身不得做官，名字仍记在官府。十二月桓帝去世（公历已是168年初），没有儿子。窦太后与父亲、大将军窦武迎立宗室刘宏，168年正月即位，年仅十二岁，是为汉灵帝。窦武与太傅陈蕃谋诛宦官，事情泄露；九月，中常侍曹节等假传诏书，杀死陈蕃、窦武。宦官重新掌控了朝廷。' },
+      en: { t: 'Emperor Ling, aged twelve', x: 'In the sixth month of 167 an amnesty frees the partisans, but they are sent home and barred from office for life, their names still on the registers. Emperor Huan dies in the twelfth month (early 168 by the Western calendar) without a son. Empress Dowager Dou and her father, the Grand General Dou Wu, choose a boy from a minor branch of the imperial clan, Liu Hong, who takes the throne in the first month of 168, aged twelve: Emperor Ling. Dou Wu and the Grand Tutor Chen Fan plan to destroy the eunuchs, but word gets out. In the ninth month the eunuch Cao Jie forges an edict, and Chen Fan and Dou Wu are killed. The eunuchs hold the court again.' },
+      q: { s: '《后汉书·孝灵帝纪》', c: '九月丁亥，中常侍曹节矫诏诛太傅陈蕃、大将军窦武。', en: 'On the dinghai day of the ninth month the eunuch Cao Jie forged an edict and put to death the Grand Tutor Chen Fan and the Grand General Dou Wu.' } },
+
+    { id: '169', y: 169, yr: '169', era: '建宁二年',
+      own: {},
+      zh: { t: '第二次党锢', x: '十月，宦官再兴党狱，诬告士大夫结为“钩党”。李膺、杜密等被捕，死于狱中的有一百多人，妻子儿女流放边地，他们的学生、旧部和亲属也一并禁锢。这是第二次“党锢之祸”。此后十五年，朝中几乎无人敢再批评宦官。' },
+      en: { t: 'The second Partisan Prohibition', x: 'In the tenth month the eunuchs strike again, accusing scholar-officials of forming “linked factions”. Li Ying, Du Mi and others are arrested and more than a hundred die in prison; their wives and children are exiled to the frontier, and their students, former subordinates and relatives are barred from office too. For the next fifteen years almost no one at court dares to criticise the eunuchs.' },
+      q: { s: '《后汉书·孝灵帝纪》', c: '皆为钩党，下狱，死者百馀人。', en: 'All were called members of linked factions and jailed; more than a hundred died.' } },
+
+    { id: '172', y: 172, yr: '170–173', era: '建宁三年至熹平二年',
+      own: {},
+      zh: { t: '饥荒与瘟疫', x: '党锢之后，灾荒接连不断。170年各地报告饥民相食；171年二月地震、海水倒灌，又逢大疫；172年六月窦太后去世；173年正月再次大疫。' },
+      en: { t: 'Famine and plague', x: 'After the proscriptions, disaster follows disaster. In 170 there are reports of starving people eating their own families; in 171 an earthquake, the sea flooding the land, and a great epidemic; Empress Dowager Dou dies in the sixth month of 172; another great epidemic comes in the first month of 173.' },
+      q: { s: '《后汉书·孝灵帝纪》', c: '河内人妇食夫，河南人夫食妇。', en: 'In Henei a wife ate her husband; in Henan a husband ate his wife.' } },
 
     { id: '174', y: 174, yr: '174', era: '熹平三年',
       own: {},
@@ -18,11 +66,65 @@ window.TK_DATA = {
       en: { t: 'A young officer in the capital', x: 'Emperor Ling reigns. After the Proscriptions of 166 and 169 barred hundreds of scholar-officials from office for life, the eunuchs run the court. The young Cao Cao is recommended as “filial and incorrupt” and enters government.' },
       q: { s: '《武帝纪》', c: '年二十，举孝廉为郎，除洛阳北部尉，迁顿丘令，征拜议郎。', en: 'At twenty he was recommended as filial and incorrupt and made a gentleman, then appointed Commandant of the Northern District of Luoyang; he was transferred to magistrate of Dunqiu, and summoned back as a Consultant.' } },
 
+    { id: '175', y: 175, yr: '175', era: '熹平四年',
+      own: {},
+      zh: { t: '熹平石经', x: '三月，灵帝下诏让儒者校正经书文字。蔡邕等人奏请正定经文，由蔡邕亲自书写，工匠刻在石碑上，立于洛阳太学门外，作为天下读书人的标准文本。本纪说是“五经”，《蔡邕传》说是“六经”。石碑刚立起来时，前来观看和抄写的车辆每天有一千多辆，堵塞了街道。' },
+      en: { t: 'The Xiping Stone Classics', x: 'In the third month the emperor orders scholars to fix the true text of the Classics. Cai Yong and others had asked for it, and Cai Yong writes out the text himself; masons cut it into stone tablets set up outside the gate of the Imperial Academy at Luoyang, a standard text for every student in the empire. The annals speak of five Classics, Cai Yong’s biography of six. When the tablets first go up, more than a thousand carriages a day come to look and copy, jamming the streets.' },
+      q: { s: '《后汉书·蔡邕列传》', c: '邕乃自书册于碑，使工镌刻立于太学门外。', en: 'Cai Yong himself wrote the text on the tablets and had masons carve them and set them up outside the gate of the Imperial Academy.' } },
+
+    { id: '176', y: 176, yr: '176', era: '熹平五年',
+      own: {},
+      zh: { t: '党锢扩大', x: '永昌太守曹鸾上书为党人申冤，被处死。灵帝随即下诏：党人的学生、旧部以及父兄子弟凡在任的，一律免官禁锢。' },
+      en: { t: 'The ban is widened', x: 'Cao Luan, Administrator of Yongchang, sends up a memorial pleading for the partisans and is executed in the marketplace. The emperor then orders that the partisans’ students, former subordinates, fathers, brothers and sons still in office all be dismissed and barred.' },
+      q: { s: '《后汉书·孝灵帝纪》', c: '诏党人门生故吏父兄子弟在位者，皆免官禁锢。', en: 'It was decreed that the partisans’ students, former subordinates, fathers, brothers, sons and younger brothers in office should all be dismissed and barred.' } },
+
+    { id: '177', y: 177, yr: '177', era: '熹平六年',
+      own: {},
+      zh: { t: '出塞讨鲜卑大败', x: '鲜卑连年侵扰北方边郡。八月，朝廷派护乌桓校尉夏育出高柳，与田晏等分路出塞讨伐鲜卑，结果大败而归。' },
+      en: { t: 'Defeat beyond the wall', x: 'Xianbei raids on the northern frontier have come year after year. In the eighth month the court sends Xia Yu, Colonel Protector of the Wuhuan, out from Gaoliu, with Tian Yan and others on other routes, to strike at the Xianbei beyond the wall. They are heavily defeated.' },
+      q: { s: '《后汉书·孝灵帝纪》', c: '护乌桓校尉夏育出高柳……并伐鲜卑，晏等大败。', en: 'Xia Yu, Colonel Protector of the Wuhuan, went out from Gaoliu… together they attacked the Xianbei, and Tian Yan and the others were heavily defeated.' } },
+
+    { id: '178', y: 178, yr: '178', era: '光和元年',
+      own: {},
+      zh: { t: '西邸卖官', x: '灵帝在鸿都门设立学校，招收学生。这一年他还开设“西邸”公开卖官：从关内侯到虎贲、羽林，交钱多少各有定价；他又私下让左右出卖三公九卿之位，三公一千万钱，九卿五百万钱。' },
+      en: { t: 'Offices for sale', x: 'Emperor Ling founds a school of his own at the Hongdu Gate of the palace. The same year he opens the Western Hostel to sell offices: from marquis within the passes down to the palace guards, each rank has its price. Through his attendants he privately sells even the highest posts: ten million cash for one of the Three Excellencies, five million for a minister.' },
+      q: { s: '《后汉书·孝灵帝纪》', c: '初开西邸卖官，自关内侯、虎贲、羽林，入钱各有差。私令左右卖公卿，公千万，卿五百万。', en: 'For the first time the Western Hostel was opened to sell offices; from marquis within the passes to the Tiger Braves and the Feathered Forest guards, each paid a different sum. He privately had his attendants sell the ranks of Excellency and minister: ten million for an Excellency, five million for a minister.' } },
+
+    { id: '179', y: 179, yr: '179', era: '光和二年',
+      own: {},
+      zh: { t: '阳球杀王甫', x: '春天大疫。新任司隶校尉阳球逮捕宦官王甫和太尉段熲，亲自拷问，酷刑用尽，王甫父子死于杖下，尸体被陈于夏城门示众，旁书“贼臣王甫”，段熲也死在狱中。但十月，阳球与步兵校尉刘纳等谋诛宦官，事情泄露，下狱而死。这一年，司马懿出生于河内温县。' },
+      en: { t: 'Yang Qiu and the eunuch Wang Fu', x: 'An epidemic in spring. Yang Qiu, the new Director of Retainers, arrests the eunuch Wang Fu and the Grand Commandant Duan Jiong and questions them himself under every kind of torture. Wang Fu and his son die under the rod, and Wang Fu’s body is displayed at the Xia gate under the placard “Wang Fu, traitor”; Duan Jiong also dies in prison. In the tenth month Yang Qiu and Liu Na, Colonel of Infantry, plot to kill the other eunuchs; the plot leaks and they die in prison too. Sima Yi is born this year in Wen county, Henei.' },
+      q: { s: '《后汉书·酷吏列传》', c: '球自临考甫等，五毒备极……父子悉死杖下。', en: 'Yang Qiu questioned Wang Fu and the others himself, using every one of the five tortures… father and son both died under the rod.' } },
+
+    { id: '181', y: 181, yr: '181', era: '光和四年',
+      own: {},
+      zh: { t: '诸葛亮出生', x: '灵帝在后宫中开设了一排排店铺，在宫里做起买卖。这一年诸葛亮出生于琅邪阳都，是西汉司隶校尉诸葛丰的后代。《诸葛亮传》说他234年去世时五十四岁，由此推得生年。' },
+      en: { t: 'Zhuge Liang is born', x: 'Emperor Ling has rows of shops built inside the palace and plays at trade. Zhuge Liang is born at Yangdu in Langya, a descendant of Zhuge Feng, a Director of Retainers under the Former Han. His age at death in 234, fifty-four, gives the year.' },
+      q: { s: '《后汉书·孝灵帝纪》', c: '是岁，帝作列肆于后宫。', en: 'This year the emperor set up rows of shops in the rear palace.' } },
+
+    { id: '182', y: 182, yr: '182', era: '光和五年',
+      own: {},
+      zh: { t: '孙权出生', x: '二月天下大疫。孙坚任下邳丞时，次子孙权出生（裴注引《江表传》）。《吴主传》说他252年去世时七十一岁，由此推得生年。' },
+      en: { t: 'Sun Quan is born', x: 'A great epidemic in the second month. Sun Jian, an assistant magistrate at Xiapi, has a second son, Sun Quan; the birth is recorded in the Jiangbiao Zhuan, quoted in Pei Songzhi’s notes, and his age at death in 252, seventy-one, gives the year.' },
+      q: { s: '裴注引《江表传》', c: '坚为下邳丞时，权生。', en: 'When Sun Jian was assistant magistrate of Xiapi, Sun Quan was born.' } },
+
+    { id: '183', y: 183, yr: '183', era: '光和六年',
+      own: {},
+      zh: { t: '苍天已死', x: '夏天大旱。钜鹿人张角自称“大贤良师”，用符水咒语为人治病，传播太平道，十余年间信徒达数十万，遍及八州。他把信众编为三十六“方”，各立首领，并散布谶言“苍天已死，黄天当立，岁在甲子，天下大吉”，用白土在京城官署和各州郡府门上写下“甲子”二字。下一个甲子年就是184年。' },
+      en: { t: '“The blue heaven is dead”', x: 'A drought in summer. For more than ten years Zhang Jue of Julu, calling himself the “Great Worthy and Good Teacher”, has healed the sick with charms and holy water and preached the Way of Great Peace; he has hundreds of thousands of followers across eight provinces. He organises them in thirty-six districts, each under its own commander, and spreads a prophecy: “The blue heaven is dead; the yellow heaven shall rise. In the year jiazi, great fortune for all under heaven.” The characters for jiazi are chalked on the gates of offices in the capital and the provinces. The next jiazi year is 184.' },
+      q: { s: '《后汉书·皇甫嵩传》', c: '苍天已死，黄天当立，岁在甲子，天下大吉。', en: '“The blue heaven is dead; the yellow heaven shall rise. In the year jiazi, great fortune for all under heaven.”' } },
+
     { id: '184', y: 184, yr: '184', era: '中平元年',
       own: {},
-      zh: { t: '黄巾起义', x: '巨鹿人张角以“太平道”传教十余年，信众遍布青、徐、幽、冀、荆、扬、兖、豫八州。184年，三十六方同日起事，头裹黄巾。朝廷解除党锢，派皇甫嵩、朱儁、卢植分路镇压，当年即击破主力，但各地余部和随之而起的“黑山”等武装延续多年。为平乱，朝廷允许地方募兵，种下了割据的根。' },
-      en: { t: 'The Yellow Turbans', x: 'For over a decade Zhang Jue of Julu had preached his “Way of Great Peace” across eight provinces. In 184 his thirty-six districts rose on the same day, wearing yellow headscarves. The court lifted the proscriptions and sent Huangfu Song, Zhu Jun and Lu Zhi against them; the main armies were broken within the year, but remnants and new bands such as the Black Mountain bandits fought on for years. To fight them the court let local officials raise their own troops, planting the seeds of the warlords.' },
+      zh: { t: '黄巾起义', x: '张角原定三月五日内外同时起事，大方马元义已在荆、扬聚集数万人，约定在邺会合。还没来得及发动，张角的弟子济南人唐周上书告密，马元义在洛阳被车裂。二月，三十六方提前同时起事，头裹黄巾。朝廷解除党锢，派皇甫嵩、朱儁、卢植分路镇压，当年即击破主力，但各地余部和随之而起的“黑山”等武装延续多年。为平乱，朝廷允许地方募兵，种下了割据的根。' },
+      en: { t: 'The Yellow Turbans', x: 'The rising was planned for the fifth day of the third month. Ma Yuanyi, one of the district leaders, had gathered tens of thousands in Jing and Yang to meet at Ye, but before they could move one of Zhang Jue’s disciples, Tang Zhou of Jinan, informed on them, and Ma Yuanyi was torn apart by chariots at Luoyang. In the second month the thirty-six districts rose at once, wearing yellow headscarves. The court lifted the proscriptions and sent Huangfu Song, Zhu Jun and Lu Zhi against them; the main armies were broken within the year, but remnants and new bands such as the Black Mountain bandits fought on for years. To fight them the court let local officials raise their own troops, planting the seeds of the warlords.' },
       q: { s: '《武帝纪》', c: '光和末，黄巾起。拜骑都尉，讨颍川贼。', en: 'At the end of the Guanghe era the Yellow Turbans rose. He was made Chief Commandant of Cavalry and attacked the rebels in Yingchuan.' } },
+
+    { id: '185', y: 185, yr: '185–186', era: '中平二至三年',
+      own: {},
+      zh: { t: '南宫大火', x: '185年正月又发大疫；二月南宫失火，烧了半个月才熄灭；同月朝廷下令天下田地每亩加税十钱。黑山张牛角等十余支武装同时起事，四处劫掠。八月车骑将军张温讨伐凉州的北宫伯玉，十一月在美阳击破之。186年二月，江夏兵赵慈反叛，杀南阳太守秦颉；灵帝又修复玉堂殿，铸铜人四座。' },
+      en: { t: 'The Southern Palace burns', x: 'Another great epidemic in the first month of 185. In the second the Southern Palace catches fire and burns for half a month, and a tax of ten cash is laid on every mu of land in the empire. More than ten bands of Black Mountain bandits under Zhang Niujiao and others rise and plunder wherever they go. In the eighth month the General of Chariots and Cavalry, Zhang Wen, marches against Beigong Boyu in Liang province, and beats him at Meiyang in the eleventh. In the second month of 186 Zhao Ci, a soldier of Jiangxia, rebels and kills the Administrator of Nanyang; the emperor has the Jade Hall rebuilt and four bronze giants cast.' },
+      q: { s: '《后汉书·孝灵帝纪》', c: '二月己酉，南宫大灾，火半月乃灭。', en: 'On the jiyou day of the second month there was a great fire in the Southern Palace; it burned for half a month before it went out.' } },
 
     { id: '187', y: 187, yr: '187–188', era: '中平四至五年',
       own: { liang: 'mateng', yi: 'liuzhang' },
@@ -62,7 +164,7 @@ window.TK_DATA = {
       q: { s: '《武帝纪》', c: '秋，太祖征陶谦，下十余城，谦守城不敢出。', en: 'In autumn he attacked Tao Qian and took more than ten cities; Tao Qian shut himself in and dared not come out.' } },
 
     { id: '194', y: 194, yr: '194', era: '兴平元年',
-      own: { xu: 'liubei', jiao: 'shixie' },
+      own: { xu: 'liubei', jiao: 'shixie', jiaozhi: 'shixie' },
       nm: { liuzhang: ['Liu Zhang', '刘璋'] },
       zh: { t: '兖州之变', x: '曹操再征徐州，后方的张邈、陈宫迎吕布入兖州，各郡县纷纷响应，曹操几乎失去全部根据地。这一年关东大旱、蝗灾，粮价飞涨，人相食。陶谦病死，临终把徐州托付给刘备。益州牧刘焉去世，其子刘璋继位。' },
       en: { t: 'Yan rises against Cao Cao', x: 'While Cao Cao is again attacking Xu, Zhang Miao and Chen Gong invite Lü Bu into Yan, and nearly every county goes over to him; Cao Cao almost loses everything. Drought and locusts hit the east, grain prices soar and people eat each other. Tao Qian dies and leaves Xu to Liu Bei. In Yi, Liu Yan dies and his son Liu Zhang succeeds him.' },
@@ -161,7 +263,7 @@ window.TK_DATA = {
       q: { s: '《武帝纪》', c: '秋七月，自涡入淮，出肥水，军合肥。', en: 'In the seventh month he went from the Guo River into the Huai, out by the Fei, and camped at Hefei.' } },
 
     { id: '210', y: 210, yr: '210', era: '建安十五年',
-      own: { jiao: 'sun' },
+      own: { jiao: 'sun', jiaozhi: 'sun' },
       zh: { t: '唯才是举', x: '周瑜在准备西取益州时病逝，年三十六，鲁肃接任，主张借荆州南郡给刘备共拒曹操。孙权派步骘为交州刺史，士燮兄弟归附东吴。曹操发布《求贤令》，在邺城修建铜雀台。' },
       en: { t: 'Talent above all', x: 'Zhou Yu dies at 36 while preparing to march on Yi. His successor Lu Su argues for lending Nan commandery in Jing to Liu Bei so the two can hold off Cao Cao together. Sun Quan sends Bu Zhi to govern Jiao, and Shi Xie and his brothers submit to Wu. Cao Cao issues his edict seeking talent and builds the Bronze Bird Terrace at Ye.' },
       q: { s: '《武帝纪》', c: '若必廉士而后可用，则齐桓其何以霸世！……二三子其佐我明扬仄陋，唯才是举，吾得而用之。', en: '“If only men of spotless integrity could be employed, how could Duke Huan of Qi have become overlord of the world? Help me find those of humble station: talent is the only test, and I will use them.”' } },
@@ -264,6 +366,24 @@ window.TK_DATA = {
       zh: { t: '平定辽东', x: '辽东的公孙渊自立为燕王，魏明帝曹叡派司马懿出征。司马懿围攻襄平，城破后大肆屠戮，辽东并入魏国。239年正月曹叡病逝，年仅八岁的曹芳即位，由曹爽与司马懿共同辅政。' },
       en: { t: 'Liaodong falls', x: 'Gongsun Yuan of Liaodong declares himself King of Yan, and Emperor Cao Rui sends Sima Yi against him. Sima Yi takes Xiangping and massacres many of its people, and Liaodong becomes part of Wei. Cao Rui dies in the first month of 239; the eight-year-old Cao Fang succeeds him with Cao Shuang and Sima Yi as joint regents.' } },
 
+    { id: '241', y: 241, yr: '240–243', era: '正始元年至四年',
+      own: {},
+      zh: { t: '樊城之围与吴国立储', x: '241年五月，吴将朱然等围攻襄阳对岸的樊城，太傅司马懿率军抵御。同月，孙权的太子孙登去世。242年正月，孙权立孙和为太子，八月又立孙霸为鲁王。两位皇子的争斗将使吴国朝廷分裂十年。' },
+      en: { t: 'Fancheng, and a new heir in Wu', x: 'In the fifth month of 241 the Wu general Zhu Ran lays siege to Fancheng, across the Han river from Xiangyang, and the Grand Tutor Sima Yi leads an army to meet him. The same month Sun Quan’s heir, Sun Deng, dies. In the first month of 242 Sun Quan makes his son Sun He crown prince, and in the eighth makes another son, Sun Ba, Prince of Lu. The two princes’ rivalry will split the Wu court for a decade.' },
+      q: { s: '《三少帝纪》', c: '夏五月，吴将朱然等围襄阳之樊城，太傅司马宣王率衆拒之。', en: 'In the fifth month of summer the Wu general Zhu Ran and others besieged Fancheng by Xiangyang; the Grand Tutor Sima Yi led an army to resist them.' } },
+
+    { id: '244', y: 244, yr: '244–245', era: '正始五至六年',
+      own: {},
+      zh: { t: '曹爽伐蜀，陆逊之死', x: '244年二月，大将军曹爽率大军伐蜀，五月引军而还。245年二月，东吴丞相陆逊去世。他曾上疏说太子是正统，鲁王只是藩臣，应当分出尊卑；孙权屡次派使者斥责他，陈寿说陆逊因此愤恨而死，年六十三。' },
+      en: { t: 'Cao Shuang marches on Shu; Lu Xun dies', x: 'In the second month of 244 the Grand General Cao Shuang leads a great army against Shu; by the fifth month he has pulled back. In the second month of 245 Lu Xun, now Chancellor of Wu, dies. He had warned Sun Quan that the crown prince was the true heir and the Prince of Lu only a vassal, to be ranked below him; Sun Quan sent envoy after envoy to rebuke him, and Chen Shou says he died of anger and grief, aged sixty-three.' },
+      q: { s: '《陆逊传》', c: '权累遣中使责让逊，逊愤恚致卒，时年六十三，家无馀财。', en: 'Sun Quan sent palace envoys again and again to rebuke him; Lu Xun died of anger and grief, aged sixty-three, leaving his family no wealth.' } },
+
+    { id: '247', y: 247, yr: '246–248', era: '正始七至九年',
+      own: {},
+      zh: { t: '远征高句丽，司马懿称病', x: '246年二月，幽州刺史毌丘俭讨伐东北的高句丽，《毌丘俭传》说他束马悬车登上丸都，攻破了高句丽的都城；五月又击破濊貊。在洛阳，曹爽越来越专断；247年五月，司马懿称病，不再过问政事（《晋书·宣帝纪》）。' },
+      en: { t: 'Goguryeo, and Sima Yi stays home', x: 'In the second month of 246 Guanqiu Jian, Inspector of You, campaigns against Goguryeo in the north-east; his biography says his men tied up their horses and slung up their carts to climb to its capital, Wandu, and sacked it. In the fifth month he beats the Ye and Mo peoples too. At Luoyang Cao Shuang rules more and more on his own; in the fifth month of 247 Sima Yi pleads illness and stops taking part in government (Book of Jin).' },
+      q: { s: '《毌丘俭传》', c: '俭遂束马县车，以登丸都，屠句骊所都。', en: 'Guanqiu Jian tied up the horses and slung up the carts to climb to Wandu, and sacked the Goguryeo capital.' } },
+
     { id: '249', y: 249, yr: '249', era: '正始十年 / 嘉平元年',
       own: {},
       zh: { t: '高平陵之变', x: '曹爽专权，排挤司马懿。正月，曹爽兄弟陪同曹芳出城拜谒明帝的高平陵，司马懿趁机关闭洛阳城门，控制禁军，奏免曹爽兄弟官职。曹爽交出兵权后，不久即以谋反罪与党羽一同被诛灭三族。魏国大权从此落入司马氏手中。' },
@@ -275,20 +395,86 @@ window.TK_DATA = {
       zh: { t: '司马懿与孙权相继去世', x: '251年，太尉王凌在淮南谋废曹芳，司马懿亲自出兵，王凌自杀；同年八月司马懿去世，长子司马师继续掌权。252年，孙权在晚年储位之争（“二宫之争”）的阴影中去世，年幼的孙亮即位，诸葛恪辅政。' },
       en: { t: 'Sima Yi and Sun Quan die', x: 'In 251 Wang Ling plots in Huainan to depose the emperor; Sima Yi marches against him and Wang Ling kills himself. Sima Yi dies in the eighth month, and his eldest son Sima Shi takes over. In 252 Sun Quan dies in the shadow of the bitter succession quarrel between two of his sons; the young Sun Liang succeeds him with Zhuge Ke as regent.' } },
 
+    { id: '253', y: 253, yr: '253', era: '嘉平五年 / 建兴二年（吴）',
+      own: {},
+      zh: { t: '诸葛恪围新城', x: '吴国辅政的诸葛恪倾国北伐。四月围攻合肥新城，久攻不下，军中大疫，士卒死者过半，只得撤回。十月，武卫将军孙峻在宴会上伏兵将他杀死。' },
+      en: { t: 'Zhuge Ke at the new fort', x: 'Zhuge Ke, regent of Wu, takes the whole army north. In the fourth month he lays siege to the new fort at Hefei, but it holds; an epidemic kills more than half his men and he has to retreat. In the tenth month, at a banquet, the General of the Guard Sun Jun has soldiers hidden in the hall kill him.' },
+      q: { s: '《孙亮传》', c: '夏四月，围新城，大疫，兵卒死者大半。', en: 'In the fourth month of summer he besieged the new fort; a great epidemic broke out and more than half the soldiers died.' } },
+
+    { id: '254', y: 254, yr: '254–255', era: '嘉平六年至正元二年',
+      own: {},
+      zh: { t: '废帝与淮南之叛', x: '254年，掌权的大将军司马师废黜魏帝曹芳，十月迎立年少的高贵乡公曹髦。255年正月，镇东将军毌丘俭、扬州刺史文钦在淮南起兵反对司马师。毌丘俭兵败被杀，首级传送京城，文钦逃奔东吴。司马师不久在许昌去世，弟弟司马昭接掌大权。' },
+      en: { t: 'An emperor deposed, a revolt in Huainan', x: 'In 254 Sima Shi, the Grand General who now rules Wei, deposes the emperor Cao Fang, and in the tenth month the young Cao Mao takes the throne. In the first month of 255 Guanqiu Jian, General Guarding the East, and Wen Qin, Inspector of Yang, rise in Huainan against Sima Shi. Guanqiu Jian is beaten and beheaded and his head sent to the capital; Wen Qin flees to Wu. Sima Shi dies at Xuchang soon after, and his brother Sima Zhao takes his place.' },
+      q: { s: '《三少帝纪》', c: '二年春正月乙丑，镇东将军毌丘俭、杨州刺史文钦反。', en: 'On the yichou day of the first month of the second year, Guanqiu Jian, General Guarding the East, and Wen Qin, Inspector of Yang, rebelled.' } },
+
+    { id: '257', y: 257, yr: '257–258', era: '甘露二至三年',
+      own: {},
+      zh: { t: '诸葛诞与孙綝', x: '257年，诸葛诞拒绝入朝，在寿春起兵反抗司马昭，杀扬州刺史乐綝，东吴派兵相助。司马昭大军围城，258年二月攻破寿春，斩诸葛诞。在吴国，权臣孙綝于258年废黜吴主孙亮，十月迎立孙休；十二月腊日朝会上，孙休命武士当场捆缚孙綝，即日处死。' },
+      en: { t: 'Zhuge Dan, and Sun Chen', x: 'In 257 Zhuge Dan refuses a summons to the capital and rises at Shouchun against Sima Zhao, killing the Inspector of Yang, Yue Lin; Wu sends troops to help him. Sima Zhao’s army surrounds the city, and in the second month of 258 storms it and beheads Zhuge Dan. In Wu the strongman Sun Chen deposes the young Sun Liang in 258, and in the tenth month puts his brother Sun Xiu on the throne. In the twelfth month, at the winter-festival audience, Sun Xiu has his guards seize Sun Chen in front of the court; he is executed the same day.' },
+      q: { s: '《孙休传》', c: '十二月戊辰腊，百僚朝贺，公卿升殿，诏武士缚綝，即日伏诛。', en: 'On the wuchen day of the twelfth month, the winter festival, the officials came to court; when the ministers had gone up into the hall, the emperor ordered his guards to bind Sun Chen, and he was executed that same day.' } },
+
+    { id: '260', y: 260, yr: '260', era: '甘露五年 / 景元元年',
+      own: {},
+      zh: { t: '高贵乡公之死', x: '五月，年仅二十岁的魏帝曹髦去世。陈寿只写了一个“卒”字；裴注引《汉晋春秋》说，曹髦说出“司马昭之心，路人所知也”，率宫中侍从讨伐司马昭，被司马昭的部下杀死。六月，曹奂即位。' },
+      en: { t: 'The death of Cao Mao', x: 'In the fifth month the twenty-year-old emperor Cao Mao dies. Chen Shou writes only that he “died”. The Han Jin Chunqiu, quoted in Pei Songzhi’s notes, says he declared that “everyone in the street knows what Sima Zhao has in mind”, led his palace attendants out against him, and was killed by Sima Zhao’s men. In the sixth month Cao Huan takes the throne.' },
+      q: { s: '《三少帝纪》', c: '五月己丑，高贵乡公卒，年二十。', en: 'On the jichou day of the fifth month the Duke of Gaogui village died, aged twenty.' } },
+
+    { id: '262', y: 262, yr: '261–262', era: '景耀四至五年（蜀）',
+      own: {},
+      zh: { t: '姜维退守沓中', x: '蜀汉大将军姜维多次北伐。262年他再次出兵侯和，被魏将邓艾击败，退到沓中驻扎。' },
+      en: { t: 'Jiang Wei falls back', x: 'Jiang Wei, Shu’s commander, has marched north again and again. In 262 he leads another army out to Houhe, is beaten by the Wei general Deng Ai, and falls back to Tazhong, where he stays.' },
+      q: { s: '《后主传》', c: '是岁，姜维复率衆出侯和，为邓艾所破，还住沓中。', en: 'This year Jiang Wei again led his troops out to Houhe, was beaten by Deng Ai, and went back to stay at Tazhong.' } },
+
     { id: '263', y: 263, yr: '263', era: '景元四年',
-      own: { liang: 'cao', hanzhong: 'cao', yi: 'cao' },
-      zh: { t: '蜀汉灭亡', x: '掌权的司马昭派钟会、邓艾、诸葛绪三路伐蜀。姜维在剑阁挡住钟会，邓艾却从阴平小道翻山越岭直取江油、绵竹，诸葛亮之子诸葛瞻、孙子诸葛尚战死。刘禅开成都投降，蜀汉灭亡，立国四十三年。' },
-      en: { t: 'The fall of Shu', x: 'Sima Zhao, now ruling Wei, sends Zhong Hui, Deng Ai and Zhuge Xu against Shu. Jiang Wei holds Zhong Hui at Jiange, but Deng Ai crosses the mountains by the Yinping path and strikes at Jiangyou and Mianzhu, where Zhuge Liang’s son Zhuge Zhan and grandson Zhuge Shang die fighting. Liu Shan surrenders Chengdu. Shu Han has lasted 43 years.' } },
+      own: { liang: 'cao', hanzhong: 'cao', yi: 'cao', jiaozhi: 'other' },
+      zh: { t: '蜀汉灭亡', x: '掌权的司马昭派钟会、邓艾、诸葛绪三路伐蜀。姜维在剑阁挡住钟会，邓艾却从阴平小道翻山越岭直取江油、绵竹，诸葛亮之子诸葛瞻、孙子诸葛尚战死。刘禅开成都投降，蜀汉灭亡，立国四十三年。在遥远的南方，五月交阯郡吏吕兴等人杀死吴国太守孙諝；次年吕兴率三郡归附魏国，但魏国的任命还没送到，他就被部下杀死。' },
+      en: { t: 'The fall of Shu', x: 'Sima Zhao, now ruling Wei, sends Zhong Hui, Deng Ai and Zhuge Xu against Shu. Jiang Wei holds Zhong Hui at Jiange, but Deng Ai crosses the mountains by the Yinping path and strikes at Jiangyou and Mianzhu, where Zhuge Liang’s son Zhuge Zhan and grandson Zhuge Shang die fighting. Liu Shan surrenders Chengdu. Shu Han has lasted 43 years. Far to the south, in the fifth month, officials of Jiaozhi led by Lü Xing kill the Wu administrator, Sun Xu; the next year Lü Xing offers his three commanderies to Wei, but his own men kill him before Wei’s appointment arrives.' } },
 
     { id: '265', y: 265, yr: '265–266', era: '咸熙二年 / 泰始元年',
-      own: { liang: 'jin', bing: 'jin', sili: 'jin', ji: 'jin', you: 'jin', liaodong: 'jin', qing: 'jin', yan: 'jin', xu: 'jin', yu: 'jin', huainan: 'jin', jingN: 'jin', hanzhong: 'jin', yi: 'jin' },
+      own: { liang: 'jin', bing: 'jin', sili: 'jin', ji: 'jin', you: 'jin', liaodong: 'jin', qing: 'jin', yan: 'jin', xu: 'jin', yu: 'jin', huainan: 'jin', jingN: 'jin', hanzhong: 'jin', yi: 'jin', jiaozhi: 'jin' },
       zh: { t: '晋代魏', x: '司马昭去世，其子司马炎继任晋王。同年十二月（公历已是266年初），司马炎逼魏元帝曹奂禅让，建立晋朝，是为晋武帝。曹魏立国四十六年而亡，正如四十五年前曹丕代汉。' },
       en: { t: 'Jin replaces Wei', x: 'Sima Zhao dies and his son Sima Yan succeeds him as King of Jin. In the twelfth month (early 266 by the Western calendar) Sima Yan makes the last Wei emperor, Cao Huan, abdicate and founds the Jin dynasty. Wei falls after 46 years, the same way Cao Pi took the throne from the Han.' } },
 
-    { id: '280', y: 280, yr: '280', era: '太康元年',
-      own: { jingS: 'jin', jiangdong: 'jin', jiao: 'jin' },
-      zh: { t: '三国归晋', x: '晋军六路伐吴，王濬率楼船从益州顺江而下，直抵建业。吴主孙皓投降，东吴灭亡。自184年黄巾起义算起近百年的分裂与战乱结束，但晋朝的统一不到二十年就在“八王之乱”中瓦解。' },
-      en: { t: 'All under Jin', x: 'Jin attacks Wu on six fronts; Wang Jun brings a fleet of tower ships down the Yangtze from Yi to Jianye. Sun Hao, the last ruler of Wu, surrenders. Almost a century of division and war since the Yellow Turbans is over, though Jin’s unity will fall apart within twenty years in the War of the Eight Princes.' },
+    { id: '268', y: 268, yr: '267–268', era: '泰始三至四年',
+      own: {},
+      zh: { t: '晋律与交阯之战', x: '268年正月，晋朝颁行新律令（泰始律）。同年，吴主孙皓派交州刺史刘俊、前部督修则进攻交阯，被晋将毛炅等击败，二人战死。' },
+      en: { t: 'A new law code, a battle for Jiaozhi', x: 'In the first month of 268 Jin issues its new code of laws, the Taishi code. The same year Sun Hao, now ruling Wu, sends Liu Jun, Inspector of Jiao, and Xiu Ze to retake Jiaozhi; they are beaten by Jin commanders under Mao Jiong and both are killed.' },
+      q: { s: '《孙皓传》', c: '是岁，遣交州刺史刘俊、前部督修则等入击交址，为晋将毛炅等所破，皆死。', en: 'This year Liu Jun, Inspector of Jiao, and Xiu Ze, commander of the vanguard, were sent to attack Jiaozhi; they were beaten by the Jin general Mao Jiong and others, and both died.' } },
+
+    { id: '269', y: 269, yr: '269', era: '泰始五年 / 建衡元年（吴）',
+      own: {},
+      zh: { t: '羊祜镇荆州', x: '二月，晋武帝任命尚书左仆射羊祜都督荆州诸军事，与吴国隔境对峙。十一月，吴国派虞汜、薛珝、陶璜由荆州出兵，再攻交阯。' },
+      en: { t: 'Yang Hu takes command in Jing', x: 'In the second month Emperor Wu of Jin puts Yang Hu, a senior minister, in command of all forces in Jing province, facing Wu across the frontier. In the eleventh month Wu sends another army under Yu Si, Xue Xu and Tao Huang through its own part of Jing to attack Jiaozhi.' },
+      q: { s: '《晋书·武帝纪》', c: '以尚书左仆射羊祜都督荆州诸军事。', en: 'Yang Hu, Left Deputy Director of the Secretariat, was made commander of all forces in Jing province.' } },
+
+    { id: '271', y: 271, yr: '271', era: '泰始七年 / 建衡三年（吴）',
+      own: { jiaozhi: 'sun' },
+      zh: { t: '吴收复交阯', x: '吴将虞汜、陶璜攻破交阯，擒杀晋朝所设的守将，九真、日南两郡也重新归属吴国。同年，蜀汉后主刘禅在洛阳去世。' },
+      en: { t: 'Wu takes back Jiaozhi', x: 'Yu Si and Tao Huang take Jiaozhi, capturing and killing the commanders Jin had installed, and Jiuzhen and Rinan return to Wu as well. In Luoyang, Liu Shan, the last ruler of Shu, dies the same year.' },
+      q: { s: '《孙皓传》', c: '是岁，汜、璜破交址，禽杀晋所置守将，九真、日南皆还属。', en: 'This year Yu Si and Tao Huang broke Jiaozhi and captured and killed the commanders Jin had installed; Jiuzhen and Rinan both returned to Wu.' } },
+
+    { id: '272', y: 272, yr: '272', era: '泰始八年 / 凤皇元年（吴）',
+      own: {},
+      zh: { t: '步阐之叛', x: '八月，吴主孙皓征召西陵督步阐入朝，步阐不应，据西陵城投降晋朝。陆逊之子陆抗率军围攻，攻破西陵，诛灭步阐全族。' },
+      en: { t: 'Bu Chan goes over to Jin', x: 'In the eighth month Sun Hao summons Bu Chan, commander at Xiling at the mouth of the Yangtze gorges, to court. Bu Chan refuses and hands the city over to Jin. Lu Kang, Lu Xun’s son, besieges and takes Xiling and wipes out Bu Chan’s clan.' },
+      q: { s: '《孙皓传》', c: '凤皇元年秋八月，徵西陵督步阐。阐不应，据城降晋。', en: 'In the eighth month of autumn in the first year of Fenghuang, Bu Chan, commander at Xiling, was summoned. He did not answer, held the city and went over to Jin.' } },
+
+    { id: '274', y: 274, yr: '274', era: '泰始十年 / 凤皇三年（吴）',
+      own: {},
+      zh: { t: '陆抗去世', x: '七月，孙皓派二十五名使者分赴各州郡，搜捕逃亡和叛离的人。同月，镇守长江中游的吴国大司马陆抗去世。' },
+      en: { t: 'Lu Kang dies', x: 'In the seventh month Sun Hao sends twenty-five envoys round the provinces to hunt down people who have fled or deserted. The same month Lu Kang, Grand Marshal and Wu’s commander on the middle Yangtze, dies.' },
+      q: { s: '《孙皓传》', c: '秋七月，遣使者二十五人分至州郡，科出亡叛。大司马陆抗卒。', en: 'In the seventh month of autumn twenty-five envoys were sent to the provinces and commanderies to search out runaways and deserters. The Grand Marshal Lu Kang died.' } },
+
+    { id: '278', y: 278, yr: '275–278', era: '咸宁元年至四年',
+      own: {},
+      zh: { t: '羊祜之死', x: '咸宁初年，羊祜升任征南大将军，上疏主张“引梁、益之兵水陆俱下”，一举灭吴；王濬奉诏在益州修造大船，连船为筏。278年十一月羊祜去世，年五十八，杜预接替他都督荆州诸军事。' },
+      en: { t: 'Yang Hu’s plan', x: 'Early in the Xianning era Yang Hu, now General Who Conquers the South, sends up a plan to destroy Wu by bringing “the troops of Liang and Yi down by water and land together”; Wang Jun, under orders, builds great ships in Yi and lashes them together. In the eleventh month of 278 Yang Hu dies, aged fifty-eight, and Du Yu takes over the command in Jing.' },
+      q: { s: '《晋书·羊祜传》', c: '今若引梁益之兵水陆俱下……', en: '“If we now bring the troops of Liang and Yi down by water and land together…”' } },
+
+    { id: '280', y: 280, yr: '279–280', era: '咸宁五年 / 太康元年',
+      own: { jingS: 'jin', jiangdong: 'jin', jiao: 'jin', jiaozhi: 'jin' },
+      zh: { t: '三国归晋', x: '279年十一月，晋军大举伐吴，分六路进兵，王濬率楼船从益州顺江而下，直抵建业。吴主孙皓投降，东吴灭亡。自184年黄巾起义算起近百年的分裂与战乱结束，但晋朝的统一不到二十年就在“八王之乱”中瓦解。' },
+      en: { t: 'All under Jin', x: 'In the eleventh month of 279 Jin attacks Wu on six fronts; Wang Jun brings a fleet of tower ships down the Yangtze from Yi to Jianye. Sun Hao, the last ruler of Wu, surrenders. Almost a century of division and war since the Yellow Turbans is over, though Jin’s unity will fall apart within twenty years in the War of the Eight Princes.' },
       q: { s: '《武帝纪》评', c: '太祖运筹演谋，鞭挞宇内，揽申、商之法术，该韩、白之奇策……抑可谓非常之人，超世之杰矣。', en: 'Chen Shou’s verdict on Cao Cao: “He planned and schemed and whipped the realm into shape, gathering the methods of the Legalists and the stratagems of the great generals… He can truly be called an extraordinary man, a hero beyond his age.”' } }
   ],
 
@@ -345,6 +531,7 @@ window.TK_DATA = {
     liubei: {
       n: ['Liu Bei', '刘备'], zh: '劉備', ch: ['劉', '刘'], born: 161, died: 223, fac: 'liubei',
       life: {
+        '161': ['zhuo', '生于涿郡涿县。', 'Born in Zhuo county.'],
         '174': ['zhuo', '涿郡涿县人，汉景帝之子中山靖王刘胜之后。少年丧父，与母亲以贩履织席为业。十五岁时与公孙瓒一同师事卢植。', 'From Zhuo, a descendant of Liu Sheng, Prince Jing of Zhongshan, son of Emperor Jing of Han. His father died young, and he and his mother lived by selling sandals and weaving mats. At fifteen he studied under Lu Zhi alongside Gongsun Zan.'],
         '184': ['zhuo', '得中山大商张世平、苏双资助，与关羽、张飞组织乡勇讨伐黄巾，因功任安喜县尉。督邮来县办事，他求见不得，直入将督邮捆绑，杖打二百，解下官印挂在督邮脖子上，弃官而去。', 'Funded by the horse traders Zhang Shiping and Su Shuang, he raises a band with Guan Yu and Zhang Fei against the Yellow Turbans and is made commandant of Anxi county. When an inspector refuses to see him, he ties the man up, gives him two hundred strokes, hangs his seal of office round the inspector’s neck and leaves.'],
         '187': ['gaotang', '先后任下密丞、高唐尉，升任高唐令。', 'He serves as assistant magistrate of Xiami, then commandant and magistrate of Gaotang.'],
@@ -378,7 +565,8 @@ window.TK_DATA = {
     sunquan: {
       n: ['Sun Quan', '孙权'], zh: '孫權', ch: ['孫', '孙'], born: 182, died: 252, fac: 'sun',
       life: {
-        '184': ['xiapi', '182年生于下邳，当时父亲孙坚任下邳丞。孙坚此时随朱儁讨伐黄巾，以勇猛闻名。', 'Born in 182 at Xiapi, where his father Sun Jian was an assistant magistrate. Sun Jian is now fighting the Yellow Turbans under Zhu Jun and making his name.'],
+        '182': ['xiapi', '生于下邳，当时父亲孙坚任下邳丞。', 'Born at Xiapi, where his father Sun Jian is an assistant magistrate.'],
+        '184': ['xiapi', '父亲孙坚此时随朱儁讨伐黄巾，以勇猛闻名。', 'His father Sun Jian is now fighting the Yellow Turbans under Zhu Jun and making his name.'],
         '190': ['shu', '父亲孙坚随关东联军讨伐董卓，兄长孙策把家安置在庐江舒县，与周瑜结为好友。', 'His father joins the war against Dong Zhuo, and his elder brother Sun Ce settles the family at Shu in Lujiang, where Sun Ce befriends Zhou Yu.'],
         '191': ['shu', '孙坚在阳人大破董卓军，攻入洛阳，随后奉袁术之命攻打刘表，在襄阳附近中伏身亡。孙策年仅十七。', 'Sun Jian beats Dong Zhuo at Yangren and enters Luoyang, then, sent by Yuan Shu against Liu Biao, is ambushed and killed near Xiangyang. Sun Ce is seventeen.'],
         '195': ['wu', '兄长孙策从袁术处借兵渡江，横扫江东，孙权随兄征战。', 'Sun Ce borrows troops from Yuan Shu and conquers the south-east; Sun Quan goes with him.'],
@@ -397,7 +585,9 @@ window.TK_DATA = {
         '229': ['jianye', '四月在武昌称帝，秋天迁都建业，与蜀汉约定中分天下。', 'He becomes emperor at Wuchang in the fourth month and moves to Jianye in the autumn, agreeing with Shu how to divide the world between them.'],
         '234': ['hefei', '配合诸葛亮北伐，亲率十万人攻打合肥新城，无功而返。', 'In concert with Zhuge Liang he attacks the new fort at Hefei with 100,000 men, without success.'],
         '238': ['jianye', '他晚年猜忌日深，宠信校事吕壹，大臣多受迫害，后来他杀吕壹并向群臣致歉。', 'Growing suspicious in old age, he lets the inspector Lü Yi persecute officials, then has him executed and apologises to his ministers.'],
-        '251': ['jianye', '太子孙和与鲁王孙霸争储（“二宫之争”），朝臣分裂，陆逊因受斥责忧愤而死（245年）。250年他废孙和、赐死孙霸，立幼子孙亮。252年四月去世，年七十一（虚岁）。', 'The struggle between his heir Sun He and Sun Ba, Prince of Lu, splits the court; Lu Xun dies in 245 after being rebuked. In 250 he deposes Sun He, orders Sun Ba to kill himself and names his youngest son Sun Liang. He dies in the fourth month of 252.', 1],
+        '241': ['jianye', '五月太子孙登去世。次年正月他立孙和为太子，八月又立孙霸为鲁王。', 'His heir Sun Deng dies in the fifth month. In the first month of 242 he makes Sun He crown prince, and in the eighth makes Sun Ba Prince of Lu.'],
+        '244': ['jianye', '245年二月，丞相陆逊因储位之事屡受他斥责，愤恨而死。', 'In the second month of 245 Lu Xun, rebuked by him again and again over the succession, dies of anger and grief.'],
+        '251': ['jianye', '太子孙和与鲁王孙霸争储（“二宫之争”），朝臣分裂。250年他废孙和、赐死孙霸，立幼子孙亮。252年四月去世，年七十一（虚岁）。', 'The struggle between his heir Sun He and Sun Ba, Prince of Lu, splits the court. In 250 he deposes Sun He, orders Sun Ba to kill himself and names his youngest son Sun Liang. He dies in the fourth month of 252.', 1],
         '263': [null, '吴国在他的子孙治下继续存在，此时出兵救蜀，未及而蜀已亡。', 'Wu sends troops to help Shu, too late.'],
         '280': [null, '其孙孙皓投降，吴国自229年称帝起立国五十一年而亡。他开发的江南日后成为六朝的核心。', 'His grandson Sun Hao surrenders; Wu ends 51 years after he took the throne. The south he built up became the heartland of the Six Dynasties.']
       }
@@ -405,7 +595,8 @@ window.TK_DATA = {
     zhuge: {
       n: ['Zhuge Liang', '诸葛亮'], zh: '諸葛亮', ch: ['亮', '亮'], born: 181, died: 234, fac: 'liubei',
       life: {
-        '184': ['langya', '181年生于琅琊阳都，父亲诸葛珪曾任泰山郡丞，在他幼年时去世。', 'Born in 181 at Yangdu, Langya. His father Zhuge Gui, an assistant administrator of Taishan, died when he was a child.'],
+        '181': ['langya', '生于琅邪阳都。', 'Born at Yangdu, Langya.'],
+        '184': ['langya', '父亲诸葛珪曾任泰山郡丞，在他幼年时去世。', 'His father Zhuge Gui, an assistant administrator of Taishan, died when he was a child.'],
         '190': ['langya', '他和兄弟姐妹由叔父诸葛玄抚养。', 'He and his siblings are raised by their uncle Zhuge Xuan.'],
         '194': ['yuzhang', '曹操屠戮徐州。叔父诸葛玄被袁术任命为豫章太守，带他和弟弟诸葛均南下赴任；后来朝廷另派太守，诸葛玄转投荆州刘表。', 'Cao Cao ravages Xu. His uncle, appointed Administrator of Yuzhang by Yuan Shu, takes him and his younger brother south; when the court sends a rival appointee, the uncle goes on to Liu Biao in Jing.'],
         '197': ['longzhong', '叔父去世后，他在襄阳城西二十里的隆中躬耕，好为《梁父吟》，“每自比于管仲、乐毅，时人莫之许也”。', 'After his uncle dies he farms at Longzhong, twenty li west of Xiangyang, fond of singing the Liangfu ballad, “always comparing himself to Guan Zhong and Yue Yi, though few agreed.”'],
@@ -448,7 +639,8 @@ window.TK_DATA = {
     simayi: {
       n: ['Sima Yi', '司马懿'], zh: '司馬懿', ch: ['懿', '懿'], born: 179, died: 251, fac: 'cao',
       life: {
-        '184': ['wen', '179年生于河内温县一个世代为官的家族，父亲司马防曾任京兆尹，兄弟八人皆有才名，号称“司马八达”。', 'Born in 179 in Wen county, Henei, to a family of officials; his father Sima Fang was governor of the capital region, and he and his seven brothers were known as the “eight Da of the Sima.”'],
+        '179': ['wen', '生于河内温县孝敬里（《晋书·宣帝纪》）。他251年去世时七十三岁，由此推得生年。', 'Born at Xiaojing village, Wen county, Henei (Book of Jin). His age at death in 251, seventy-three, gives the year.'],
+        '184': ['wen', '出身河内温县一个世代为官的家族，父亲司马防曾任京兆尹，兄弟八人皆有才名，号称“司马八达”。', 'He comes from a family of officials in Wen county, Henei; his father Sima Fang was governor of the capital region, and he and his seven brothers were known as the “eight Da of the Sima.”'],
         '201': ['wen', '据《晋书·宣帝纪》，曹操任司空时征辟他，他不愿屈节，假称患风痹，卧床不起。曹操派人夜里去刺探，他坚卧不动。', 'According to the Book of Jin, when Cao Cao summoned him he did not want to serve and pretended to be paralysed; when Cao Cao sent someone to check by night, he lay perfectly still.'],
         '208': ['ye', '曹操任丞相后再次征召，并说“若复盘桓，便收之”，他只好就任文学掾，随后被安排与曹丕交游。', 'When Cao Cao becomes Chancellor he summons him again with the warning “if he dawdles, arrest him.” He takes the post of literary clerk and is placed in Cao Pi’s circle.'],
         '215': ['nanzheng', '随曹操征张鲁，劝他乘胜取蜀，曹操说：“人苦无足，既得陇右，复欲得蜀！”（《晋书·宣帝纪》）', 'With Cao Cao against Zhang Lu, he urges him to press on into Shu. Cao Cao replies: “Men are never satisfied. Having got Longyou, now you want Shu!” (Book of Jin).'],
@@ -458,6 +650,8 @@ window.TK_DATA = {
         '225': ['wan', '226年曹丕临终，以他和曹真、陈群、曹休为辅政大臣。曹叡即位后他坐镇宛城，督荆、豫二州。228年新城太守孟达谋叛归蜀，他不待奏报，倍道兼行，八日赶到城下，十六日破城斩孟达。', 'Dying in 226, Cao Pi names him regent alongside Cao Zhen, Chen Qun and Cao Xiu. Under Cao Rui he commands Jing and Yu from Wan. In 228 Meng Da of Xincheng plans to defect to Shu; without waiting for orders he marches day and night, reaches the city in eight days, and takes it and kills Meng Da in sixteen.'],
         '234': ['wuzhang', '231年起接替曹真抵御诸葛亮。在五丈原他坚守不战，诸葛亮送来妇人衣服相激，他上表请战，明帝派辛毗持节阻止，他借此按兵不动。诸葛亮死后蜀军撤退，他追击时见蜀军回旗鸣鼓，急忙退兵，百姓因此说“死诸葛走生仲达”（裴注引《汉晋春秋》）。', 'From 231 he takes over from Cao Zhen against Zhuge Liang. At the Wuzhang Plains he will not fight; when Zhuge Liang sends him women’s clothes, he asks permission to attack, and the emperor sends Xin Pi to forbid it, which suits him. After Zhuge Liang dies, he pursues the retreating army, sees it turn with banners and drums, and pulls back, giving rise to the saying “a dead Zhuge put a live Zhongda to flight” (Pei, quoting the Han Jin Chunqiu).'],
         '238': ['xiangping', '率四万人远征辽东，以霖雨为掩护围困襄平，城破后斩公孙渊父子，并屠杀城中十五岁以上男子七千余人（《晋书·宣帝纪》）。239年曹叡临终，他与曹爽同受遗诏辅政。', 'He leads 40,000 men to Liaodong, besieges Xiangping through the summer rains, kills Gongsun Yuan and his son, and massacres over seven thousand men of fifteen and older in the city (Book of Jin). In 239 the dying Cao Rui makes him co-regent with Cao Shuang.'],
+        '241': ['fancheng', '吴将朱然等围攻樊城，他率军抵御。', 'When Zhu Ran besieges Fancheng, he leads the army against him.'],
+        '247': ['luoyang', '五月称病，不再参与政事（《晋书·宣帝纪》）。', 'In the fifth month he pleads illness and stops taking part in government (Book of Jin).'],
         '249': ['luoyang', '他多年称病在家，示弱于曹爽。正月趁曹爽兄弟随曹芳出城谒高平陵，与儿子司马师、司马昭发动政变，占据洛阳，指洛水为誓劝曹爽投降。曹爽交出兵权后，不久即被诛灭三族。', 'For years he has stayed home claiming illness, looking harmless to Cao Shuang. In the first month, with Cao Shuang and his brothers outside the city at the Gaoping tomb, he and his sons Sima Shi and Sima Zhao seize Luoyang, and he swears by the Luo River that Cao Shuang will be spared if he surrenders. Cao Shuang gives up his command and is soon executed with his whole clan.'],
         '251': ['luoyang', '太尉王凌在寿春谋立楚王曹彪，他率军突袭，王凌自杀。八月他在洛阳去世，年七十三（虚岁）。', 'Wang Ling plots at Shouchun to make Cao Biao emperor; he marches suddenly against him and Wang Ling kills himself. He dies at Luoyang in the eighth month.', 1],
         '263': [null, '他的次子司马昭主持伐蜀，消灭蜀汉。', 'His second son Sima Zhao directs the conquest of Shu.'],

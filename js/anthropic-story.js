@@ -118,13 +118,13 @@
     ['ent', 'Jul 2023', 'Claude 2 reads 100,000 tokens at once.'],
     ['ent', 'Sep 2023', 'Responsible Scaling Policy, with a pledge to pause if safety lags; Amazon agrees to invest up to $4 billion.'],
     ['ent', 'Mar 2024', 'Claude 3 family (Haiku, Sonnet, Opus).'],
-    ['ent', 'Jun 2024', 'Claude 3.5 Sonnet becomes programmers’ favourite.'],
+    ['ent', 'Jun 2024', 'Claude 3.5 Sonnet becomes programmers’ favourite; staff join the “Right to Warn” letter on AI lab NDAs.'],
     ['ent', 'Oct 2024', '“Machines of Loving Grace”; Claude learns to operate a computer.'],
     ['ent', 'Nov 2024', 'Model Context Protocol released; Amazon’s total investment reaches $8 billion.'],
     ['code', 'Feb 2025', 'Claude Code previewed alongside Claude 3.7 Sonnet.'],
     ['code', 'May 2025', 'Claude Code released fully.'],
     ['code', 'Jul 2025', 'Pentagon prototype agreement worth up to $200 million.'],
-    ['code', 'Aug 2025', 'Claude offered to all three branches of US government for $1 per agency.'],
+    ['code', 'Aug 2025', 'Claude offered to all three branches of US government for $1 per agency; Anthropic revokes OpenAI’s API access.'],
     ['code', 'Sep 2025', '$13 billion Series F at $183 billion; $1.5 billion settlement with authors.'],
     ['y26', 'Jan 2026', '“The Adolescence of Technology”; Cowork plug-ins trigger the “SaaSpocalypse”.'],
     ['y26', 'Feb 2026', '$30 billion at $380 billion; pause pledge dropped; distillation accusations; Pentagon labels Anthropic a supply chain risk.'],
@@ -132,6 +132,7 @@
     ['y26', 'Apr 2026', 'Claude Mythos released only to partners via Project Glasswing.'],
     ['y26', 'Q2 2026', 'First quarterly operating profit, about $974 million.'],
     ['y26', 'Aug–Sep 2026', 'Courts split on the Pentagon designation.'],
+    ['y26', 'Oct–Nov 2026', 'Security researchers publish “Stop Blocking Defenders”; METR publishes a heavily redacted AI R&D acceleration audit.'],
     ['y26', 'Nov 2026', 'IPO at $83 a share: $81.3 billion raised, about $1.5 trillion fully diluted.']
   ];
   // the full list, inside the "Every event" disclosure

@@ -888,10 +888,35 @@ window.BOTTLENECK = {
       ],
       // A concept explainer about markets, not a company profile, so it has no chain.
       chain: []
+    },
+    {
+      id: "open-vs-closed",
+      href: "explainers/open-vs-closed.html",
+      title: "Open Weights, Closed Doors: Open vs Closed AI Models",
+      short: "Open vs closed AI",
+      kicker: "Explainer",
+      topic: "AI models",
+      category: "Chips & hardware",
+      date: "2026-11-28",
+      readMins: 11,
+      dek: "Half of AI's biggest labs sell answers through a locked API; the other half give away the model's weights for free. Yet almost none of those \"open\" models are open source in the way Linux is. What separates them, and when running your own beats renting.",
+      summary: "Closed APIs vs open weights vs OSAID 1.0, the Elo capability gap, a rent-vs-self-host calculator, and who holds the kill switch",
+      thumb: "../images/thumbs/open-vs-closed.svg",
+      stats: [
+        { big: "<1% → 3.4%", text: "The capability gap between top open and closed models: narrowed in 2024, reopened by test-time reasoning in 2025–2026." },
+        { big: "700M", text: "Monthly active user cap in Meta's Llama licence—one reason open weights are not true open source." },
+        { big: "4 tiers", text: "Closed API, gated open weights, permissive weights, and OSI-compliant open source." },
+        { big: "24/7 GPUs", text: "Why self-hosting costs more at low volume and only wins once traffic fills the chips." }
+      ],
+      chain: [
+        { step: "Closed frontier APIs", companies: ["openai", "anthropic", "google"] },
+        { step: "Open-weight labs", companies: ["meta", "deepseek", "alibaba", "mistral"] }
+      ]
     }
   ],
 
   related: [
+    ["open-vs-closed", "gpu-unlock", "Running open weights yourself means renting or buying GPUs"],
     ["strange-etfs", "index-weights", "VOO is the plain S&P 500 fund every other ETF here must beat"],
     ["strange-etfs", "short-selling", "SARK bets against ARK's fund using swaps rather than short selling"],
     ["strange-etfs", "derivatives", "VIX products hold futures, not the index, and pay to roll them"],
@@ -994,6 +1019,7 @@ window.BOTTLENECK = {
     moonshot: { name: "Moonshot AI",       hq: "China",        sector: "AI labs" },
     minimax:  { name: "MiniMax",           hq: "China",        sector: "AI labs" },
     enron:    { name: "Enron",             hq: "US",           sector: "Energy trading" },
-    andersen: { name: "Arthur Andersen",   hq: "US",           sector: "Accounting" }
+    andersen: { name: "Arthur Andersen",   hq: "US",           sector: "Accounting" },
+    alibaba:  { name: "Alibaba",           hq: "China",        sector: "AI labs" }
   }
 };
