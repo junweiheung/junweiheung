@@ -899,14 +899,14 @@ window.BOTTLENECK = {
       category: "Chips & hardware",
       date: "2026-11-28",
       readMins: 11,
-      dek: "Half of AI's biggest labs sell answers through a locked API; the other half give away the model's weights for free. Yet almost none of those \"open\" models are open source in the way Linux is. What separates them, and when running your own beats renting.",
+      dek: "Some AI labs sell answers through a locked API; others publish the model's weights for anyone to download, and many now do both. Yet almost none of those \"open\" models are open source in the way Linux is. What separates them, and when running your own beats renting.",
       summary: "Closed APIs vs open weights vs OSAID 1.0, the Elo capability gap, a rent-vs-self-host calculator, and who holds the kill switch",
       thumb: "../images/thumbs/open-vs-closed.svg",
       stats: [
-        { big: "<1% → 3.4%", text: "The capability gap between top open and closed models: narrowed in 2024, reopened by test-time reasoning in 2025–2026." },
+        { big: "0.5% → 3.4%", text: "The Arena-leaderboard lead of the top closed model over the top open-weight one: 7 points in August 2024, 49 points by March 2026." },
         { big: "700M", text: "Monthly active user cap in Meta's Llama licence—one reason open weights are not true open source." },
         { big: "4 tiers", text: "Closed API, gated open weights, permissive weights, and OSI-compliant open source." },
-        { big: "24/7 GPUs", text: "Why self-hosting costs more at low volume and only wins once traffic fills the chips." }
+        { big: "24/7 GPUs", text: "Why self-hosting costs more at low volume, beats a closed API only once traffic fills the chips, and rarely beats a hosted open-weight API." }
       ],
       chain: [
         { step: "Closed frontier APIs", companies: ["openai", "anthropic", "google"] },

@@ -33,7 +33,7 @@
 <div class="head" id="top">
   <div class="kicker">Explainer <span>· AI · Open weights &amp; APIs</span></div>
   <h1>Open Weights, Closed Doors</h1>
-  <p class="dek">Half of AI’s biggest labs sell answers through a locked API; the other half give away the model’s weights for free. Yet almost none of those “open” models are open source in the way Linux is. Here is what actually separates open and closed AI, how the capability gap closed and reopened, and when running your own model beats renting one.</p>
+  <p class="dek">Some AI labs sell answers through a locked API; others publish the model’s weights for anyone to download, and many now do both. Yet almost none of those “open” models are open source in the way Linux is. Here is what actually separates open and closed AI, how the capability gap closed and reopened, and when running your own model beats renting one.</p>
   <p class="scroll-cue" aria-hidden="true">Scroll to unlock ↓</p>
 </div>
 
@@ -54,14 +54,14 @@
     <a href="#sources">Sources</a>
   </aside>
 
-  <p class="disc">This explains the trade-offs between proprietary API models and downloadable open-weight models. The cost calculator in Part 3 uses illustrative 2026 cloud GPU and API rates to show how utilisation drives break-even points; real prices vary by provider, quantisation and prompt-cache hit rate.</p>
+  <p class="disc">This explains the trade-offs between proprietary API models and downloadable open-weight models. The cost calculator in Part 3 uses list prices checked in November 2026 to show how utilisation drives break-even points; real prices vary by provider, quantisation and prompt-cache hit rate.</p>
 
   <div class="keys rv">
     <h3>Key findings</h3>
     <ul>
       <li>Most “open” frontier models—Meta’s <b>Llama</b>, <b>DeepSeek</b>, Alibaba’s <b>Qwen</b> and <b>Mistral</b>—are <b>open-weight</b>, not open source. Under the Open Source Initiative’s 2024 definition, releasing weights without training code and data provenance falls short.<sup class="fn"><a href="#src-1" id="ref-1">1</a></sup></li>
-      <li>The capability gap between top open and closed models narrowed to <b>under 1%</b> on public leaderboards in 2024, then widened again to roughly <b>3.3%–3.4%</b> in 2025–2026 as closed labs pushed test-time reasoning.<sup class="fn"><a href="#src-2" id="ref-2">2</a></sup></li>
-      <li>Running your own open-weight model is <b>more expensive at low volume</b> because rented GPUs sit idle. Self-hosting only beats an API once traffic keeps the chips busy.</li>
+      <li>On the Arena leaderboard, the lead of the best closed model over the best open-weight one shrank to <b>7 points (0.5%)</b> in August 2024, then widened again to <b>49 points (about 3.4%)</b> by March 2026 as closed labs pushed test-time reasoning.<sup class="fn"><a href="#src-2" id="ref-2">2</a></sup></li>
+      <li>Running your own open-weight model is <b>more expensive at low volume</b> because rented GPUs sit idle. Self-hosting beats a closed API only once traffic keeps the chips busy, and at list prices it rarely beats a <b>hosted open-weight API</b> at all.</li>
       <li>Closed models offer single-point patching and zero hardware setup, but carry <b>vendor lock-in</b> and unilateral access rules; open weights give privacy and permanence, at the cost of irreversible release.</li>
     </ul>
   </div>
@@ -73,19 +73,23 @@
     <div class="kdef-body">Think of weights as billions of tiny tuning dials learned during training. On their own, they are just gigabytes of numbers—you cannot read them like source code to see why a model answered a certain way, but anyone with the file and an inference engine can run the model.</div>
   </details>
   <p class="t">That leaves four distinct tiers, not two. At one end sit <b>closed APIs</b> such as OpenAI’s GPT series, Anthropic’s Claude and Google’s Gemini: you send a prompt and receive text, while the weights, training code and data stay behind the provider’s doors. At the other end sits the <b>Open Source AI Definition (OSAID 1.0)</b>, published by the Open Source Initiative in October 2024, which requires not just downloadable weights, but complete training code and enough information on the training data for a skilled team to build an equivalent system.<sup class="fn"><a href="#src-3" id="ref-3">3</a></sup></p>
-  <p class="t">Almost every famous “open” model sits in the middle, as <b>open-weight</b> software. Meta’s Llama licences the weights with acceptable-use rules and a 700-million monthly user cap; DeepSeek and Qwen release many weights under permissive MIT or Apache terms. In both cases, the training dataset and curation pipeline remain private. Click each tier below to see what you actually get.</p>
+  <p class="t">Almost every famous “open” model sits in the middle, as <b>open-weight</b> software. Meta’s Llama licences the weights with acceptable-use rules and a 700-million monthly user cap; DeepSeek and Qwen release many weights under permissive MIT or Apache terms. In both cases, the training dataset and curation pipeline remain private. The line between camps has blurred too: in August 2025 OpenAI, the best-known closed lab, released two open-weight models, gpt-oss-120b and gpt-oss-20b, under Apache 2.0.<sup class="fn"><a href="#src-4" id="ref-4">4</a></sup> Select each tier below to see what you actually get.</p>
 
   <figure class="fig rv" id="specFig">
     <div class="ft">Four tiers of AI openness</div>
     <div class="fs">What is released—and what stays locked—across the spectrum</div>
-    <div class="sp-tabs" id="spTabs" aria-label="Choose an openness tier"></div>
+    <div class="tabs" id="spTabs" aria-label="Choose an openness tier"></div>
     <div class="sp-panel" id="spPanel"></div>
     <figcaption>Based on the Open Source Initiative’s Open Source AI Definition v1.0 (October 2024) and published model licences.</figcaption>
   </figure>
 
   <h2 id="s2"><span class="n">Part 2</span>The capability gap</h2>
-  <p class="t">For years, the pitch for closed models was simple: they were markedly smarter. In 2023, GPT-4 sat in a class of its own while open-weight models trailed far behind. Then open-weight releases caught up fast. By mid-to-late 2024, Stanford’s AI Index and public Elo leaderboards such as Chatbot Arena showed top open-weight models closing to <b>within 1%</b> of leading proprietary models.</p>
-  <p class="t">In 2025 and 2026 the gap reopened. Closed labs poured compute into <b>test-time reasoning</b>—models that spend extra seconds thinking through multi-step problems—and tight multimodal integration, stretching the frontier lead back to roughly <b>3.3%–3.4%</b> on Elo benchmarks, with proprietary systems holding most of the top spots.</p>
+  <p class="t">For years, the pitch for closed models was simple: they were markedly smarter. The most-watched scoreboard is <b>Arena</b> (formerly LMSYS Chatbot Arena), where people compare two anonymous answers and vote for the better one. In May 2023, OpenAI’s GPT-4 led the best open-weight model there by 174 points, about 15%. Then open-weight releases such as Mistral’s Mixtral and Meta’s Llama 3.1 405B caught up fast: by August 2024 the gap was just <b>7 points</b>, about 0.5%. When DeepSeek-R1 arrived in early 2025 it was still under 2%.<sup class="fn"><a href="#src-5" id="ref-5">5</a></sup></p>
+  <details class="kdef">
+    <summary>What does a gap in Arena points mean?</summary>
+    <div class="kdef-body">Arena turns millions of head-to-head votes into an Elo-style rating, as in chess. The gap is the difference between the two ratings; the percentage is that difference as a share of the open model’s rating. A 7-point lead means the closed model wins about 51% of votes against the open one, a coin flip. A 49-point lead means it wins about 57%: a clear edge, but far from a rout.</div>
+  </details>
+  <p class="t">Then the gap reopened. Closed labs poured compute into <b>test-time reasoning</b>—models that spend extra seconds thinking through multi-step problems—with releases such as OpenAI’s o1 and Google’s Gemini 2.5 Pro. By March 2026 the top closed model, Anthropic’s Claude Opus 4.6, led the top open-weight model, Zhipu’s GLM-5, by <b>49 points</b>, about 3.4%, and six of the top ten models were closed.</p>
   <details class="kdef">
     <summary>What is test-time reasoning?</summary>
     <div class="kdef-body">Instead of blurting out the first answer in one pass, a reasoning model spends extra compute at the moment you ask—generating hidden “thinking” steps to check maths, code or logic before replying.</div>
@@ -93,49 +97,46 @@
 
   <figure class="fig rv" id="gapFig">
     <div class="ft">How close open weights got to the frontier</div>
-    <div class="fs">Benchmark gap between the top open-weight and top closed model</div>
-    <div class="gap-rows">
-      <div class="gap-row">
-        <div class="gap-top"><b>Mid–late 2024 · Convergence</b><span>&lt;1% gap</span></div>
-        <div class="gap-track"><div class="gap-open" style="width:99%"></div></div>
-        <p class="gap-note">Llama and Mistral releases briefly matched leading proprietary models on general chat leaderboards.</p>
-      </div>
-      <div class="gap-row">
-        <div class="gap-top"><b>2025–2026 · Reasoning reopens the lead</b><span>~3.3%–3.4% gap</span></div>
-        <div class="gap-track"><div class="gap-open" style="width:96.6%"></div></div>
-        <p class="gap-note">Test-time reasoning and proprietary multimodal training restored a single-digit frontier margin, even as DeepSeek-R1 and Qwen narrowed reasoning costs.</p>
-      </div>
-    </div>
-    <figcaption>Summary of Stanford AI Index Elo-rating comparisons between top open-weight and closed models.</figcaption>
+    <div class="fs">Lead of the top closed model over the top open-weight model on the Arena leaderboard</div>
+    <ol class="gap-tl">
+      <li><b class="gap-when">May 2023</b><span class="gap-track"><span class="gap-bar" style="width:100%"></span></span><span class="gap-val">15.2%</span><small class="gap-note">GPT-4 vs Vicuna-13B: 174 points</small></li>
+      <li><b class="gap-when">Jan 2024</b><span class="gap-track"><span class="gap-bar" style="width:52.6%"></span></span><span class="gap-val">8.0%</span><small class="gap-note">Mixtral and other open releases start closing in</small></li>
+      <li><b class="gap-when">Aug 2024</b><span class="gap-track"><span class="gap-bar" style="width:3.3%"></span></span><span class="gap-val">0.5%</span><small class="gap-note">Llama 3.1 405B era: just 7 points apart</small></li>
+      <li><b class="gap-when">Feb 2025</b><span class="gap-track"><span class="gap-bar" style="width:11.2%"></span></span><span class="gap-val">1.7%</span><small class="gap-note">DeepSeek-R1 era: reasoning models arrive</small></li>
+      <li><b class="gap-when">Mar 2026</b><span class="gap-track"><span class="gap-bar" style="width:22.4%"></span></span><span class="gap-val">3.4%</span><small class="gap-note">Claude Opus 4.6 vs GLM-5: 49 points</small></li>
+    </ol>
+    <figcaption>Stanford HAI AI Index 2025 (January 2024 and February 2025) and 2026 (other dates), using Arena ratings. The 2026 report also rounds the latest gap to 3.3%; 49 points is its exact figure.</figcaption>
   </figure>
 
-  <p class="t">Yet a 3% gap at the frontier matters less to many companies than it sounds. Once an open-weight model is “good enough” to summarise contracts, route support tickets or write routine code, competition shifts from raw intelligence to <b>price, latency and control</b>. At the same time, Epoch AI’s tracking of notable models shows a quieter convergence: even labs that publish weights almost never publish training code or datasets, leaving independent academic replication rare on both sides.<sup class="fn"><a href="#src-4" id="ref-4">4</a></sup></p>
+  <p class="t">Yet a 49-point gap at the frontier matters less to many companies than it sounds. Once an open-weight model is “good enough” to summarise contracts, route support tickets or write routine code, competition shifts from raw intelligence to <b>price, latency and control</b>. At the same time, Epoch AI’s tracking of notable models shows a quieter convergence: even labs that publish weights almost never publish training code or datasets, leaving independent academic replication rare on both sides.<sup class="fn"><a href="#src-6" id="ref-6">6</a></sup></p>
 
   <h2 id="s3"><span class="n">Part 3</span>Renting vs owning</h2>
   <p class="t">The financial trade-off between closed and open models is often misstated as “paid versus free”. Open weights cost zero to download, but they still need expensive GPUs to run—and as <a href="inference.html">our inference explainer</a> shows, reading a large model’s weights from memory on every token is the main bottleneck.</p>
-  <p class="t">With a <b>closed API</b>, you pay only for the tokens you use; the provider absorbs the cost of keeping GPUs busy across thousands of customers. With <b>self-hosted open weights</b>, you pay for the servers whether anyone is sending prompts or not. At low traffic, an idle 8×H200 node costing roughly $24 an hour—over $17,000 a month—is far dearer than an API bill. Only when traffic fills those chips does self-hosting win. Between the two sits a fast-growing middle ground: <b>hosted open-weight APIs</b> (such as Fireworks, Together or cloud marketplaces) that serve open models per token at a fraction of proprietary prices.</p>
+  <p class="t">With a <b>closed API</b>, you pay only for the tokens you use; the provider absorbs the cost of keeping GPUs busy across thousands of customers. With <b>self-hosted open weights</b>, you pay for the servers whether anyone is sending prompts or not. At low traffic, an idle server with eight Nvidia B200 chips, rented on demand at about $62 an hour—roughly $45,000 a month—is far dearer than an API bill.<sup class="fn"><a href="#src-7" id="ref-7">7</a></sup> Only when traffic fills those chips does self-hosting beat a closed API. Between the two sits a fast-growing middle ground: <b>hosted open-weight APIs</b> (such as Fireworks, Together or cloud marketplaces) that serve open models per token at a fraction of proprietary prices. Because those hosts keep their own GPUs busy across many customers, they are hard to undercut: at list prices, renting your own GPUs only beats them at tens of billions of tokens a month.</p>
 
   <figure class="fig rv" id="calcFig">
     <div class="ft">Rent an API, or rent the GPUs?</div>
-    <div class="fs">Illustrative monthly bill by token volume and model size</div>
+    <div class="fs">Monthly bill at list prices, by token volume and model size</div>
     <div class="calc-ctl">
       <div class="calc-row">
-        <span class="lbl">Model size</span>
-        <span class="seg" id="calcTier" role="group" aria-label="Model size">
-          <button type="button" data-t="small" aria-pressed="false">Small (8B)</button>
-          <button type="button" data-t="mid" aria-pressed="true">Mid (70B)</button>
-          <button type="button" data-t="frontier" aria-pressed="false">Frontier (600B+ MoE)</button>
-        </span>
+        <span class="lbl" id="calcTierLbl">Model size</span>
+        <div class="tabs" id="calcTier" aria-labelledby="calcTierLbl">
+          <button type="button" data-t="small">Small (8B)</button>
+          <button type="button" data-t="mid">Mid (70B)</button>
+          <button type="button" data-t="frontier">Frontier (600B+)</button>
+        </div>
       </div>
       <div class="calc-row">
         <label class="lbl" for="calcVol">Monthly volume</label>
-        <input type="range" id="calcVol" min="50" max="5000" step="50" value="500">
+        <input type="range" id="calcVol" min="0" max="300" step="1" value="100" aria-valuetext="500 million tokens a month">
         <span class="calc-val" id="calcVolVal">500M tokens/mo</span>
       </div>
     </div>
-    <div class="calc-bars" id="calcBars"></div>
-    <p class="calc-sum" id="calcSum"></p>
-    <figcaption>Illustrative 2026 blended API rates ($/1M tokens) against continuous 730-hour/month cloud GPU rental. Excludes engineering staff time to run self-hosted clusters.</figcaption>
+    <div id="calcOut">
+      <div class="calc-bars" id="calcBars"></div>
+      <p class="calc-sum" id="calcSum"></p>
+    </div>
+    <figcaption>API rates blended at three input tokens per output token; GPUs rented on demand for 730 hours a month. Frontier models here are mixture-of-experts designs, which hold hundreds of billions of weights but use only a slice per token (see <a href="inference.html">the inference explainer</a>). Assumes one server can keep up; near the top of the range you would need more of them. Excludes the engineering staff needed to run your own servers.</figcaption>
   </figure>
 
   <h2 id="s4"><span class="n">Part 4</span>How open-weight labs make money</h2>
@@ -163,27 +164,27 @@
 
   <h2 id="s5"><span class="n">Part 5</span>Who holds the kill switch</h2>
   <p class="t">Beyond price and benchmarks, the sharpest divide is <b>who controls the model after release</b>.</p>
-  <p class="t">With a <b>closed API</b>, control stays with the lab. That has real advantages: if a dangerous flaw or biological risk is found, the lab can patch the system prompt or weights overnight, monitor abuse, and avoid putting powerful dual-use capabilities on every laptop. The flip side is dependency. A provider can silently swap model versions, raise prices, enforce blunt safety refusals that block legitimate security or scientific work, or revoke a customer’s API key—as Anthropic did to OpenAI in 2025 over competitive benchmarking.<sup class="fn"><a href="#src-5" id="ref-5">5</a></sup></p>
-  <p class="t">With <b>open weights</b>, control passes to the user. A hospital, bank or researcher can run the model inside an air-gapped network with zero data leaving the building, pin an exact version for reproducible science, and fine-tune the weights on proprietary data. Yet open weights come with an irreversible catch: once published, they cannot be recalled. In July 2024, the US Department of Commerce’s NTIA weighed those risks and concluded that sweeping bans on open weights were unwarranted, recommending empirical risk monitoring instead—while warning that future capability jumps could change that calculus.<sup class="fn"><a href="#src-6" id="ref-6">6</a></sup></p>
+  <p class="t">With a <b>closed API</b>, control stays with the lab. That has real advantages: if a dangerous flaw or biological risk is found, the lab can patch the system prompt or weights overnight, monitor abuse, and avoid putting powerful dual-use capabilities on every laptop. The flip side is dependency. A provider can swap model versions, raise prices, tighten refusal rules in ways that catch legitimate security or scientific work, or cut off a customer altogether. In August 2025 Anthropic revoked OpenAI’s access to Claude, saying OpenAI staff had used it in breach of its terms of service ahead of GPT-5’s launch; OpenAI said testing rivals’ systems for benchmarking and safety was industry standard.<sup class="fn"><a href="#src-8" id="ref-8">8</a></sup></p>
+  <p class="t">With <b>open weights</b>, control passes to the user. A hospital, bank or researcher can run the model inside an air-gapped network with zero data leaving the building, pin an exact version for reproducible science, and fine-tune the weights on proprietary data. Yet open weights come with an irreversible catch: once published, they cannot be recalled. In July 2024, the US Department of Commerce’s NTIA weighed those risks and concluded that sweeping bans on open weights were unwarranted, recommending empirical risk monitoring instead—while warning that future capability jumps could change that calculus.<sup class="fn"><a href="#src-9" id="ref-9">9</a></sup></p>
 
   <figure class="fig rv" id="gateFig">
     <div class="ft">Test the gate</div>
     <div class="fs">Pick a prompt and switch between a closed API and self-hosted open weights</div>
     <div class="gate-ctl">
       <div class="gate-row">
-        <span class="lbl">Scenario</span>
-        <span class="seg" id="gateCase" role="group" aria-label="Prompt scenario">
-          <button type="button" data-c="code" aria-pressed="true">Normal coding</button>
-          <button type="button" data-c="sec" aria-pressed="false">Security forensics</button>
-          <button type="button" data-c="airgap" aria-pressed="false">Air-gapped M&amp;A</button>
-        </span>
+        <span class="lbl" id="gateCaseLbl">Scenario</span>
+        <div class="tabs" id="gateCase" aria-labelledby="gateCaseLbl">
+          <button type="button" data-c="code">Normal coding</button>
+          <button type="button" data-c="sec">Security forensics</button>
+          <button type="button" data-c="airgap">Air-gapped M&amp;A</button>
+        </div>
       </div>
       <div class="gate-row">
-        <span class="lbl">Deployment</span>
-        <span class="seg" id="gateMode" role="group" aria-label="Deployment mode">
-          <button type="button" data-m="closed" aria-pressed="true">Closed API</button>
-          <button type="button" data-m="open" aria-pressed="false">Open weights</button>
-        </span>
+        <span class="lbl" id="gateModeLbl">Deployment</span>
+        <div class="tabs" id="gateMode" aria-labelledby="gateModeLbl">
+          <button type="button" data-m="closed">Closed API</button>
+          <button type="button" data-m="open">Open weights</button>
+        </div>
       </div>
     </div>
     <div class="gate-out" id="gateOut" aria-live="polite"></div>
@@ -214,14 +215,17 @@
   <h2 id="sources"><span class="n">Notes</span>Sources</h2>
   <p class="t" style="font-size:17px">Key definitions, benchmarks and policy reports cited above.</p>
   <ul class="sources">
-    <li id="src-1"><span class="src-n">1</span>Open-weight licences versus open source: Meta’s Llama Community License (including the 700-million monthly active user threshold) and MIT/Apache 2.0 weight releases for DeepSeek and Qwen, contrasted with the Open Source Initiative’s requirements. <a class="src-back" href="#ref-1" aria-label="Back to the text">↩</a></li>
-    <li id="src-2"><span class="src-n">2</span>Capability gap (&lt;1% in 2024 narrowing, reopening to ~3.3%–3.4% on Elo ratings in 2025–2026): Stanford HAI, <i>AI Index Report</i> (2025 &amp; 2026 editions), drawing on LMSYS Chatbot Arena / LMArena comparisons. <a class="src-back" href="#ref-2" aria-label="Back to the text">↩</a></li>
+    <li id="src-1"><span class="src-n">1</span>Model licences: Meta, <a href="https://www.llama.com/llama4/license/" target="_blank" rel="noopener"><i>Llama 4 Community License Agreement</i></a> (acceptable-use rules, “Built with Llama” branding and the 700-million monthly active user threshold); <a href="https://huggingface.co/deepseek-ai/DeepSeek-R1" target="_blank" rel="noopener">DeepSeek-R1</a> (MIT licence) and <a href="https://huggingface.co/Qwen/Qwen3-235B-A22B" target="_blank" rel="noopener">Qwen3</a> (Apache 2.0) model cards on Hugging Face. Not every release is this permissive: some earlier Qwen and Mistral models carry their own restrictive licences, and DeepSeek-V3’s weights moved to MIT only in March 2025. <a class="src-back" href="#ref-1" aria-label="Back to the text">↩</a></li>
+    <li id="src-2"><span class="src-n">2</span>Stanford HAI, <a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf" target="_blank" rel="noopener"><i>AI Index Report 2026</i>, chapter 2: Technical Performance</a> (April 2026), “Closed- vs. Open-Weight Models”, using Arena leaderboard ratings: May 2023 174 points (15.2%), August 2024 7 points (0.5%), March 2026 49 points (3.4%; rounded to 3.3% in the report’s highlights). <a class="src-back" href="#ref-2" aria-label="Back to the text">↩</a></li>
     <li id="src-3"><span class="src-n">3</span>Open Source Initiative, <a href="https://opensource.org/ai/open-source-ai-definition" target="_blank" rel="noopener"><i>The Open Source AI Definition — 1.0</i> (October 2024)</a>. <a class="src-back" href="#ref-3" aria-label="Back to the text">↩</a></li>
-    <li id="src-4"><span class="src-n">4</span>Industry dominance and declining release of training code and datasets among notable models: <a href="https://epoch.ai/" target="_blank" rel="noopener">Epoch AI</a> notable models database and Stanford AI Index analyses. <a class="src-back" href="#ref-4" aria-label="Back to the text">↩</a></li>
-    <li id="src-5"><span class="src-n">5</span>API access controls and terms-of-service enforcement, including Anthropic revoking OpenAI’s API access in August 2025 and independent researchers’ concerns over refusal classifiers: see <a href="anthropic-story.html#sources">The Anthropic Story’s sources</a>. <a class="src-back" href="#ref-5" aria-label="Back to the text">↩</a></li>
-    <li id="src-6"><span class="src-n">6</span>US National Telecommunications and Information Administration (NTIA), <a href="https://www.ntia.gov/issues/artificial-intelligence/open-model-weights-report" target="_blank" rel="noopener"><i>Dual-Use Foundation Models with Widely Available Model Weights</i> (July 2024)</a>. <a class="src-back" href="#ref-6" aria-label="Back to the text">↩</a></li>
+    <li id="src-4"><span class="src-n">4</span>OpenAI, <a href="https://openai.com/index/introducing-gpt-oss/" target="_blank" rel="noopener"><i>Introducing gpt-oss</i></a> (August 2025). <a class="src-back" href="#ref-4" aria-label="Back to the text">↩</a></li>
+    <li id="src-5"><span class="src-n">5</span>Stanford HAI, <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance" target="_blank" rel="noopener"><i>AI Index Report 2025</i>: Technical Performance</a> (April 2025): the closed-weight lead on Chatbot Arena fell from 8.04% in January 2024 to 1.70% in February 2025. <a class="src-back" href="#ref-5" aria-label="Back to the text">↩</a></li>
+    <li id="src-6"><span class="src-n">6</span>Epoch AI, <a href="https://epoch.ai/data/ai-models" target="_blank" rel="noopener"><i>Data on AI Models</i></a> (notable models database, including whether weights, training code and data were released). <a class="src-back" href="#ref-6" aria-label="Back to the text">↩</a></li>
+    <li id="src-7"><span class="src-n">7</span>Prices checked 30 November 2026. GPUs: <a href="https://lambda.ai/pricing" target="_blank" rel="noopener">Lambda on-demand instances</a> (H100 SXM about $4.79–$4.89 an hour per GPU; 8× B200 about $7.69). APIs: <a href="https://openrouter.ai/models" target="_blank" rel="noopener">OpenRouter model prices</a> for GPT-5 mini, Claude Sonnet 5.5 and GPT-5.5 (closed) and Llama 3.1 8B, Llama 3.3 70B and GLM-5 (open-weight), blended at three input tokens per output token. <a class="src-back" href="#ref-7" aria-label="Back to the text">↩</a></li>
+    <li id="src-8"><span class="src-n">8</span><a href="https://www.wired.com/story/anthropic-revokes-openais-access-to-claude/" target="_blank" rel="noopener">“Anthropic Revokes OpenAI’s Access to Claude”</a>, <i>Wired</i> (August 2025), with statements from both companies. <a class="src-back" href="#ref-8" aria-label="Back to the text">↩</a></li>
+    <li id="src-9"><span class="src-n">9</span>US National Telecommunications and Information Administration (NTIA), <a href="https://www.ntia.gov/programs-and-initiatives/artificial-intelligence/open-model-weights-report" target="_blank" rel="noopener"><i>Dual-Use Foundation Models with Widely Available Model Weights</i> (July 2024)</a>. <a class="src-back" href="#ref-9" aria-label="Back to the text">↩</a></li>
   </ul>
-  <p class="end">Educational only. Figures are illustrative where noted; corrections welcome.</p>
+  <p class="end">Drafted with help from Claude, an Anthropic model; Anthropic is one of the closed labs discussed here. Educational only. Prices are a snapshot and will change; corrections welcome.</p>
 </article>
 
 <footer>
@@ -232,18 +236,6 @@
   </div>
   <div class="legal">Bottleneck publishes for education and information only. Nothing on this page is investment, legal or tax advice.</div>
 </footer>
-
-<div class="crown-wrap" aria-label="Frontier crown tracker">
-  <div class="crown-drawer" id="crownDrawer" role="region" aria-label="Who held the frontier">
-    <h5>Who held the frontier</h5>
-    <ol class="crown-list" id="crownList"></ol>
-  </div>
-  <button type="button" class="crown-pill" id="crownPill" aria-expanded="false" aria-controls="crownDrawer">
-    <span class="crown-dot" aria-hidden="true"></span>
-    <small id="crownEra">2023</small>
-    <span id="crownLabel">Closed API (GPT-4)</span>
-  </button>
-</div>
 
 <script src="../../js/open-vs-closed.js"></script>
 <script src="../../js/menu.js"></script>

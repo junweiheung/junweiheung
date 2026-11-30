@@ -1,5 +1,5 @@
 /* Bottleneck: Open Weights, Closed Doors (html/explainers/open-vs-closed.html)
-   Interactive openness-spectrum tablist and rent-vs-self-host cost calculator. */
+   Openness-spectrum tablist, rent-vs-self-host cost calculator and the "Test the gate" comparison. */
 (function () {
   const $ = (id) => document.getElementById(id);
   const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -33,6 +33,54 @@
     catch (_) { e.target.textContent = 'Copy from address bar'; }
   });
 
+  /* ---------- shared: ARIA tablist with sliding indicator ---------- */
+  // Wires up the buttons inside `el` as tabs controlling `panelId`.
+  // onSelect(index, button, isFirst) runs whenever the selection changes.
+  function tablist(el, panelId, initial, onSelect) {
+    el.setAttribute('role', 'tablist');
+    const btns = [...el.querySelectorAll('button')];
+    const ind = document.createElement('span');
+    ind.className = 'tab-ind'; ind.setAttribute('aria-hidden', 'true');
+    el.prepend(ind);
+    btns.forEach((b, i) => {
+      b.setAttribute('role', 'tab');
+      if (!b.id) b.id = el.id + 'Tab' + i;
+      b.setAttribute('aria-controls', panelId);
+    });
+    let cur = -1;
+    const place = () => {
+      const b = btns[cur]; if (!b) return;
+      ind.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`;
+      ind.style.width = b.offsetWidth + 'px';
+      ind.style.height = b.offsetHeight + 'px';
+    };
+    const select = (i, focus) => {
+      if (i === cur) return;
+      const first = cur < 0;
+      cur = i;
+      btns.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+      place();
+      if (focus) btns[i].focus();
+      if (first) requestAnimationFrame(() => el.classList.add('ready'));
+      onSelect(i, btns[i], first);
+    };
+    el.addEventListener('click', (e) => { const b = e.target.closest('[role="tab"]'); if (b) select(btns.indexOf(b)); });
+    el.addEventListener('keydown', (e) => {
+      const n = btns.length;
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      let i;
+      if (step !== undefined) i = (cur + step + n) % n;
+      else if (e.key === 'Home') i = 0;
+      else if (e.key === 'End') i = n - 1;
+      else return;
+      e.preventDefault(); select(i, true);
+    });
+    addEventListener('resize', place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    select(initial);
+    return btns;
+  }
+
   /* ---------- Part 1: openness spectrum tablist ---------- */
   const TIERS = [
     {
@@ -64,8 +112,8 @@
     {
       label: 'Permissive weights',
       title: 'Permissive open weights',
-      examples: 'DeepSeek-V3 / R1, Qwen, Mistral (Apache/MIT)',
-      desc: 'Weights ship under standard permissive software licences (MIT or Apache 2.0) with no user-count cap. Yet you still cannot rebuild the model from scratch, because the training dataset, filtering pipeline and full pre-training recipes are not released.',
+      examples: 'DeepSeek-R1, Qwen3, OpenAI gpt-oss, many Mistral models',
+      desc: 'Weights ship under standard permissive software licences (MIT or Apache 2.0) with no user-count cap, though not every release from these labs does. Yet you still cannot rebuild the model from scratch, because the training dataset, filtering pipeline and full pre-training recipes are not released.',
       cells: [
         ['Weights', 'Downloadable', 'yes'],
         ['Training code', 'Partial / inference only', 'part'],
@@ -91,117 +139,104 @@
 
   const spTabs = $('spTabs'), spPanel = $('spPanel');
   if (spTabs && spPanel) {
-    spTabs.setAttribute('role', 'tablist');
     spPanel.setAttribute('role', 'tabpanel');
     spPanel.tabIndex = 0;
-    spTabs.innerHTML = '<span class="tab-ind" aria-hidden="true"></span>' +
-      TIERS.map((t, i) => `<button type="button" role="tab" id="spTab${i}" aria-controls="spPanel" data-i="${i}">${t.label}</button>`).join('');
-    const ind = spTabs.querySelector('.tab-ind');
-    const btns = [...spTabs.querySelectorAll('[role="tab"]')];
-    let cur = -1;
+    spTabs.innerHTML = TIERS.map((t, i) => `<button type="button" id="spTab${i}">${t.label}</button>`).join('');
 
-    const place = () => {
-      const b = btns[cur]; if (!b) return;
-      ind.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`;
-      ind.style.width = b.offsetWidth + 'px';
-      ind.style.height = b.offsetHeight + 'px';
-    };
-
-    const render = (i) => {
-      const t = TIERS[i];
-      return `<div class="sp-head"><h4>${t.title}</h4><span class="sp-ex">Examples: ${t.examples}</span></div>
+    const render = (t) => `<div class="sp-head"><h4>${t.title}</h4><span class="sp-ex">Examples: ${t.examples}</span></div>
         <p class="sp-desc">${t.desc}</p>
         <div class="sp-grid">${t.cells.map(([k, v, cls]) => `<div class="sp-cell ${cls}"><b>${k}</b><span>${v}</span></div>`).join('')}</div>`;
-    };
 
-    const select = (i, focus) => {
-      if (i === cur) return;
-      const first = cur < 0;
-      cur = i;
-      btns.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
-      spPanel.setAttribute('aria-labelledby', btns[i].id);
-      place();
-      if (focus) btns[i].focus();
-      if (first || REDUCE) {
-        spPanel.innerHTML = render(i);
-        if (first) requestAnimationFrame(() => spTabs.classList.add('ready'));
-      } else {
-        spPanel.classList.add('is-out');
-        setTimeout(() => { spPanel.innerHTML = render(i); spPanel.classList.remove('is-out'); }, 150);
-      }
-    };
-
-    spTabs.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) select(+b.dataset.i); });
-    spTabs.addEventListener('keydown', (e) => {
-      const n = btns.length;
-      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-      let i;
-      if (step !== undefined) i = (cur + step + n) % n;
-      else if (e.key === 'Home') i = 0;
-      else if (e.key === 'End') i = n - 1;
-      else return;
-      e.preventDefault(); select(i, true);
+    tablist(spTabs, 'spPanel', 0, (i, b, first) => {
+      spPanel.setAttribute('aria-labelledby', b.id);
+      if (first || REDUCE) { spPanel.innerHTML = render(TIERS[i]); return; }
+      spPanel.classList.add('is-out');
+      setTimeout(() => { spPanel.innerHTML = render(TIERS[i]); spPanel.classList.remove('is-out'); }, 150);
     });
-    addEventListener('resize', place);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-    select(0);
   }
 
   /* ---------- Part 3: rent vs self-host cost calculator ---------- */
-  // Illustrative 2026 blended API $/1M tokens vs monthly dedicated GPU rental ($/hr * 730 hrs)
+  // List prices checked 30 Nov 2026 (see source 7). API $/1M tokens are OpenRouter input/output
+  // prices blended at 3 input : 1 output. GPU rental is Lambda on-demand $/GPU-hour x 730 hours.
+  const blend = (inp, out) => (3 * inp + out) / 4;
+  const HOURS = 730;
   const TIER_COST = {
-    small:    { name: 'Small (8B)',         closed: 0.60,  hosted: 0.15, gpuHr: 2.00,  gpuDesc: '1× H100 (~$1,460/mo)' },
-    mid:      { name: 'Mid-size (70B)',     closed: 4.50,  hosted: 0.75, gpuHr: 8.00,  gpuDesc: '4× H100 (~$5,840/mo)' },
-    frontier: { name: 'Frontier (600B+ MoE)', closed: 12.00, hosted: 1.80, gpuHr: 24.00, gpuDesc: '8× H200 (~$17,520/mo)' }
+    small: {
+      closed: { name: 'GPT-5 mini', rate: blend(0.25, 2.00) },
+      hosted: { name: 'Llama 3.1 8B', rate: blend(0.05, 0.08) },
+      gpus: 1, gpuHr: 4.89, gpuName: 'H100'
+    },
+    mid: {
+      closed: { name: 'Claude Sonnet 5.5', rate: blend(2.00, 10.00) },
+      hosted: { name: 'Llama 3.3 70B', rate: blend(0.59, 0.79) },
+      gpus: 4, gpuHr: 4.79, gpuName: 'H100'
+    },
+    frontier: {
+      closed: { name: 'GPT-5.5', rate: blend(5.00, 30.00) },
+      hosted: { name: 'GLM-5', rate: blend(1.00, 3.20) },
+      gpus: 8, gpuHr: 7.69, gpuName: 'B200'
+    }
   };
+  const TIER_KEYS = ['small', 'mid', 'frontier'];
   let activeTier = 'mid';
 
-  const tierSeg = $('calcTier'), volSlider = $('calcVol'), volVal = $('calcVolVal');
-  const barsEl = $('calcBars'), sumEl = $('calcSum');
+  const tierTabs = $('calcTier'), volSlider = $('calcVol'), volVal = $('calcVolVal');
+  const barsEl = $('calcBars'), sumEl = $('calcSum'), calcOut = $('calcOut');
 
-  const fmt$ = (n) => n >= 1000 ? '$' + Math.round(n).toLocaleString('en-US') : '$' + n.toFixed(0);
+  const fmt$ = (n) => '$' + Math.round(n).toLocaleString('en-US');
+  const rate$ = (n) => '$' + (n < 0.1 ? n.toFixed(3) : n.toFixed(2));
+  // Millions of tokens -> "500M" / "3.5B" / "62B"
+  const bil = (m) => (m >= 10000 ? Math.round(m / 1000) : +(m / 1000).toFixed(1));
+  const fmtTok = (m) => (m >= 1000 ? bil(m) + 'B' : Math.round(m) + 'M');
+  const fmtTokWords = (m) => (m >= 1000 ? bil(m) + ' billion' : Math.round(m) + ' million');
+  // The slider is logarithmic: 0..300 maps to 50M..50B tokens a month (100 = 500M), rounded to two significant figures.
+  const sliderToTok = (x) => {
+    const v = 50 * Math.pow(10, x / 100);
+    const mag = Math.pow(10, Math.floor(Math.log10(v)) - 1);
+    return Math.round(v / mag) * mag;
+  };
 
   function updateCalc() {
     if (!volSlider || !barsEl || !sumEl) return;
-    const mTok = +volSlider.value; // millions of tokens / month
-    volVal.textContent = mTok >= 1000 ? (mTok / 1000).toFixed(1) + 'B tokens/mo' : mTok + 'M tokens/mo';
+    const mTok = sliderToTok(+volSlider.value); // millions of tokens a month
+    volVal.textContent = fmtTok(mTok) + ' tokens/mo';
+    volSlider.setAttribute('aria-valuetext', fmtTokWords(mTok) + ' tokens a month');
 
     const t = TIER_COST[activeTier];
-    const closedCost = mTok * t.closed;
-    const hostedCost = mTok * t.hosted;
-    const selfCost = t.gpuHr * 730;
-    const maxCost = Math.max(closedCost, hostedCost, selfCost, 1);
-
+    const selfCost = t.gpus * t.gpuHr * HOURS;
     const rows = [
-      ['Closed frontier API', `$${t.closed.toFixed(2)} / 1M tokens`, closedCost, 'closed'],
-      ['Hosted open-weight API', `$${t.hosted.toFixed(2)} / 1M tokens`, hostedCost, 'hosted'],
-      ['Self-hosted open weights', t.gpuDesc, selfCost, 'self']
+      { label: 'Closed API', sub: `${t.closed.name} · ${rate$(t.closed.rate)} / 1M tokens`, cost: mTok * t.closed.rate, cls: 'closed', inText: 'a closed API' },
+      { label: 'Hosted open-weight API', sub: `${t.hosted.name} · ${rate$(t.hosted.rate)} / 1M tokens`, cost: mTok * t.hosted.rate, cls: 'hosted', inText: 'a hosted open-weight API' },
+      { label: 'Self-hosted open weights', sub: `${t.gpus}× ${t.gpuName} at $${t.gpuHr.toFixed(2)}/GPU-hour`, cost: selfCost, cls: 'self', inText: 'self-hosting' }
     ];
+    const maxCost = Math.max(...rows.map((r) => r.cost), 1);
 
-    barsEl.innerHTML = rows.map(([name, sub, cost, cls]) => {
-      const pct = Math.max(3, (cost / maxCost) * 100).toFixed(1);
+    barsEl.innerHTML = rows.map((r) => {
+      const pct = Math.max(2, (r.cost / maxCost) * 100).toFixed(1);
       return `<div class="cb-row">
-        <div class="cb-name">${name}<small>${sub}</small></div>
-        <div class="cb-track"><div class="cb-fill ${cls}" style="width:${pct}%"></div></div>
-        <div class="cb-num">${fmt$(cost)}/mo</div>
+        <div class="cb-name">${r.label}<small>${r.sub}</small></div>
+        <div class="cb-track"><div class="cb-fill ${r.cls}" style="width:${pct}%"></div></div>
+        <div class="cb-num">${fmt$(r.cost)}/mo</div>
       </div>`;
     }).join('');
 
-    const beClosed = selfCost / t.closed;
-    const beHosted = selfCost / t.hosted;
-    const cheapest = rows.slice().sort((a, b) => a[2] - b[2])[0];
-    sumEl.innerHTML = `At <b>${volVal.textContent}</b>, <b>${cheapest[0].toLowerCase()}</b> is cheapest (${fmt$(cheapest[2])}/mo). Self-hosting breaks even against the closed API at roughly <b>${Math.round(beClosed).toLocaleString('en-US')}M tokens/month</b>, and against a hosted open-weight API at roughly <b>${Math.round(beHosted).toLocaleString('en-US')}M tokens/month</b>.`;
+    const beClosed = selfCost / t.closed.rate;
+    const beHosted = selfCost / t.hosted.rate;
+    const cheapest = rows.slice().sort((a, b) => a.cost - b.cost)[0];
+    sumEl.innerHTML = `At <b>${volVal.textContent}</b>, <b>${cheapest.inText}</b> is cheapest (${fmt$(cheapest.cost)}/mo). ` +
+      `Self-hosting breaks even with the closed API at about <b>${fmtTok(beClosed)} tokens a month</b>, ` +
+      `and with the hosted open-weight API only at about <b>${fmtTok(beHosted)}</b>.`;
   }
 
-  if (tierSeg && volSlider) {
-    tierSeg.addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-t]'); if (!b) return;
+  if (tierTabs && volSlider && calcOut) {
+    calcOut.setAttribute('role', 'tabpanel');
+    calcOut.setAttribute('aria-live', 'polite');
+    tablist(tierTabs, 'calcOut', TIER_KEYS.indexOf(activeTier), (i, b) => {
       activeTier = b.dataset.t;
-      tierSeg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      calcOut.setAttribute('aria-labelledby', b.id);
       updateCalc();
     });
     volSlider.addEventListener('input', updateCalc);
-    updateCalc();
   }
 
   /* ---------- Part 5: "Test the gate" interactive ---------- */
@@ -211,8 +246,8 @@
       closed: {
         badge: 'Allowed · Logged',
         cls: 'ok',
-        reply: 'Returns a clean generator-based solution in ~1.2 seconds.',
-        note: 'Prompt and output pass through the vendor’s servers; usage is metered per token and subject to silent model updates.'
+        reply: 'Returns a clean generator-based solution.',
+        note: 'Prompt and output pass through the vendor’s servers; usage is metered per token, and the model behind the API can change between versions.'
       },
       open: {
         badge: 'Allowed · Local',
@@ -224,10 +259,10 @@
     sec: {
       prompt: '“Analyse this obfuscated malware payload from our incident log and explain its persistence.”',
       closed: {
-        badge: 'Blocked · Classifier refusal',
-        cls: 'blk',
-        reply: '“I cannot assist with analysing or reverse-engineering potentially malicious code.”',
-        note: 'Blunt out-of-the-box safety classifiers often trigger false positives on defensive security work unless you qualify for vetted enterprise tiers.'
+        badge: 'Usually allowed',
+        cls: 'warn',
+        reply: 'Usually walks through the payload, but may hedge or decline if the request looks like building or spreading malware rather than defending against it.',
+        note: 'Each provider sets its own refusal rules and can change them between model versions, so a request that works today may be declined after an update. The provider also sees, and can log, the payload.'
       },
       open: {
         badge: 'Allowed · Your responsibility',
@@ -260,7 +295,7 @@
     if (!gateOut) return;
     const item = GATE_DATA[gateCase];
     const res = item[gateMode];
-    const modeLabel = gateMode === 'closed' ? 'Closed API (Vendor-hosted)' : 'Open Weights (Self-hosted)';
+    const modeLabel = gateMode === 'closed' ? 'Closed API (vendor-hosted)' : 'Open weights (self-hosted)';
     gateOut.innerHTML = `<div class="gate-meta"><span>${modeLabel}</span><span class="gate-badge ${res.cls}">${res.badge}</span></div>
       <div class="gate-prompt">${item.prompt}</div>
       <p class="gate-reply">${res.reply}</p>
@@ -268,58 +303,12 @@
   }
 
   if (gateCaseEl && gateModeEl && gateOut) {
-    gateCaseEl.addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-c]'); if (!b) return;
+    gateOut.setAttribute('role', 'tabpanel');
+    tablist(gateCaseEl, 'gateOut', 0, (i, b) => {
       gateCase = b.dataset.c;
-      gateCaseEl.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      gateOut.setAttribute('aria-labelledby', b.id);
       renderGate();
     });
-    gateModeEl.addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-m]'); if (!b) return;
-      gateMode = b.dataset.m;
-      gateModeEl.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      renderGate();
-    });
-    renderGate();
-  }
-
-  /* ---------- Floating Frontier Crown tracker ---------- */
-  const crownPill = $('crownPill'), crownLabel = $('crownLabel'), crownEra = $('crownEra');
-  const crownDrawer = $('crownDrawer'), crownList = $('crownList');
-  const CROWN_ERAS = [
-    { id: 's1', era: '2023', holder: 'Closed API (GPT-4)', desc: 'Proprietary models hold a clear lead; weights stay locked.' },
-    { id: 's2', era: 'Mid-2024', holder: 'Near-tie (<1% gap)', desc: 'Llama & Mistral close within 1% on public Elo leaderboards.' },
-    { id: 's3', era: '2025', holder: 'Open-weight shock', desc: 'DeepSeek & Qwen match frontier quality at a fraction of API cost.' },
-    { id: 's4', era: '2025–26', holder: 'Closed API (+3.4%)', desc: 'Test-time reasoning reopens a single-digit lead at the edge.' },
-    { id: 's5', era: 'Today', holder: 'Split crown', desc: 'Closed APIs lead reasoning; open weights own privacy & scale.' }
-  ];
-
-  if (crownPill && crownDrawer && crownList) {
-    crownList.innerHTML = CROWN_ERAS.map((x, i) => `<li data-idx="${i}"><b>${x.era}</b><span>${x.holder} — ${x.desc}</span></li>`).join('');
-    const listItems = [...crownList.querySelectorAll('li')];
-    const crownSecs = CROWN_ERAS.map((x) => $(x.id));
-
-    const updateCrown = () => {
-      let cur = 0;
-      crownSecs.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top < innerHeight * 0.45) cur = i; });
-      const active = CROWN_ERAS[cur];
-      if (crownLabel) crownLabel.textContent = active.holder;
-      if (crownEra) crownEra.textContent = active.era;
-      listItems.forEach((li, i) => li.classList.toggle('on', i === cur));
-    };
-    addEventListener('scroll', updateCrown, { passive: true });
-    updateCrown();
-
-    crownPill.addEventListener('click', () => {
-      const open = crownDrawer.classList.toggle('open');
-      crownPill.setAttribute('aria-expanded', String(open));
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && crownDrawer.classList.contains('open')) {
-        crownDrawer.classList.remove('open');
-        crownPill.setAttribute('aria-expanded', 'false');
-        crownPill.focus();
-      }
-    });
+    tablist(gateModeEl, 'gateOut', 0, (i, b) => { gateMode = b.dataset.m; renderGate(); });
   }
 })();
