@@ -912,10 +912,33 @@ window.BOTTLENECK = {
         { step: "Closed frontier APIs", companies: ["openai", "anthropic", "google"] },
         { step: "Open-weight labs", companies: ["meta", "deepseek", "alibaba", "mistral"] }
       ]
+    },
+    {
+      id: "degree-pay",
+      href: "explainers/degree-pay.html",
+      title: "What a Degree Pays: NUS, NTU and SMU",
+      short: "Degree pay in Singapore",
+      kicker: "Explainer",
+      topic: "Universities",
+      category: "Personal finance",
+      date: "2026-11-30",
+      readMins: 11,
+      dek: "Every year Singapore's universities ask their new graduates whether they found full-time work and what it pays. Put all 82 programmes from NUS, NTU and SMU on one map and you can see which degrees lead to work, which lead to pay, and which lead to neither.",
+      summary: "The 2025 Graduate Employment Survey for 82 NUS, NTU and SMU programmes: an employment-versus-pay bubble map, same degree across schools, and a sortable table",
+      thumb: "../images/thumbs/degree-pay.svg",
+      stats: [
+        { big: "S$6,400", text: "Median starting pay for NUS Computer Science, against S$6,000 at SMU and S$5,500 at NTU." },
+        { big: "~90%", text: "Accountancy graduates in full-time permanent work, at a median of about S$4,350–4,375." },
+        { big: "4.5%", text: "NUS Music graduates in full-time permanent jobs, though 73% were working in some form." },
+        { big: "38%", text: "Share of estimated respondents in the top-right corner: at least 75.8% hired and S$4,600 a month." }
+      ],
+      // A survey explainer about graduates, not a company profile, so it has no chain.
+      chain: []
     }
   ],
 
   related: [
+    ["degree-pay", "risk-ladder", "What to do with a first salary once it starts arriving"],
     ["open-vs-closed", "gpu-unlock", "Running open weights yourself means renting or buying GPUs"],
     ["strange-etfs", "index-weights", "VOO is the plain S&P 500 fund every other ETF here must beat"],
     ["strange-etfs", "short-selling", "SARK bets against ARK's fund using swaps rather than short selling"],

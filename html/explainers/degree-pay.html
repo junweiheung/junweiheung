@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a Degree Pays: NUS, NTU and SMU — Bottleneck by Jun Wei</title>
+<meta name="description" content="An interactive map of 82 degree programmes at NUS, NTU and SMU, plotted by full-time permanent employment and median starting salary from Singapore's 2025 Graduate Employment Survey.">
+<meta name="author" content="Jun Wei Heung">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/bottleneck.css">
+<link rel="stylesheet" href="../../css/article.css">
+<link rel="stylesheet" href="../../css/degree-pay.css">
+</head>
+<body>
+<div id="prog"></div>
+
+<header class="mast">
+  <div class="in">
+    <a class="logo" href="../explainers.html"><i></i>BOTTLENECK</a>
+    <details class="menu">
+      <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
+      <div class="sheet">
+        <a href="../explainers.html">Home</a>
+        <a href="../all.html">All explainers</a>
+        <a class="base" href="../../index.html">← Jun Wei</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<div class="head" id="top">
+  <div class="kicker">Explainer <span>· Singapore · Universities</span></div>
+  <h1>What a Degree Pays</h1>
+  <p class="dek">Every year Singapore's universities ask their new graduates two questions that matter to anyone choosing a course: did you find a proper job, and what does it pay? Here are the answers for 82 programmes at NUS, NTU and SMU, on one map you can explore.</p>
+</div>
+
+<div class="byline">
+  <div>By <b><a href="../../index.html" style="text-decoration:none">Jun Wei Heung</a></b> · Words, data and graphics</div>
+  <div>November 30, 2026 · 11 min read</div>
+  <div class="share"><button id="copyLink">Copy link</button><button onclick="document.getElementById('sources').scrollIntoView({behavior:'smooth'})">Sources</button></div>
+</div>
+
+<article class="art">
+  <aside class="toc" id="toc">
+    <p>In this story</p>
+    <a href="#s1">1. What the survey asks</a>
+    <a href="#s2">2. The map</a>
+    <a href="#s3">3. Same degree, different school</a>
+    <a href="#s4">4. Seven years of graduates</a>
+    <a href="#s5">5. How the map is drawn</a>
+    <a href="#s6">6. What it can't tell you</a>
+    <a href="#s7">7. Every programme</a>
+    <a href="#sources">Sources</a>
+  </aside>
+
+  <p class="disc">Employment and salary figures are copied from the official 2025 Graduate Employment Survey tables for NUS, NTU and SMU, with the 2024 tables used for the three programmes that had no 2025 figures; each is flagged. Bubble sizes rest on intake figures from a published spreadsheet of past admissions, averaged over four years, and are estimates. Programmes that award more than one degree from one intake (a degree and an honours degree, say) are combined. I assembled the dataset with the help of AI tools and checked the survey figures against the published tables. This is a guide to the data, not advice on what to study.</p>
+
+  <div class="keys rv">
+    <h3>Key findings</h3>
+    <ul>
+      <li>The survey covers <b>82 programmes</b> here: 33 at NUS, 41 at NTU and 8 at SMU, from about <b>12,100</b> graduates who answered, by our estimate.</li>
+      <li><b>Law</b> (S$7,000) and <b>medicine</b> (S$6,500) top the pay table, but both are measured a year or more after graduating. Among courses measured six months out, <b>computing</b> leads: NUS Computer Science graduates had a median of <b>S$6,400</b>, and 84% were in full-time permanent jobs.</li>
+      <li>The same degree pays differently by school. A Computer Science median was <b>S$6,400</b> at NUS, <b>S$6,000</b> at SMU and <b>S$5,500</b> at NTU.</li>
+      <li><b>Accountancy</b> is the safe bet: about <b>90%</b> in full-time permanent work at all three universities, but medians stuck at S$4,350–S$4,375, below the middle of the map.</li>
+      <li>Arts, design and music sit lowest on both counts. Only <b>4.5%</b> of NUS Music graduates were in full-time permanent work, though 73% were working: the measure misses freelance and part-time careers.</li>
+    </ul>
+  </div>
+
+  <h2 id="s1"><span class="n">Part 1</span>What the survey asks</h2>
+  <p class="t dropcap">The <b>Graduate Employment Survey</b> is run jointly by Singapore's six autonomous universities and published by the Ministry of Education. It's a census: every graduate of every course is asked about their work as at 1 November, about six months after their final exams. NUS surveyed 7,567 fresh graduates in November 2025 and 68.2% answered<sup class="fn"><a href="#src-1" id="ref-1">1</a></sup>; NTU surveyed 5,950, with 75.1% answering<sup class="fn"><a href="#src-2" id="ref-2">2</a></sup>; and SMU surveyed 2,331, with 73.4%<sup class="fn"><a href="#src-3" id="ref-3">3</a></sup>.</p>
+  <p class="t">This page uses two of the survey's numbers. The first is the share of graduates in the labour force who were in <b>full-time permanent employment</b>: at least 35 hours a week, and not temporary, though contracts of a year or more count. It's stricter than "employed", which also counts part-time, temporary and freelance work. The second is the <b>median gross monthly salary</b> of those full-time permanent workers: basic pay plus overtime, commissions and fixed allowances, before the employee's CPF contribution, and leaving out bonuses and the employer's CPF.</p>
+  <p class="t">A few courses are surveyed later. Medicine and pharmacy graduates are asked a year after graduating, once housemanship or training is done; architecture graduates two or three years after. Law has moved to two years, so neither NUS nor SMU published a 2025 law figure. For those, and for NUS Music, whose 2025 salary was withheld because fewer than ten graduates were in full-time permanent jobs, I've used the 2024 tables<sup class="fn"><a href="#src-4" id="ref-4">4</a></sup><sup class="fn"><a href="#src-5" id="ref-5">5</a></sup>. They're drawn with a dashed outline.</p>
+
+  <h2 id="s2"><span class="n">Part 2</span>The map</h2>
+  <p class="t">Each bubble is one programme. Further right means more graduates in full-time permanent work; higher up means a bigger median salary. The dashed lines split the map at <b>75.8%</b> and <b>S$4,600</b>, roughly the middle graduate on each measure, so each corner is a different kind of outcome. Bigger bubbles stand for more graduates. Tap or hover a bubble for its numbers, and pick one to see the same degree at the other universities. The <b>Faculty</b> menu shows one field at a time and moves the lines to that field's own middle graduate.</p>
+
+  <figure class="fig rv dp-wide" id="mapFig">
+    <div class="ft">Starting pay against full-time employment, by programme</div>
+    <div class="fs">2025 Graduate Employment Survey · NUS, NTU and SMU · bubble size ≈ graduates who answered</div>
+    <div class="dp-tabs" role="tablist" aria-label="Which universities to show" id="viewTabs">
+      <button type="button" role="tab" id="vt-all" aria-selected="true" data-v="all">All three</button>
+      <button type="button" role="tab" id="vt-nus" aria-selected="false" tabindex="-1" data-v="NUS">NUS</button>
+      <button type="button" role="tab" id="vt-ntu" aria-selected="false" tabindex="-1" data-v="NTU">NTU</button>
+      <button type="button" role="tab" id="vt-smu" aria-selected="false" tabindex="-1" data-v="SMU">SMU</button>
+      <button type="button" role="tab" id="vt-fam" aria-selected="false" tabindex="-1" data-v="fam">By major, merged</button>
+      <span class="dp-ind" aria-hidden="true"></span>
+    </div>
+    <div class="dp-ctl dp-ctl-map">
+      <div class="dp-row">
+        <div class="dp-grp"><span class="lab">Colour</span><div class="seg" id="colourSeg"><button type="button" data-v="g" aria-pressed="true">Faculty</button><button type="button" data-v="u" aria-pressed="false">University</button></div></div>
+        <label class="dp-grp dp-facsel"><span class="lab">Faculty</span><select id="facSel" aria-label="Show one faculty group"></select></label>
+      </div>
+      <div class="dp-row">
+        <div class="dp-grp"><span class="lab">Lines</span><div class="seg" id="lineSeg"><button type="button" data-v="ref" aria-pressed="true">Weighted median (fixed)</button><button type="button" data-v="med" aria-pressed="false">Simple median</button><button type="button" data-v="avg" aria-pressed="false">Weighted mean</button></div></div>
+        <label class="dp-grp dp-find"><span class="lab">Find</span><input id="findBox" type="search" list="famList" placeholder="e.g. Computer Science" autocomplete="off"><datalist id="famList"></datalist></label>
+      </div>
+    </div>
+    <div class="dp-stage" id="mapStage">
+      <svg id="mapSvg" role="img" aria-labelledby="mapDesc"><desc id="mapDesc">Bubble chart of degree programmes at NUS, NTU and SMU, with full-time permanent employment on the horizontal axis and median gross monthly salary on the vertical axis. The full data is in the table in Part 7.</desc></svg>
+      <div class="dp-tip" id="mapTip" hidden></div>
+    </div>
+    <div class="dp-legend" id="mapLegend"></div>
+    <p class="dp-read" id="mapRead" aria-live="polite"></p>
+    <dl class="dp-linekey" id="lineKey" aria-label="The three ways to draw the dividing lines"></dl>
+    <div class="dp-pick" id="mapPick" aria-live="polite"></div>
+    <figcaption>Source: 2025 Graduate Employment Survey tables for NUS, NTU and SMU; 2024 tables for NUS Law, SMU Law and NUS Music's salary (dashed outlines). NUS Music sits at 4.5% employment, off the left of the scale, and is pinned to the edge. NUS and NTU Medicine report identical figures (100%, S$6,500), so their bubbles are drawn side by side, centred on that point. Bubble area is in proportion to estimated respondents (Part 5). "By major, merged" combines the same degree across universities, weighting each by its estimated respondents.</figcaption>
+  </figure>
+
+  <p class="t">The top-right corner, well paid and readily hired, is dominated by <b>computing</b>: computer science, information systems, information security and business analytics, plus computer engineering at NUS, joined by law and medicine. About <b>38%</b> of the graduates on the map are in that corner. SMU, with its narrow, business-heavy list of degrees, has <b>69%</b> of its graduates there; NUS has 39% and NTU 26%.</p>
+  <p class="t">Bottom right is the <b>safe but modest</b> corner. Accountancy, nursing, civil engineering, real estate and maritime studies all place eight or nine graduates in ten in full-time permanent jobs, at medians between S$4,200 and S$4,400. These are courses with a clear professional route, and pay that starts steadily rather than high.</p>
+  <p class="t">The bottom left holds most of the humanities and many of the sciences and engineering specialisms. Biomedical and environmental engineering had fewer than two-thirds of graduates in full-time permanent work at both NUS and NTU in 2025. The top left holds courses that paid well for those who found full-time jobs, though fewer did: data science and materials science at NUS, information engineering and media at NTU, and NTU's mathematics and physics.</p>
+
+  <h2 id="s3"><span class="n">Part 3</span>Same degree, different school</h2>
+  <p class="t">Nineteen majors are taught at more than one of the three. Lined up side by side, they show how much the university, not just the subject, goes with the outcome. NUS comes out ahead on pay in most matched pairs, sometimes by a lot: S$900 a month between its computer science graduates and NTU's, and S$500 in mechanical engineering. Accountancy, medicine and law barely differ at all, which is what you'd expect of professions with set entry routes and pay scales.</p>
+
+  <figure class="fig rv" id="pairFig">
+    <div class="ft">The same major at NUS, NTU and SMU</div>
+    <div class="fs">Majors offered by at least two of the three universities</div>
+    <div class="dp-ctl">
+      <span class="lab">Show</span>
+      <div class="seg" id="pairSeg"><button type="button" data-v="sal" aria-pressed="true">Median salary</button><button type="button" data-v="ft" aria-pressed="false">Full-time employment</button></div>
+    </div>
+    <svg id="pairSvg" role="img" aria-label="Dot plot comparing the same major across NUS, NTU and SMU"></svg>
+    <div class="legend"><span><i style="background:#c8642a;border-radius:50%"></i>NUS</span><span><i style="background:#2f62a8;border-radius:50%"></i>NTU</span><span><i style="background:#7c5a9e;border-radius:50%"></i>SMU</span></div>
+    <figcaption>Source: 2025 Graduate Employment Survey (2024 for law). Majors are matched by subject; programme names differ (NTU's Bioengineering is matched with NUS Biomedical Engineering, NTU's Earth Systems Science with NUS Environmental Studies, SMU's Social Sciences with NUS Arts &amp; Social Sciences).</figcaption>
+  </figure>
+
+  <p class="t">Part of the gap is about who gets in. The universities admit students with different grades into the same subject, and students who could go anywhere tend to pick the same few places, so a higher median at one school says something about its intake as well as its teaching. The survey can't separate the two.</p>
+
+  <h2 id="s4"><span class="n">Part 4</span>Seven years of graduates</h2>
+  <p class="t">One year's survey is a snapshot. The same tables go back years, so the map can be replayed: 2019, before the pandemic; 2020, when it hit; the hiring boom of 2021 and 2022; and the cooler market since. The year-by-year figures come from the survey's combined dataset, which the government publishes on data.gov.sg<sup class="fn"><a href="#src-6" id="ref-6">6</a></sup>, checked against the yearly university tables.</p>
+
+  <figure class="fig rv dp-wide" id="timeFig">
+    <div class="ft">The map, year by year</div>
+    <div class="fs">Graduate Employment Survey, 2019–2025 · each bubble keeps its 2025 size</div>
+    <div class="dp-ctl dp-ctl-map">
+      <div class="dp-row">
+        <div class="dp-grp"><span class="lab">Show</span><div class="seg" id="timeUniSeg"><button type="button" data-v="all" aria-pressed="true">All three</button><button type="button" data-v="NUS" aria-pressed="false">NUS</button><button type="button" data-v="NTU" aria-pressed="false">NTU</button><button type="button" data-v="SMU" aria-pressed="false">SMU</button></div></div>
+        <div class="dp-grp"><span class="lab">Pay</span><div class="seg" id="timePaySeg"><button type="button" data-v="nom" aria-pressed="true">As reported</button><button type="button" data-v="real" aria-pressed="false">In 2025 dollars</button></div></div>
+      </div>
+      <div class="dp-row">
+        <div class="dp-grp dp-year"><span class="lab">Year</span><button type="button" class="dp-play" id="timePlay" aria-pressed="false">▶ Play</button><input type="range" id="timeYear" aria-label="Survey year"><output id="timeYearOut" for="timeYear">2025</output></div>
+        <label class="dp-grp dp-find"><span class="lab">Find</span><input id="timeFind" type="search" placeholder="e.g. NTU Computer Science" autocomplete="off"></label>
+      </div>
+    </div>
+    <div class="dp-stage" id="timeStage">
+      <svg id="timeSvg" role="img" aria-labelledby="timeDesc"><desc id="timeDesc">Animated bubble chart of degree programmes at NUS, NTU and SMU for each survey year from 2019 to 2025, with full-time permanent employment on the horizontal axis and median gross monthly salary on the vertical axis. Pick a programme to see its figures for every year in a table.</desc></svg>
+      <div class="dp-tip" id="timeTip" hidden></div>
+    </div>
+    <p class="dp-read" id="timeRead" aria-live="polite"></p>
+    <div class="dp-pick" id="timePick" aria-live="polite"></div>
+    <figcaption>Source: Graduate Employment Survey dataset on data.gov.sg, 2019–2024 (NUS 2023 from the MOE web publication, as the dataset rounds that year's rates); 2025 as on the map above. Inflation adjustment uses Singapore's consumer price index<sup class="fn"><a href="#src-7" id="ref-7">7</a></sup>. Some programmes changed shape: NTU reported Biological and Biomedical Sciences together from 2021, mathematics with its economics double degrees from 2021 to 2023, and its College of Science double majors have no steady series, so they're left out. Medicine and law are measured a year or more after graduating, and some years weren't published. A trail is broken where a year is missing.</figcaption>
+  </figure>
+
+  <p class="t"><b>Employment swung; pay mostly climbed.</b> The weighted middle graduate was in full-time permanent work at 84.8% in 2019, fell to 70.5% in 2020, then rose to a peak of 90.3% in 2022 as firms hired hard after the pandemic. Since then it has slid each year, to 75.8% in 2025, the lowest of the seven. Pay as reported rose from S$3,650 to S$4,590, about 26%. But prices rose too. In 2025 dollars the 2019 figure is about S$4,285, so the real gain is closer to 7%, and real pay peaked in 2022, at about S$4,765, before inflation caught up.</p>
+  <p class="t"><b>Computing rode the boom furthest.</b> NUS Computer Science went from S$5,000 in 2019 to S$6,600 in 2022 and has stayed near there, while its full-time permanent rate, 96% at the 2021 peak, has fallen to 84%. NTU's followed the same arc a step lower, from S$4,200 to S$5,500, with its rate falling from 96% to 80%. NUS Nursing is the opposite shape: about 97% in full-time permanent work in most years until a dip to 88% in 2025, and pay rising in small steps, from S$3,650 to S$4,200. Play the years with one programme picked to see its path.</p>
+
+  <h2 id="s5"><span class="n">Part 5</span>How the map is drawn</h2>
+  <p class="t"><b>Bubble size.</b> The survey doesn't say how many graduates each figure rests on, only the share who replied. So each bubble is sized by an estimate: the programme's average yearly intake over the last four admission years, AY2022/23 to AY2025/26, taken from a published spreadsheet of university admissions<sup class="fn"><a href="#src-8" id="ref-8">8</a></sup>, multiplied by the course's response rate. NUS Arts &amp; Social Sciences, with an intake near 1,500, works out at about 1,085 respondents; SMU's Computing &amp; Law, at about 23.</p>
+  <p class="t">That's a 46-fold spread, and the map draws it as it is: a bubble's area is in proportion to its respondents, so NUS Arts &amp; Social Sciences really does cover 46 times the ink of SMU's Computing &amp; Law. Shrinking the big bubbles (a logarithmic scale) would make every programme look roughly the same size and hide where most graduates actually are. The smallest bubbles get a minimum size so they don't vanish, and each has a wider invisible target so it is still easy to tap.</p>
+
+  <p class="t"><b>The lines.</b> The 75.8% and S$4,600 lines are the middle of the map, found by lining every programme up and weighting each by its estimated respondents. They are drawn at the exact values, not rounded. The map's <b>Lines</b> control offers two other ways to split it, and the key under the map compares all three for whichever tab you're on. A <b>simple median</b> counts every programme equally, regardless of size, which puts the middle of all 82 at 74.9% and S$4,595. A <b>weighted mean</b> gives 75.6% and about S$4,826; pay is higher because a few large, well-paid programmes pull it up. Unlike the fixed lines, both are worked out again for each tab.</p>
+  <p class="t"><b>Median or mean?</b> The fixed lines and the weighted mean both weight programmes by their graduates; they differ in what they take the middle of. A median is the graduate in the middle of the queue: half sit on each side, however far out the ends are. A mean is the balance point, so a long tail drags it. For employment the two barely differ (75.8% against 75.6%), because most programmes sit between 60% and 95%. For pay the mean is about S$226 higher: there is a floor near S$3,500 but a long upper tail of law, medicine and large computing programmes, and the mean counts how far above the middle they are while the median only counts that they are above it.</p>
+  <p class="t"><b>Which to use.</b> Use the fixed lines to ask whether a degree is above or below the typical graduate. Use the weighted mean to ask where the centre of one university sits: on the NUS tab it moves to 77% and S$4,969, so NUS programmes are compared with each other rather than with Singapore as a whole. The simple median is the third option: it counts each programme once, so small programmes count as much as large ones.</p>
+  <p class="t"><b>One faculty at a time.</b> Choose a field from the <b>Faculty</b> menu and the weighted-median lines move to that field's middle graduate across all three universities, with the all-graduate lines left faintly behind. Engineering's middle graduate, for instance, is at 73.3% and S$4,700; computing's is at 83.4% and S$5,700. That answers a fairer question for a student who has already chosen a field: is this engineering course above or below the typical engineering graduate? Some fields are thin. Law has two programmes and Arts &amp; Music one, so their "middle" is simply one of those programmes. Education &amp; Sport has three, and two of them are NIE teaching degrees whose graduates go straight into sponsored jobs at 100%, so its middle sits at the top of the map.</p>
+  <p class="t">Neither is the true median graduate salary. Each programme's figure is already a median, and a median of medians isn't the median of everyone: it can't see how pay is spread within each course. Treat the lines as a way to divide the map, not as the typical graduate's pay.</p>
+
+  <h2 id="s6"><span class="n">Part 6</span>What it can't tell you</h2>
+  <div class="cards">
+    <div class="card"><div class="cn">Timing</div><h4>Six months is a snapshot</h4><p>The survey catches graduates at their first job. It says nothing about pay five or ten years on, where the order can change.</p><div class="eg"><b>Example:</b> law and medicine are measured later, after training, so they aren't like-for-like with the rest.</div></div>
+    <div class="card"><div class="cn">Who answers</div><h4>Some figures rest on few people</h4><p>The survey aims for a 70% response rate. Several courses fell well short, and those who reply may not be typical.</p><div class="eg"><b>Example:</b> 22% of NUS medicine graduates answered, and 27% of pharmacy graduates.</div></div>
+    <div class="card"><div class="cn">What counts</div><h4>Full-time permanent is a narrow test</h4><p>Freelance, part-time and fixed-term work under a year don't count. Graduates in further study are left out of the count altogether.</p><div class="eg"><b>Example:</b> NUS Music: 73% working, 4.5% full-time permanent.</div></div>
+  </div>
+  <p class="t">Salary is also only the gross monthly figure, so bonuses are left out, which understates jobs that pay a large part of their reward that way. And some programmes here are combinations. NUS's Arts &amp; Social Sciences dot averages the BA (Hons) and Bachelor of Social Sciences rows; Yale-NUS's last cohorts are split evenly from an approximate intake of 250. The table below flags each one.</p>
+
+  <h2 id="s7"><span class="n">Part 7</span>Every programme</h2>
+  <p class="t">The full data behind the map. Sort by any column, filter by university, or type to search.</p>
+
+  <figure class="fig rv dp-wide" id="tblFig">
+    <div class="dp-ctl">
+      <div class="seg" id="tblSeg"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="NUS" aria-pressed="false">NUS</button><button type="button" data-v="NTU" aria-pressed="false">NTU</button><button type="button" data-v="SMU" aria-pressed="false">SMU</button></div>
+      <label class="dp-find"><span class="lab">Search</span><input id="tblFind" type="search" placeholder="Programme or faculty" autocomplete="off"></label>
+      <span class="dp-count" id="tblCount"></span>
+    </div>
+    <div class="tbl-wrap">
+      <table class="dp-tbl" id="dpTbl">
+        <thead><tr>
+          <th scope="col"><button type="button" data-k="u">Uni</button></th>
+          <th scope="col"><button type="button" data-k="n">Programme</button></th>
+          <th scope="col"><button type="button" data-k="g">Faculty group</button></th>
+          <th scope="col" class="num"><button type="button" data-k="ft">FT perm.</button></th>
+          <th scope="col" class="num" aria-sort="descending"><button type="button" data-k="sal">Median pay</button></th>
+          <th scope="col" class="num"><button type="button" data-k="rr">Response</button></th>
+          <th scope="col" class="num"><button type="button" data-k="resp">Est. answered</button></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <figcaption>FT perm. = share of graduates in the labour force in full-time permanent employment. Median pay = median gross monthly salary of those in full-time permanent work, S$. Est. answered = average annual intake × response rate. † 2024 figures, or a university-wide response rate where the course rate wasn't published. * combined or estimated row; hover or tap the mark for how.</figcaption>
+  </figure>
+
+  <p class="pull">A degree is a bet on a first job and a whole career. The survey can only see the first job.</p>
+
+  <h2 id="sources"><span class="n">Notes</span>Sources</h2>
+  <p class="t" style="font-size:17px">Where the figures and claims come from.</p>
+  <ul class="sources">
+    <li id="src-1"><span class="src-n">1</span>NUS course figures, survey definitions, response rates and the survey's 70% response target: <a href="https://www.moe.gov.sg/api/media/a43cdd0b-4f2d-44f8-a98c-7ff48a7670ac/Web-Publication-NUS-GES-2025.pdf" target="_blank" rel="noopener">Ministry of Education, NUS: 2025 GES employment rates and salaries of graduates by bachelor degree</a>. <a class="src-back" href="#ref-1" aria-label="Back to the text">↩</a></li>
+    <li id="src-2"><span class="src-n">2</span>NTU course figures and response rates: <a href="https://www.ntu.edu.sg/media/docs/nielibraries/ote-documents/ssm/web-publication-ntu-ges.pdf" target="_blank" rel="noopener">NTU: 2025 GES employment rates and salaries of graduates by bachelor degree</a>. <a class="src-back" href="#ref-2" aria-label="Back to the text">↩</a></li>
+    <li id="src-3"><span class="src-n">3</span>SMU course figures, response rates, and the note that its Class of 2024 law graduates will be surveyed in 2026: <a href="https://news.smu.edu.sg/sites/news.smu.edu.sg/files/smu/news_room/Annex%20B_Web%20Publication%20SMU%20GES%202025.pdf" target="_blank" rel="noopener">SMU: 2025 GES employment rates and salaries of graduates by bachelor degree</a>. <a class="src-back" href="#ref-3" aria-label="Back to the text">↩</a></li>
+    <li id="src-4"><span class="src-n">4</span>NUS Law (90.4%, S$7,000), NUS Music's salary (S$3,700) and NUS's 53.0% follow-up response rate: <a href="https://www.moe.gov.sg/-/media/files/post-secondary/ges-2024/web-publication-nus-ges-2024.pdf" target="_blank" rel="noopener">Ministry of Education, NUS: 2024 GES</a>. <a class="src-back" href="#ref-4" aria-label="Back to the text">↩</a></li>
+    <li id="src-5"><span class="src-n">5</span>SMU Law (95.9%, S$7,000) and SMU's 75.0% follow-up response rate: <a href="https://news.smu.edu.sg/sites/news.smu.edu.sg/files/smu/news_room/ANNEX%20A_Web%20Publication%20SMU%20GES%202024%20(final)_0.pdf" target="_blank" rel="noopener">SMU: 2024 GES</a>. <a class="src-back" href="#ref-5" aria-label="Back to the text">↩</a></li>
+    <li id="src-6"><span class="src-n">6</span>Course figures for 2019–2024: <a href="https://data.gov.sg/datasets/d_3c55210de27fcccda2ed0c63fdd2b352/view" target="_blank" rel="noopener">data.gov.sg: Graduate Employment Survey – NTU, NUS, SIT, SMU, SUSS &amp; SUTD</a> (Ministry of Education). NUS 2023 rates are taken from the MOE web publication "NUS: 2023 GES Employment Rates and Salaries of Graduates by Bachelor Degree", because the dataset rounds them to whole numbers; MOE lists each year's tables on its <a href="https://www.moe.gov.sg/post-secondary/overview/autonomous-universities" target="_blank" rel="noopener">autonomous universities page</a>. <a class="src-back" href="#ref-6" aria-label="Back to the text">↩</a></li>
+    <li id="src-7"><span class="src-n">7</span>Consumer price index, all items: <a href="https://tablebuilder.singstat.gov.sg/table/TS/M212881" target="_blank" rel="noopener">SingStat Table Builder: consumer price index, annual</a> (2024 = 100, for 2019–2022), extended with annual headline inflation of 4.8% in 2023, 2.4% in 2024 and 0.9% in 2025, as reported in <a href="https://www.mas.gov.sg/-/media/mas-media-library/news/consumer-price-developments/2025/consumer-price-developments-in-december-2025.pdf" target="_blank" rel="noopener">MAS and MTI: consumer price developments in December 2025</a>. <a class="src-back" href="#ref-7" aria-label="Back to the text">↩</a></li>
+    <li id="src-8"><span class="src-n">8</span>Yearly intake by programme, AY2022/23 to AY2025/26: <a href="https://docs.google.com/spreadsheets/d/1MPEDZpw26TjN7dTsQzsbnXHZa47og0qSrdHrlT7nLKc/pubhtml" target="_blank" rel="noopener">NUS, NTU and SMU historical IGP and intake spreadsheet (community-compiled)</a>. Programmes missing from it (NUS Music, Yale-NUS) use approximate intakes, flagged in the table. Five NTU double-major, double-degree and NIE programmes use one year of places taken up, from <a href="https://www.ntu.edu.sg/admissions/undergraduate/important-links/indicative-grade-profile" target="_blank" rel="noopener">NTU: indicative grade profile and places taken up, AY2025-26</a>; three double degrees with no published places use a nominal 50, also flagged. <a class="src-back" href="#ref-8" aria-label="Back to the text">↩</a></li>
+  </ul>
+  <p class="end">For information only, not advice on what or where to study. Survey figures describe one graduating class six months out and change every year; check the latest tables before relying on them.</p>
+</article>
+
+<footer>
+  <div class="in">
+    <div><a class="logo" href="../explainers.html"><i></i>BOTTLENECK</a><p style="margin-top:12px">Explainers on the companies the world can't do without. A series by <a href="../../index.html">Jun Wei Heung</a>.</p></div>
+    <div><h5>The author</h5><p>Words, data and graphics by Jun Wei, a Business AI Systems student at NUS. Corrections and tips welcome via the <a href="../../index.html">homepage</a>.</p><p style="margin-top:10px"><a href="../../index.html">← Back to the homepage</a></p></div>
+    <div><h5>Read</h5><p><a href="#mapFig">The map</a><br><a href="#pairFig">Same degree, different school</a><br><a href="#tblFig">Every programme</a><br><a href="risk-ladder.html">Where to put your savings</a><br><a href="../all.html">All explainers</a></p></div>
+  </div>
+  <div class="legal">Bottleneck publishes for education and information only.</div>
+</footer>
+
+<script src="../../js/menu.js"></script>
+<script src="../../js/degree-pay-data.js"></script>
+<script src="../../js/degree-pay.js"></script>
+<script src="../../js/degree-pay-history.js"></script>
+<script src="../../js/degree-pay-time.js"></script>
+</body>
+</html>

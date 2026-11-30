@@ -35,7 +35,8 @@ window.BOTTLENECK_COUNTRIES = {
     "Singapore": {
       articles: [
         { title: "Lending to governments: US Treasuries vs Singapore's bonds", href: "explainers/govt-bonds.html" },
-        { title: "The saver's ladder: from fixed deposits to stocks", href: "explainers/risk-ladder.html" }
+        { title: "The saver's ladder: from fixed deposits to stocks", href: "explainers/risk-ladder.html" },
+        { title: "What a degree pays: NUS, NTU and SMU", href: "explainers/degree-pay.html" }
       ]
     },
     "Germany": {

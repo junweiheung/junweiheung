@@ -13,6 +13,28 @@
   "language": "en-SG",
   "items": [
     {
+      "id": "degree-pay",
+      "url": "https://junweiheung.github.io/junweiheung/html/explainers/degree-pay.html",
+      "title": "What a Degree Pays: NUS, NTU and SMU",
+      "summary": "Every year Singapore's universities ask their new graduates whether they found full-time work and what it pays. Put all 82 programmes from NUS, NTU and SMU on one map and you can see which degrees lead to work, which lead to pay, and which lead to neither.",
+      "content_text": "Every year Singapore's universities ask their new graduates whether they found full-time work and what it pays. Put all 82 programmes from NUS, NTU and SMU on one map and you can see which degrees lead to work, which lead to pay, and which lead to neither.",
+      "date_published": "2026-11-30T09:00:00+08:00",
+      "tags": [
+        "Universities"
+      ],
+      "image": "https://junweiheung.github.io/junweiheung/images/thumbs/png/degree-pay.png",
+      "_bottleneck": {
+        "short": "Degree pay in Singapore",
+        "topic": "Universities",
+        "readMins": 11,
+        "stat": {
+          "big": "S$6,400",
+          "text": "Median starting pay for NUS Computer Science, against S$6,000 at SMU and S$5,500 at NTU."
+        },
+        "png": "https://junweiheung.github.io/junweiheung/images/thumbs/png/degree-pay.png"
+      }
+    },
+    {
       "id": "open-vs-closed",
       "url": "https://junweiheung.github.io/junweiheung/html/explainers/open-vs-closed.html",
       "title": "Open Weights, Closed Doors: Open vs Closed AI Models",
@@ -648,28 +670,6 @@
           "text": "Share of exported crude priced off Brent, directly or indirectly (Energy Intelligence via ICE). Other estimates: about two-thirds."
         },
         "png": "https://junweiheung.github.io/junweiheung/images/thumbs/png/oil-window.png"
-      }
-    },
-    {
-      "id": "pi-clubs",
-      "url": "https://junweiheung.github.io/junweiheung/html/explainers/pi-clubs.html",
-      "title": "The Insurer Nobody Sees: Twelve Clubs Behind Every Big Ship",
-      "summary": "Whenever a big ship hits something, a bill lands on a company you have almost certainly never heard of. Twelve mutual clubs insure about 90% of the world's ocean-going tonnage and share one tower of cover. In 2024 a Singapore-flagged ship pushed it to its last layer.",
-      "content_text": "Whenever a big ship hits something, a bill lands on a company you have almost certainly never heard of. Twelve mutual clubs insure about 90% of the world's ocean-going tonnage and share one tower of cover. In 2024 a Singapore-flagged ship pushed it to its last layer.",
-      "date_published": "2026-11-19T09:00:00+08:00",
-      "tags": [
-        "Shipping insurance"
-      ],
-      "image": "https://junweiheung.github.io/junweiheung/images/thumbs/png/pi-clubs.png",
-      "_bottleneck": {
-        "short": "The 12 clubs behind every big ship",
-        "topic": "Shipping insurance",
-        "readMins": 11,
-        "stat": {
-          "big": "~90%",
-          "text": "Share of the world's ocean-going tonnage covered for liability by the International Group's 12 clubs, by the clubs' own description."
-        },
-        "png": "https://junweiheung.github.io/junweiheung/images/thumbs/png/pi-clubs.png"
       }
     }
   ]

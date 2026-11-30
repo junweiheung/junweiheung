@@ -19,7 +19,7 @@
       items: [['Stocks', 'index-weights'], ['Bonds', 'govt-bonds'], ['Bond maths', 'bond-pricing'], ['Currencies', 'forex'], ['Crypto', 'stablecoins'], ['Derivatives', 'derivatives'], ['Short selling', 'short-selling']] },
     { id: 'savers', x: 60, y: 450, w: 300, title: 'Savers and investors',
       note: 'People with money to lend or invest, and the choices in front of them.',
-      items: [['Where to save', 'risk-ladder'], ['Valuing a stock', 'valuation'], ['Reading a chart', 'chart-reading'], ['Odd ETFs', 'strange-etfs']] },
+      items: [['Where to save', 'risk-ladder'], ['Valuing a stock', 'valuation'], ['Reading a chart', 'chart-reading'], ['Odd ETFs', 'strange-etfs'], ['Which degree pays', 'degree-pay']] },
     { id: 'gov', x: 690, y: 40, w: 340, title: 'Governments and central banks',
       note: 'Who issues the money, borrows the most, and sets the price of borrowing.',
       items: [['Money', 'seigniorage'], ['Interest rates', 'bond-market']] },

@@ -6,7 +6,15 @@
   <atom:link href="https://junweiheung.github.io/junweiheung/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Explainers on the companies and industries the world can't do without.</description>
   <language>en-sg</language>
-  <lastBuildDate>Sat, 28 Nov 2026 01:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 01:00:00 GMT</lastBuildDate>
+  <item>
+    <title>What a Degree Pays: NUS, NTU and SMU</title>
+    <link>https://junweiheung.github.io/junweiheung/html/explainers/degree-pay.html</link>
+    <guid isPermaLink="false">bottleneck-degree-pay</guid>
+    <pubDate>Mon, 30 Nov 2026 01:00:00 GMT</pubDate>
+    <category>Universities</category>
+    <description>Every year Singapore&apos;s universities ask their new graduates whether they found full-time work and what it pays. Put all 82 programmes from NUS, NTU and SMU on one map and you can see which degrees lead to work, which lead to pay, and which lead to neither.</description>
+  </item>
   <item>
     <title>Open Weights, Closed Doors: Open vs Closed AI Models</title>
     <link>https://junweiheung.github.io/junweiheung/html/explainers/open-vs-closed.html</link>
@@ -238,14 +246,6 @@
     <pubDate>Fri, 20 Nov 2026 01:00:00 GMT</pubDate>
     <category>Oil price benchmarks</category>
     <description>Most of the world&apos;s exported crude oil is sold against a number that a news-and-data firm fixes once a day, from a thin slice of trades. One of those numbers, Dubai, has less and less Dubai in it. This month, Abu Dhabi moved its own crude onto it.</description>
-  </item>
-  <item>
-    <title>The Insurer Nobody Sees: Twelve Clubs Behind Every Big Ship</title>
-    <link>https://junweiheung.github.io/junweiheung/html/explainers/pi-clubs.html</link>
-    <guid isPermaLink="false">bottleneck-pi-clubs</guid>
-    <pubDate>Thu, 19 Nov 2026 01:00:00 GMT</pubDate>
-    <category>Shipping insurance</category>
-    <description>Whenever a big ship hits something, a bill lands on a company you have almost certainly never heard of. Twelve mutual clubs insure about 90% of the world&apos;s ocean-going tonnage and share one tower of cover. In 2024 a Singapore-flagged ship pushed it to its last layer.</description>
   </item>
 </channel>
 </rss>

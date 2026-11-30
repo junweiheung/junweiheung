@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <style>
+    text{font-family:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+    .c{opacity:0;animation:in .4s ease forwards}
+    @keyframes in{to{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.c{animation:none;opacity:1}}
+  </style>
+  <rect width="1600" height="900" fill="#0d0d0f"/>
+  <text x="120" y="118" fill="#fff" font-size="48" font-weight="700">What a degree pays</text>
+  <text x="120" y="166" fill="#8d8a84" font-size="26">82 programmes at NUS, NTU and SMU: who gets hired, and for how much</text>
+  <line x1="938" y1="220" x2="938" y2="830" stroke="#3a3a40" stroke-width="3" stroke-dasharray="10 8"/>
+  <line x1="170" y1="654" x2="1490" y2="654" stroke="#3a3a40" stroke-width="3" stroke-dasharray="10 8"/>
+  <text x="1480" y="240" fill="#6d6a64" font-size="22" font-weight="700" text-anchor="end" letter-spacing="2">MORE HIRED, MORE PAY</text>
+  <text x="180" y="866" fill="#6d6a64" font-size="22">Employment →</text>
+  <circle class="c" style="animation-delay:0.00s" cx="1393" cy="290" r="40" fill="#5f6b78" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.04s" cx="1307" cy="366" r="30" fill="#d65a5a" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.08s" cx="1220" cy="381" r="30" fill="#4f86b8" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.12s" cx="1155" cy="442" r="22" fill="#4f86b8" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.16s" cx="1133" cy="517" r="26" fill="#4f86b8" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.20s" cx="1047" cy="502" r="20" fill="#4f86b8" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.24s" cx="1263" cy="688" r="28" fill="#d9963f" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.28s" cx="1242" cy="691" r="24" fill="#d9963f" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.32s" cx="1090" cy="593" r="24" fill="#d9963f" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.36s" cx="1025" cy="623" r="22" fill="#7ea35a" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.40s" cx="960" cy="638" r="20" fill="#7ea35a" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.44s" cx="873" cy="669" r="22" fill="#7ea35a" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.48s" cx="830" cy="684" r="18" fill="#8f7bbd" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.52s" cx="743" cy="699" r="20" fill="#8f7bbd" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.56s" cx="657" cy="714" r="22" fill="#c9707f" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.60s" cx="570" cy="729" r="18" fill="#c9707f" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.64s" cx="787" cy="654" r="16" fill="#c9707f" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.68s" cx="505" cy="744" r="14" fill="#a68a5b" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.72s" cx="353" cy="759" r="12" fill="#a68a5b" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.76s" cx="917" cy="563" r="16" fill="#4f86b8" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.80s" cx="1177" cy="548" r="18" fill="#7ea35a" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <circle class="c" style="animation-delay:0.84s" cx="700" cy="744" r="14" fill="#8f7bbd" fill-opacity=".85" stroke="#0d0d0f" stroke-width="2"/>
+  <text x="1260" y="389" fill="#fff" font-size="24" font-weight="600">Computer Science</text>
+  <text x="377" y="767" fill="#fff" font-size="24" font-weight="600">Design</text>
+</svg>

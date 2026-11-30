@@ -55,6 +55,7 @@ function sectionsOf(html) {
 /* pages whose main text is drawn by their own script: index that text from the data files too */
 function extraSections(id) {
   if (id === "chu-han") return chuHanSections();
+  if (id === "degree-pay") return degreePaySections();
   if (id !== "three-kingdoms") return [];
   const w = {};
   ["three-kingdoms-data.js", "three-kingdoms-novel.js"].forEach((f) => {
@@ -75,6 +76,16 @@ function extraSections(id) {
     t: [r.n[0], r.n[1], r.h[0], r.h[1], r.q?.c].filter(Boolean).join(" ")
   }));
   return out;
+}
+
+/* the degree-pay table is drawn by script: one entry per programme, by its full and short names */
+function degreePaySections() {
+  const w = {}, p = path.join(ROOT, "js", "degree-pay-data.js");
+  if (fs.existsSync(p)) new Function("window", fs.readFileSync(p, "utf8"))(w);
+  return (w.DEGREE_PAY || []).map((r) => ({
+    id: "s7", h: `${r.u} ${r.fam}`,
+    t: `${r.n} · ${r.fac} · ${r.g}: ${r.ft}% in full-time permanent jobs, median pay S$${r.sal.toLocaleString("en-GB")} (${r.yr} survey)`
+  }));
 }
 
 /* the Chu–Han timeline cards, lives and legend table (js/chu-han-data.js) */
