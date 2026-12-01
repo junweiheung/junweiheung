@@ -447,11 +447,15 @@ const median = (a) => { a = [...a].sort((x, y) => x - y); const m = a.length / 2
   // One major matching opens its panel; several matching are highlighted together.
   const words = (s) => s.toLowerCase().replace(/[^a-z0-9&]+/g, ' ').trim().split(' ').filter(Boolean);
   const hay = new Map(ROWS.map((r) => [r, words([r.n, fullName(r), r.fam, r.fac, r.g, r.u].join(' '))]));
+  // a match on the programme's own name beats one that only hits the faculty: "NUS medicine" means Medicine,
+  // not Nursing, which sits in the Yong Loo Lin School of Medicine
+  const own = new Map(ROWS.map((r) => [r, words([r.n, fullName(r), r.fam, r.u].join(' '))]));
   if (find) find.addEventListener('input', () => {
     const raw = find.value.trim().toLowerCase(), qs = words(raw);
     if (!qs.length) { if (S.pick || (S.hi && S.hi.t === 'q')) { S.hi = null; setPick(null); } return; }
     const exact = ROWS.find((r) => r.fam.toLowerCase() === raw || r.n.toLowerCase() === raw || fullName(r).toLowerCase() === raw);
-    const fams = new Set(ROWS.filter((r) => qs.every((q) => hay.get(r).some((w) => w.startsWith(q)))).map((r) => r.fam));
+    const match = (m) => ROWS.filter((r) => qs.every((q) => m.get(r).some((w) => w.startsWith(q))));
+    const named = match(own), fams = new Set((named.length ? named : match(hay)).map((r) => r.fam));
     if (exact || fams.size === 1) { setPick(exact ? exact.fam : [...fams][0]); return; }
     S.pick = null; S.hi = fams.size ? { t: 'q', v: fams } : null;
     pickDraw(); update(false);

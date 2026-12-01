@@ -48,7 +48,7 @@
 
 /* ---------- The map ---------- */
 .dp-stage{position:relative}
-#mapSvg,#pairSvg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--sans)}
+#mapSvg,#pairSvg,#auSvg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--sans)}
 #mapSvg .b{cursor:pointer}
 #mapSvg .b circle{transition:opacity .25s,stroke-width .2s}
 #mapSvg .b:focus{outline:none}
@@ -120,6 +120,9 @@ table.dp-tbl{width:100%;border-collapse:collapse;font-family:var(--sans);font-si
 #timeSvg .b:focus-visible circle{stroke:#111;stroke-width:2.5}
 #timeSvg .yr{font-weight:800;fill:#efeadf;letter-spacing:-.02em}
 #timeSvg .lbl{pointer-events:none;font-size:11.5px;font-weight:700;fill:#1d1d1d;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+#timeSvg .lbl.sm{font-size:10.5px;font-weight:600;fill:#2b2b2b;stroke-width:2.5px}
+#timeSvg .lbl.dim{opacity:.35}
+@media (max-width:640px){#timeSvg .lbl.sm{font-size:9.5px}}
 #timeSvg .tyr{pointer-events:none;font-size:10px;font-weight:600;fill:#6d685f;paint-order:stroke;stroke:#fff;stroke-width:2.5px}
 .dp-year input[type=range]{width:180px;accent-color:#0d0d0f}
 .dp-year output{font:800 15px var(--sans);color:var(--ink);min-width:40px}
@@ -133,3 +136,9 @@ table.dp-tbl{width:100%;border-collapse:collapse;font-family:var(--sans);font-si
 .dp-x{font:600 12px var(--sans);border:1px solid var(--rule);border-radius:6px;background:#fff;padding:3px 9px;cursor:pointer}
 #timePick .nt{font:12.5px var(--sans);color:var(--muted);margin:4px 0 0}
 @media (max-width:640px){.dp-year input[type=range]{flex:1;min-width:0;width:auto}}
+/* Part 5: Australia */
+#auSvg .b{cursor:pointer}
+#auSvg .b:focus{outline:none}
+#auSvg .b:focus-visible circle:last-child{stroke:#111;stroke-width:2.5}
+#auSvg .lbl{pointer-events:none;font-size:10.5px;font-weight:600;fill:#2b2b2b;paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round}
+@media (max-width:640px){#auSvg .lbl{font-size:9.5px}}
