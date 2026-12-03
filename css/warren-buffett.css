@@ -1,0 +1,128 @@
+/* Page-specific styles for the Warren Buffett explainer. Shared: bottleneck.css + article.css
+   (the timeline uses article.css's .scrolly / .sticky / .steps / .step / .chartbox). */
+
+/* ---------- The pinned graphic: life track + Berkshire vs S&P chart ---------- */
+.bf-scrolly{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px}
+.bf-box{padding:16px 16px 12px}
+.bf-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-family:var(--sans)}
+.bf-date{font-size:22px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.bf-age{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e8a33b;border:1px solid #4a3a1c;border-radius:20px;padding:3px 10px}
+#bfTrack{width:100%;height:auto;display:block;margin:10px 0 4px}
+#bfTrack .ev{transition:r .3s ease,fill .3s ease}
+#bfTrack .fill{transition:width .5s ease}
+.bf-vals{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--sans);font-size:13px;color:#b9b5ad;min-height:22px;align-items:baseline;margin:6px 0 2px}
+.bf-vals b{font-size:17px;font-variant-numeric:tabular-nums}
+.bf-vals .vb b{color:#f0b85a}
+.bf-vals .vs b{color:#d6d2ca}
+.bf-vals .vn{font-size:11.5px;color:#8d8a84}
+#bfChart{width:100%;height:auto;max-height:calc(100vh - 300px);display:block}
+#bfChart .dot{transition:cx .5s ease,cy .5s ease}
+#bfChart .clipr{transition:width .6s ease}
+.bf-key{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--sans);font-size:12px;color:#b9b5ad;margin-top:6px;align-items:center}
+.bf-key i{display:inline-block;width:16px;height:3px;margin-right:6px;vertical-align:middle}
+
+/* ---------- Event cards ---------- */
+.bf-scrolly .step{min-height:64vh;padding:48px 0;box-sizing:border-box}
+.bf-scrolly .step .card{font-size:17px;line-height:1.6;width:100%;box-sizing:border-box}
+.bf-scrolly .step .card h3{font-family:var(--serif);font-size:24px;line-height:1.2;margin:2px 0 10px}
+.bf-scrolly .step .card p{margin:0 0 12px}
+.bf-scrolly .step .card p:last-child{margin-bottom:0}
+.bf-scrolly .step .card .lab{margin-bottom:4px}
+
+@media(max-width:900px){
+  .bf-scrolly{grid-template-columns:minmax(0,1fr);gap:0}
+  /* keep the graphic above the cards, so a passing card never shows through the chart */
+  .bf-scrolly .sticky{z-index:7}
+  .bf-box{padding:10px 10px 8px}
+  .bf-date{font-size:17px}
+  .bf-age{font-size:10.5px;padding:2px 8px}
+  #bfTrack{margin:6px 0 2px}
+  .bf-vals{font-size:12px;gap:10px;min-height:18px}
+  .bf-vals b{font-size:14px}
+  .bf-vals .vn{display:none}
+  #bfChart{max-height:24vh}
+  .bf-key{font-size:11px;gap:10px}
+  .bf-scrolly .step{min-height:62vh;align-items:flex-end;padding:32px 0}
+  .bf-scrolly .step .card{padding:18px 16px;font-size:16px}
+  .bf-scrolly .step .card h3{font-size:21px}
+}
+
+/* ---------- Decade figure ---------- */
+#decSvg{width:100%;height:auto;display:block}
+#decSvg .bar{opacity:0;transition:opacity .6s ease}
+.fig.in-view #decSvg .bar{opacity:1}
+
+/* ---------- Why it worked: callouts in the cards, tally in the pinned graphic, Part 3 list ---------- */
+.bf-scrolly .step .card .bf-lesson{margin:14px 0 0;padding:10px 12px;border-left:3px solid #c9861a;background:#fbf5e8;font-family:var(--sans);font-size:14px;line-height:1.55;color:#3a362e}
+.bf-lesson .bf-why{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a5a0c;margin-right:8px}
+.bf-lesson .bf-tag{display:inline-block;font-size:11px;font-weight:700;color:#5b3c08;background:#f1dfb8;border-radius:10px;padding:1px 8px;margin:0 6px 4px 0}
+.bf-lessons{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;padding-top:8px;border-top:1px solid #2a2a30;font-family:var(--sans)}
+.bf-lessons .lz-count{flex-basis:100%;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8d8a84;margin-bottom:2px}
+.bf-lessons .lz{font-size:10.5px;line-height:1;padding:4px 7px;border-radius:10px;border:1px solid #33333a;color:#5c5a56;transition:background .3s ease,color .3s ease,border-color .3s ease}
+.bf-lessons .lz.seen{color:#d6d2ca;border-color:#5a4a28}
+.bf-lessons .lz.now{background:#e8a33b;border-color:#e8a33b;color:#1a1408;font-weight:700}
+.bf-whylist{margin:18px 0 22px;padding-left:1.4em;font-size:17px;line-height:1.6}
+.bf-whylist li{margin-bottom:10px;padding-left:4px}
+.bf-whylist li::marker{font-family:var(--sans);font-weight:800;color:#c9861a}
+@media(max-width:900px){
+  .bf-lessons{gap:3px;margin-top:6px;padding-top:6px}
+  .bf-lessons .lz{font-size:0;padding:0;width:9px;height:9px;border-radius:50%}
+  .bf-lessons .lz.seen{background:#8a6a2c}
+  .bf-lessons .lz.now{background:#f0b23a}
+  .bf-lessons .lz-count{flex-basis:auto;margin:0 6px 0 0;font-size:10px}
+  .bf-lessons .lz-now{font-size:10px;color:#f0b85a;margin-left:6px;font-weight:700}
+  .bf-scrolly .step .card .bf-lesson{font-size:13.5px;padding:9px 10px}
+}
+@media(min-width:901px){.bf-lessons .lz-now{display:none}}
+@media(prefers-reduced-motion:reduce){.bf-lessons .lz{transition:none}}
+
+/* ---------- Tooltip in a card (hover, focus or tap) ---------- */
+.bf-scrolly .step .card{position:relative}
+.bf-scrolly .step .card .bf-tipline{margin:4px 0 0}
+.bf-tipbtn{font:600 13px/1.3 var(--sans);color:#8a5a0c;background:none;border:0;border-bottom:1px dashed #c9861a;padding:0 0 1px;cursor:help}
+.bf-tipbtn::before{content:"?";display:inline-block;width:16px;height:16px;line-height:16px;text-align:center;border-radius:50%;background:#c9861a;color:#fff;font-size:11px;font-weight:800;margin-right:6px;vertical-align:1px}
+.bf-tipbtn:focus-visible{outline:2px solid #c9861a;outline-offset:3px}
+.bf-tipbox{display:none;position:absolute;left:12px;right:12px;margin-top:8px;z-index:3;background:#1b1b1f;color:#e9e6df;font:400 13.5px/1.55 var(--sans);padding:12px 14px;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.bf-tipbox b{color:#f0b85a}
+.bf-tipli{display:block;padding-left:14px;position:relative;margin:6px 0}
+.bf-tipli::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:#e8a33b}
+.bf-tipbox a{color:#f0b85a}
+.bf-tipend{display:block;margin-top:8px;padding-top:8px;border-top:1px solid #34343a;color:#cfcbc3}
+.bf-tip.open .bf-tipbox{display:block}
+@media(hover:hover){.bf-tip:hover .bf-tipbox{display:block}}
+@media(max-width:900px){.bf-tipbox{left:8px;right:8px;font-size:13px}}
+
+/* ---------- Holdings panel in the pinned graphic: what Berkshire owned at the latest year-end ---------- */
+.bf-own{min-width:0;margin-top:10px;padding-top:8px;border-top:1px solid #2a2a30;font-family:var(--sans);color:#b9b5ad}
+.bf-own[hidden]{display:none}
+.bf-own.bo-in{animation:boIn .45s ease}
+@keyframes boIn{from{opacity:.25}to{opacity:1}}
+.bo-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.bo-yr{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8d8a84}
+.bo-src{font-size:11px;color:#8d8a84}
+.bo-src:hover{color:#f0b85a}
+.bo-short{display:none}
+.bo-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.bo-cols:has(.bo-col:only-child){grid-template-columns:1fr}
+.bo-h{font-size:11px;font-weight:700;color:#d6d2ca;margin-bottom:3px}
+.bo-h small{font-weight:500;color:#8d8a84}
+.bo-r{display:grid;grid-template-columns:minmax(0,1fr) 34px auto;gap:6px;align-items:center;font-size:11.5px;line-height:1.25;margin:2px 0}
+.bo-r .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bo-r .b{height:6px;background:#2a2a30;border-radius:2px;overflow:hidden}
+.bo-r .b i{display:block;height:100%;background:#c9861a}
+.bo-r.neg .b i{background:#b8573e}
+.bo-r .v{font-variant-numeric:tabular-nums;font-weight:700;color:#e9e6df;min-width:3.4em;text-align:right}
+@media(min-width:901px){#bfChart{max-height:calc(100vh - 480px)}}
+@media(max-width:900px){
+  .bf-own{margin-top:6px;padding-top:6px}
+  .bo-top{display:none}
+  .bo-cols{display:none}
+  .bo-short{display:block;font-size:11px;line-height:1.35;color:#b9b5ad}
+  .bo-short b{color:#f0b85a;font-weight:700}
+}
+@media(prefers-reduced-motion:reduce){.bf-own.bo-in{animation:none}}
+
+@media(prefers-reduced-motion:reduce){
+  #bfTrack .ev,#bfTrack .fill,#bfChart .dot,#bfChart .clipr{transition:none}
+  #decSvg .bar{opacity:1;transition:none}
+}

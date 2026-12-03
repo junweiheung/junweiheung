@@ -442,7 +442,7 @@ window.BOTTLENECK = {
       topic: "Asset bubbles",
       category: "Economic history",
       date: "2026-11-24",
-      readMins: 14,
+      readMins: 22,
       dek: "By 1989 Japan was the world's second-largest economy, home to 32 of the 50 biggest companies, with land under Tokyo's Imperial Palace said to be worth more than all of California. Then the bubble burst. Here is how post-war Japan rose so fast, how a feedback loop between land and shares inflated the biggest asset bubble in history, and why the fall became two lost decades.",
       summary: "The post-war miracle, the Plaza Accord, the land-and-share feedback loop, the burst, zombie loans and QE",
       thumb: "../images/thumbs/japan-bubble.svg",
@@ -669,10 +669,10 @@ window.BOTTLENECK = {
       title: "The Dark Wizard: How Hjalmar Schacht Paid for Hitler's Rearmament",
       short: "The dark wizard",
       kicker: "Explainer",
-      topic: "Germany, 1918–1939",
+      topic: "Germany, 1914–1970",
       category: "Economic history",
       date: "2026-11-25",
-      readMins: 15,
+      readMins: 16,
       dek: "In 1933 six million Germans were out of work. By 1939 unemployment had all but vanished and Hitler was parading a new army, built by a country short of gold, oil and rubber. Much of the financing was engineered by one central banker, Hjalmar Schacht. Here is how the tricks worked, what they hid, and what they cost.",
       summary: "Weimar hyperinflation and austerity, the hidden Mefo bills, and the controls that paid for Nazi rearmament",
       thumb: "../images/thumbs/schacht.svg",
@@ -934,10 +934,154 @@ window.BOTTLENECK = {
       ],
       // A survey explainer about graduates, not a company profile, so it has no chain.
       chain: []
+    },
+    {
+      id: "warren-buffett",
+      href: "explainers/warren-buffett.html",
+      title: "The Long Game: Warren Buffett, Event by Event",
+      short: "Warren Buffett's timeline",
+      kicker: "Explainer",
+      topic: "Investing",
+      category: "Economic history",
+      date: "2026-12-02",
+      readMins: 22,
+      dek: "From a first stock bought at 11 to a $1 trillion conglomerate: the life of Warren Buffett told one dated event at a time, with what a dollar in Berkshire Hathaway became at each step.",
+      summary: "A scrollytelling timeline of Warren Buffett's life and career, from Omaha in 1930 to his death in December 2026, tracking $1 in Berkshire against the S&P 500 and the eleven habits behind the record",
+      thumb: "../images/thumbs/warren-buffett.svg",
+      stats: [
+        { big: "19.7%", text: "Berkshire's compound annual gain in market value per share, 1965–2025, against 10.5% for the S&P 500 with dividends." },
+        { big: "$61,000", text: "Roughly what $1 in Berkshire at the end of 1964 had become by the end of 2025; the same dollar in the S&P 500 became about $462." },
+        { big: "$25M", text: "What Blue Chip Stamps, later merged into Berkshire, paid for See's Candies in 1972: Munger's case for buying wonderful businesses at fair prices." },
+        { big: "96", text: "Buffett's age when he died on 1 December 2026, eleven months after Greg Abel took over as chief executive." }
+      ],
+      chain: [
+        { step: "Holding company", companies: ["berkshire"] }
+      ]
+    },
+    {
+      id: "indonesia-rupiah",
+      href: "explainers/indonesia-rupiah.html",
+      title: "Counting the Zeros: Indonesia's Money and Power, 1945–2026",
+      short: "Indonesia's rupiah",
+      kicker: "Explainer",
+      topic: "Currencies",
+      category: "Economic history",
+      date: "2026-12-02",
+      readMins: 29,
+      dek: "Indonesia has cut its banknotes in half, struck three zeros off them and watched them lose four-fifths of their value in a year. Eighty years of its economy and politics, from Sukarno's printing presses and Suharto's cronies to the 1998 collapse and the rupiah's new lows under Prabowo, told through its currency.",
+      summary: "A scrollytelling history of the rupiah: the 1950 scissors, the 1959 purge, the 1965 redenomination, the New Order and KKN, the 1997–98 crisis and May riots, and the 2025–26 slide and MSCI's threat to drop Indonesia's stock market, with inflation and the exchange rate drawn as you scroll",
+      thumb: "../images/thumbs/indonesia-rupiah.svg",
+      stats: [
+        { big: "1,000 → 1", text: "The redenomination of 13 December 1965, which struck three zeros off the rupiah and did not stop inflation." },
+        { big: "1,136%", text: "Consumer price inflation in 1966 on the World Bank's annual measure, before Suharto's economists brought it near 15% by 1969." },
+        { big: "2,400 → 16,800", text: "Rupiah per US dollar in July 1997 and at the crisis low of June 1998. The economy shrank 13.1% that year." },
+        { big: "≈18,400", text: "Rupiah per dollar on 1 December 2026, past the 1998 low, though inflation is under 3% and growth about 5%." }
+      ],
+      // A country and currency history, not a company profile, so it has no chain.
+      chain: []
+    },
+    {
+      id: "halal",
+      href: "explainers/halal.html",
+      title: "More Than No Pork: How Food Becomes Halal, and Stays That Way",
+      short: "How food becomes halal",
+      kicker: "Explainer",
+      topic: "Halal food",
+      category: "Food & standards",
+      date: "2026-12-03",
+      readMins: 12,
+      dek: "\u201CNo pork, no lard\u201D is where many people think halal ends. It is barely the beginning. Halal is a chain of conditions that runs from how an animal is killed, through every additive and shared fryer, to the certificate on the box. This explains how food is made halal, why avoiding pork is not enough, and how Muslims in places with no trusted certifier hold the line anyway.",
+      summary: "The slaughter, the hidden ingredients and cross-contamination, certification, and keeping halal where no certifier exists",
+      thumb: "../images/thumbs/halal.svg",
+      stats: [
+        { big: "5+", text: "Conditions for lawful slaughter (dhabihah): a permitted animal, alive and healthy, a Muslim (or, per many scholars, People of the Book) slaughterer, God\u2019s name invoked, a swift cut of the throat vessels with a sharp blade, and the blood drained." },
+        { big: "60\u201380%", text: "Share of commercial gelatin derived from pigs, which is why \u201Cpork-free\u201D sweets, capsules and desserts are often still not halal." },
+        { big: "3", text: "Ways halal status breaks after slaughter: haram ingredients, cross-contamination on shared equipment, and alcohol or najis in processing." },
+        { big: "Check, ask, decide", text: "The practical rule many Muslims use where no trusted certifier exists: read the label, ask the maker, and avoid what stays doubtful." }
+      ],
+      // A concept/process explainer about a food standard, spanning many
+      // countries. Not a company or single-country profile: no country link,
+      // nothing added to the company map.
+      chain: []
+    },
+    {
+      id: "george-soros",
+      href: "explainers/george-soros.html",
+      title: "The Speculator and the Philosopher: George Soros, Event by Event",
+      short: "George Soros's timeline",
+      kicker: "Explainer",
+      topic: "Investing",
+      category: "Economic history",
+      date: "2026-12-04",
+      readMins: 20,
+      dek: "He survived Nazi-occupied Budapest, studied philosophy under Karl Popper, then built one of the greatest records in finance by betting that markets are driven by human error, not reason. The life of George Soros told one dated event at a time, from the Quantum Fund to breaking the Bank of England to giving away $32 billion.",
+      summary: "A scrollytelling timeline of George Soros's life, from 1930s Budapest through the Quantum Fund, Black Wednesday and the Asian crisis to the Open Society Foundations, with his theory of reflexivity and the method behind the trades",
+      thumb: "../images/thumbs/george-soros.svg",
+      stats: [
+        { big: "~30%", text: "The Quantum Fund's average annual return from 1970 to 2000, one of the best long-run records in investing (commonly cited figure)." },
+        { big: "$1bn", text: "Profit his fund is estimated to have made shorting the pound on Black Wednesday, 16 September 1992, the day he \u201Cbroke the Bank of England\u201D." },
+        { big: "$32bn", text: "What Soros has given to the Open Society Foundations since 1984, among the largest philanthropic commitments in history." },
+        { big: "1930\u2013", text: "Born in Budapest on 12 August 1930; he survived the Nazi occupation as a teenager and handed his foundations to his son Alexander in 2023." }
+      ],
+      // A scrollytelling biography of one investor. Not a company profile: no
+      // company chain. His life spans Hungary, the UK and the US, so no single
+      // country link.
+      chain: []
+    },
+    {
+      id: "ukraine-war-economy",
+      href: "explainers/ukraine-war-economy.html",
+      title: "The Borrowed War: Russia and Ukraine's Economies, 2022\u20132026",
+      short: "The Russia\u2013Ukraine war economy",
+      kicker: "Explainer",
+      topic: "Russia and Ukraine",
+      category: "War economics",
+      date: "2026-12-02",
+      readMins: 26,
+      dek: "Nearly five years after Russia's full-scale invasion, the front line has barely moved since 2022 and both economies have been bent around the war. Where the fighting stands, what it costs, who pays, and why the cheapest weapon on the battlefield is a drone.",
+      summary: "The war event by event from 1991 to 2026 on a pinned front-line map, following any of nine players; Russia's war boom and slowdown, Ukraine's foreign money, frozen reserves, inflation, drones, and who else is in the war",
+      thumb: "../images/thumbs/ukraine-war-economy.svg",
+      stats: [
+        { big: "~19%", text: "Share of Ukraine held by Russia in November 2026, Crimea included, down from about 27% at the peak of its advance in March 2022." },
+        { big: "\u221228.8%", text: "Fall in Ukraine's real GDP in 2022. Russia's economy shrank 1.2% that year, then grew about 4% a year in 2023 and 2024." },
+        { big: "7.5%", text: "Share of Russia's GDP spent on the military in 2025, by SIPRI's estimate. Ukraine spent 40% of its GDP." },
+        { big: "\u20ac90bn", text: "EU loan to Ukraine for 2026\u201327, which Ukraine repays only if Russia pays reparations." }
+      ],
+      // A war between two countries, not a company profile: no company chain.
+      chain: []
+    },
+    {
+      id: "taiwan-seats",
+      href: "explainers/taiwan-seats.html",
+      title: "Taiwan, Seat by Seat: A Map of Who Won and Why (in Chinese)",
+      short: "Taiwan, seat by seat",
+      kicker: "Explainer",
+      topic: "Taiwan elections",
+      category: "History",
+      date: "2026-12-03",
+      readMins: 5,
+      dek: "This page is in Chinese. A map of every district legislator, mayor, presidential vote, council and township head in Taiwan. Open a seat to see who won each time, what the winner stood for, and whether any source explains the result. Each explanation is graded: tested with data, an analyst's or reporter's view, or the politicians' own account.",
+      summary: "An interactive map in Chinese: every result, and how good the evidence is for why each side won or lost",
+      thumb: "../images/thumbs/taiwan-seats.svg",
+      stats: [
+        { big: "519", text: "Places to open on the map, across five kinds of election." },
+        { big: "51", text: "Contests with a sourced reason for the result, out of 1,456 shown." },
+        { big: "6", text: "Contests where polls, surveys or vote data test the reason given." },
+        { big: "1,114", text: "Votes that decided the Kaohsiung mayor's race in 2006." }
+      ],
+      // A history explainer about Taiwan's elections. It profiles no company.
+      chain: []
     }
   ],
 
   related: [
+    ["indonesia-rupiah", "seigniorage", "Sukarno paid for his deficits by printing money until prices rose 1,136% a year"],
+    ["indonesia-rupiah", "forex", "How a floating rupiah is priced against the dollar"],
+    ["indonesia-rupiah", "index-weights", "MSCI has proposed dropping Indonesia from the emerging-market indexes that index funds copy"],
+    ["indonesia-rupiah", "bank-run", "Closing 16 banks without deposit insurance set off runs across Indonesia in 1997"],
+    ["warren-buffett", "index-weights", "Buffett told his trustees to put 90% of his widow's money in an S&P 500 index fund"],
+    ["warren-buffett", "valuation", "Buying a business for less than it is worth was the whole of his method"],
+    ["warren-buffett", "derivatives", "The 2002 letter that called derivatives financial weapons of mass destruction"],
     ["degree-pay", "risk-ladder", "What to do with a first salary once it starts arriving"],
     ["open-vs-closed", "gpu-unlock", "Running open weights yourself means renting or buying GPUs"],
     ["strange-etfs", "index-weights", "VOO is the plain S&P 500 fund every other ETF here must beat"],
@@ -963,7 +1107,10 @@ window.BOTTLENECK = {
     ["index-weights", "chip-share", "Nvidia's weight in the S&P 500 and its place in the Dow"],
     ["buybacks", "anthropic-ipo", "Issuing shares and buying them back: the two ends of a company's share count"],
     ["iodine", "glass-cloth", "Single-supplier materials that technology quietly depends on"],
-    ["inference", "stargate", "The data centres that run every AI answer"]
+    ["inference", "stargate", "The data centres that run every AI answer"],
+    ["ukraine-war-economy", "pi-clubs", "Russia's shadow fleet carries its oil without Western insurance"],
+    ["ukraine-war-economy", "oil-window", "Russian crude sold at a discount to the benchmarks after sanctions"],
+    ["ukraine-war-economy", "greece-crisis", "Ukraine's debt passed 100% of GDP, Greece's level when its crisis began"]
   ],
 
   companies: {
@@ -1043,6 +1190,7 @@ window.BOTTLENECK = {
     minimax:  { name: "MiniMax",           hq: "China",        sector: "AI labs" },
     enron:    { name: "Enron",             hq: "US",           sector: "Energy trading" },
     andersen: { name: "Arthur Andersen",   hq: "US",           sector: "Accounting" },
-    alibaba:  { name: "Alibaba",           hq: "China",        sector: "AI labs" }
+    alibaba:  { name: "Alibaba",           hq: "China",        sector: "AI labs" },
+    berkshire: { name: "Berkshire Hathaway", hq: "US",          sector: "Conglomerates" }
   }
 };

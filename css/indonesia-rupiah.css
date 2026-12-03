@@ -1,0 +1,76 @@
+/* Page-specific styles for the Indonesia rupiah explainer. Shared: bottleneck.css + article.css
+   (the timeline uses article.css's .scrolly / .sticky / .steps / .step / .chartbox). */
+
+/* ---------- The pinned graphic: era track + inflation and rupiah chart ---------- */
+.ir-scrolly{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px}
+.ir-box{padding:16px 16px 12px}
+.ir-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-family:var(--sans)}
+.ir-date{font-size:22px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.ir-who{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e0574a;border:1px solid #5a2620;border-radius:20px;padding:3px 10px}
+#irTrack{width:100%;height:auto;display:block;margin:10px 0 4px}
+#irTrack .ev{transition:r .3s ease,fill .3s ease}
+#irTrack .fill{transition:width .5s ease}
+.ir-vals{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--sans);font-size:13px;color:#b9b5ad;min-height:22px;align-items:baseline;margin:6px 0 2px}
+.ir-vals b{font-size:17px;font-variant-numeric:tabular-nums}
+.ir-vals .vi b{color:#f0a15a}
+.ir-vals .vf b{color:#e9e6df}
+.ir-vals .vn{font-size:11.5px;color:#8d8a84}
+#irChart{width:100%;height:auto;max-height:calc(100vh - 290px);display:block}
+#irChart .bar{transition:fill .35s ease,opacity .35s ease}
+#irChart .clipr{transition:width .6s ease}
+#irChart .cur{transition:x1 .5s ease,x2 .5s ease}
+.ir-key{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--sans);font-size:12px;color:#b9b5ad;margin-top:6px;align-items:center}
+.ir-key i{display:inline-block;width:16px;height:8px;margin-right:6px;vertical-align:middle}
+.ir-key .k-inf{background:#e07b39}
+.ir-key .k-fx{background:#e9e6df;height:3px}
+.ir-key .ir-note{flex-basis:100%;color:#8d8a84;font-size:11.5px}
+
+/* ---------- Event cards ---------- */
+.ir-scrolly .step{min-height:64vh}
+.ir-scrolly .step .card{font-size:17px;line-height:1.6;width:100%;box-sizing:border-box}
+.ir-scrolly .step .card h3{font-family:var(--serif);font-size:24px;line-height:1.2;margin:2px 0 10px}
+.ir-scrolly .step .card p{margin:0 0 12px}
+.ir-scrolly .step .card p:last-child{margin-bottom:0}
+.ir-scrolly .step .card .lab{margin-bottom:4px}
+
+@media(max-width:900px){
+  .ir-scrolly{grid-template-columns:1fr;gap:0}
+  .ir-scrolly .sticky{z-index:7}
+  .ir-box{padding:10px 10px 8px}
+  .ir-date{font-size:15px}
+  .ir-who{font-size:10.5px;padding:2px 8px}
+  #irTrack{margin:6px 0 2px}
+  .ir-vals{font-size:12px;gap:10px;min-height:18px}
+  .ir-vals b{font-size:14px}
+  .ir-vals .vn{display:none}
+  #irChart{max-height:27vh}
+  .ir-key{display:none}
+  .ir-key .ir-note{display:none}
+  .ir-scrolly .step{min-height:62vh;align-items:flex-end}
+  .ir-scrolly .step .card{padding:18px 16px;font-size:16px}
+  .ir-scrolly .step .card h3{font-size:21px}
+}
+
+/* ---------- 1998 vs 2026 comparison ---------- */
+.ir-cmp{font-family:var(--sans);margin:14px 0 6px}
+.ir-row{display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
+.ir-row:first-child{border-top:0}
+.ir-m{font-size:14px;font-weight:600;color:#1f1f22}
+.ir-bars{display:flex;flex-direction:column;gap:6px}
+.ir-bar{position:relative;display:flex;align-items:center;gap:10px;font-size:12.5px;color:#5d594f;min-height:24px}
+.ir-bar::before{content:"";display:block;height:20px;width:0;max-width:calc(100% - 120px);flex:none;transition:width .9s ease}
+.fig.in-view .ir-bar::before{width:calc(var(--w) * .78)}
+.ir-bar.b98::before{background:#c2412d}
+.ir-bar.b98.neg::before{background:repeating-linear-gradient(135deg,#c2412d 0 6px,#d9695a 6px 12px)}
+.ir-bar.b26::before{background:#9a958b}
+.ir-bar span{min-width:52px}
+.ir-bar b{font-size:14px;color:#1f1f22;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+  .ir-row{grid-template-columns:1fr;gap:6px}
+  .ir-bar::before{max-width:calc(100% - 110px)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  #irTrack .ev,#irTrack .fill,#irChart .bar,#irChart .clipr,#irChart .cur{transition:none}
+  .ir-bar::before{transition:none}
+}

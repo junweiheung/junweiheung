@@ -30,7 +30,7 @@ const PROD=[['Chile',23000,'#4d8bff'],['Japan',9000,'#c2412d'],['Turkmenistan',8
     const r=el('rect',{x:X,y,width:reduced?w:0,height:H,fill:p[2]},s); r._w=w; bars.push(r);
     txt(s,X+w+14,y+H-4,p[1].toLocaleString('en-US'),{fill:p[2],'font-size':22,'font-weight':800});
   });
-  txt(s,120,706,'Graphic: Jun Wei Heung. China and Uzbekistan also produce, but output is not officially reported.',{fill:'#5d5a55','font-size':16});
+  txt(s,120,706,'China and Uzbekistan also produce, but output is not officially reported.',{fill:'#5d5a55','font-size':16});
   if(reduced) return;
   const t0=performance.now()+300,dur=2600;
   (function step(now){

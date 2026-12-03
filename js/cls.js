@@ -28,7 +28,7 @@ const CATS=[
     if(c.sq>=10){ txt(s,x+8,Y+H+34,c.a,{fill:c.c,'font-size':30,'font-weight':800}); txt(s,x+8,Y+H+62,c.n,{fill:'#cfcbc3','font-size':18}); }
     x+=w;
   });
-  txt(s,120,Y-18,'Labels for the 3% slice (timing controls) omitted for space. Graphic: Jun Wei Heung.',{fill:'#5d5a55','font-size':16});
+  txt(s,120,Y-18,'Labels for the 3% slice (timing controls) omitted for space.',{fill:'#5d5a55','font-size':16});
   txt(s,120,660,'One of those safeguards is a single bank in New York that settles 18 currencies at once.',{fill:'#cfcbc3','font-size':24});
   if(reduced) return;
   const t0=performance.now()+300,dur=2600;

@@ -27,6 +27,8 @@ window.BOTTLENECK_COUNTRIES = {
         { title: "The safety lab that became a juggernaut: the Anthropic story", href: "explainers/anthropic-story.html" },
         { title: "From a $2 stock to the trillion-dollar club: how AMD came back", href: "explainers/amd.html" },
         { title: "Ask why: the rise and fall of Enron", href: "explainers/enron.html" },
+        { title: "The Long Game: Warren Buffett, Event by Event", href: "explainers/warren-buffett.html" },
+        { title: "The Speculator and the Philosopher: George Soros, Event by Event", href: "explainers/george-soros.html" },
         { title: "The bank behind the currency market (CLS)", href: "explainers/cls.html" },
         { title: "One seesaw, two fears: how the Fed uses the bond market", href: "explainers/bond-market.html" },
         { title: "Lending to governments: US Treasuries vs Singapore's bonds", href: "explainers/govt-bonds.html" }
@@ -63,7 +65,8 @@ window.BOTTLENECK_COUNTRIES = {
     },
     "Indonesia": {
       articles: [
-        { title: "The domino year: the 1997 Asian financial crisis", href: "explainers/asian-crisis.html" }
+        { title: "The domino year: the 1997 Asian financial crisis", href: "explainers/asian-crisis.html" },
+        { title: "Counting the zeros: Indonesia's money and power, 1945–2026", href: "explainers/indonesia-rupiah.html" }
       ]
     },
     "South Korea": {
@@ -84,6 +87,21 @@ window.BOTTLENECK_COUNTRIES = {
     "Greece": {
       articles: [
         { title: "The debt that nearly broke the euro: Greece's crisis", href: "explainers/greece-crisis.html" }
+      ]
+    },
+    "Ukraine": {
+      articles: [
+        { title: "The borrowed war: Russia and Ukraine's economies, 2022\u20132026", href: "explainers/ukraine-war-economy.html" }
+      ]
+    },
+    "Russia": {
+      articles: [
+        { title: "The borrowed war: Russia and Ukraine's economies, 2022\u20132026", href: "explainers/ukraine-war-economy.html" }
+      ]
+    },
+    "Taiwan": {
+      articles: [
+        { title: "Taiwan, seat by seat: who won and why (in Chinese)", href: "explainers/taiwan-seats.html" }
       ]
     }
   }

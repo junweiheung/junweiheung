@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <style>
+    text{font-family:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+    .ln{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 2.2s ease forwards}
+    .end{opacity:0;animation:in .4s ease 2.1s forwards}
+    @keyframes draw{to{stroke-dashoffset:0}}
+    @keyframes in{to{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.ln{animation:none;stroke-dashoffset:0}.end{animation:none;opacity:1}}
+  </style>
+  <rect width="1600" height="900" fill="#0d0d0f"/>
+  <text x="120" y="118" fill="#fff" font-size="48" font-weight="700">The Long Game: Warren Buffett, event by event</text>
+  <text x="120" y="166" fill="#8d8a84" font-size="26">What $1 became, 1965–2025: Berkshire Hathaway against the S&amp;P 500</text>
+  <line x1="200" x2="1400" y1="740" y2="740" stroke="#222227"/>
+  <text x="185" y="748" fill="#8d8a84" font-size="22" text-anchor="end">$1</text>
+  <line x1="200" x2="1400" y1="636" y2="636" stroke="#222227"/>
+  <text x="185" y="644" fill="#8d8a84" font-size="22" text-anchor="end">$10</text>
+  <line x1="200" x2="1400" y1="532" y2="532" stroke="#222227"/>
+  <text x="185" y="540" fill="#8d8a84" font-size="22" text-anchor="end">$100</text>
+  <line x1="200" x2="1400" y1="428" y2="428" stroke="#222227"/>
+  <text x="185" y="436" fill="#8d8a84" font-size="22" text-anchor="end">$1k</text>
+  <line x1="200" x2="1400" y1="324" y2="324" stroke="#222227"/>
+  <text x="185" y="332" fill="#8d8a84" font-size="22" text-anchor="end">$10k</text>
+  <line x1="200" x2="1400" y1="220" y2="220" stroke="#222227"/>
+  <text x="185" y="228" fill="#8d8a84" font-size="22" text-anchor="end">$100k</text>
+  <polyline class="ln" points="200,740 239,736 258,741 277,729 297,724 316,728 335,727 355,721 374,713 394,720 413,734 432,719 452,710 471,713 490,711 510,703 529,690 548,693 568,684 587,675 606,672 626,660 645,652 665,650 684,643 703,630 723,632 742,620 761,617 781,612 800,612 819,597 839,588 858,575 877,563 897,555 916,559 935,565 955,576 974,565 994,560 1013,558 1032,551 1052,549 1071,570 1090,559 1110,553 1129,552 1148,545 1168,532 1187,527 1206,526 1226,521 1245,512 1265,514 1284,502 1303,494 1323,483 1342,492 1361,481 1381,471 1400,464" fill="none" stroke="#a9a59d" stroke-width="5" stroke-linejoin="round"/>
+  <polyline class="ln" points="200,740 239,722 258,723 277,718 297,692 316,684 335,686 355,659 374,656 394,657 413,687 432,686 452,648 471,631 490,625 510,593 529,580 548,568 568,553 587,529 606,531 626,501 645,495 665,493 684,472 703,444 723,456 742,442 761,430 781,416 800,405 819,385 839,382 858,369 877,350 897,360 916,349 935,346 955,348 974,341 994,339 1013,339 1032,329 1052,318 1071,335 1090,334 1110,325 1129,327 1148,320 1168,308 1187,297 1206,303 1226,293 1245,284 1265,283 1284,279 1303,277 1323,266 1342,264 1361,257 1381,247 1400,242" fill="none" stroke="#e8a33b" stroke-width="7" stroke-linejoin="round"/>
+  <g class="end">
+    <circle cx="1400" cy="242" r="11" fill="#e8a33b"/>
+    <text x="1380" y="220" fill="#e8a33b" font-size="34" font-weight="800" text-anchor="end">Berkshire ≈ $61,000</text>
+    <circle cx="1400" cy="464" r="9" fill="#a9a59d"/>
+    <text x="1380" y="508" fill="#d6d2ca" font-size="30" font-weight="700" text-anchor="end">S&amp;P 500 ≈ $462</text>
+  </g>
+  <text x="200" y="790" fill="#8d8a84" font-size="22">1965</text>
+  <text x="1400" y="790" fill="#8d8a84" font-size="22" text-anchor="end">2025</text>
+  <text x="120" y="850" fill="#8d8a84" font-size="22">Log scale · per-share market value and S&amp;P 500 with dividends · Berkshire 2025 annual report</text>
+</svg>

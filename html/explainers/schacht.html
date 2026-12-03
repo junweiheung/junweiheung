@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Dark Wizard: How Hjalmar Schacht Paid for Hitler's Rearmament — Bottleneck by Jun Wei</title>
+<title>The Dark Wizard: How Hjalmar Schacht Paid for Hitler's Rearmament — Bottleneck</title>
 <meta name="description" content="Between 1933 and 1939 Nazi Germany went from six million unemployed to a huge new army, with little gold, few raw materials and no foreign credit. An explainer on Hjalmar Schacht, the central banker behind it: the Weimar crises, the hidden Mefo bills, the controls on wages, prices, imports and emigrants, and what the 'miracle' cost.">
-<meta name="author" content="Jun Wei Heung">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
@@ -24,35 +23,32 @@
       <div class="sheet">
         <a href="../explainers.html">Home</a>
         <a href="../all.html">All explainers</a>
-        <a class="base" href="../../index.html">← Jun Wei</a>
+        <a class="base" href="../../index.html">← Homepage</a>
       </div>
     </details>
   </div>
 </header>
 
 <div class="head" id="top">
-  <div class="kicker">Explainer <span>· Economic history · Germany, 1918–1939</span></div>
+  <div class="kicker">Explainer <span>· Economic history · Germany, 1914–1970</span></div>
   <h1>The Dark Wizard</h1>
   <p class="dek">In 1933 Berlin had soup-kitchen queues and six million Germans out of work. By 1939 unemployment had all but vanished and Hitler was parading a new army built almost from nothing, by a country short of gold, oil, rubber and iron ore. Much of the financing was engineered by one central banker, Hjalmar Schacht. Here is how the tricks worked, what they hid, and what they cost.</p>
 </div>
 
 <div class="byline">
-  <div>By <b><a href="../../index.html" style="text-decoration:none">Jun Wei Heung</a></b> · Words and graphics</div>
-  <div>November 25, 2026 · 15 min read</div>
+  <div>November 25, 2026 · Updated December 3, 2026 · 16 min read</div>
   <div class="share"><button id="copyLink">Copy link</button><button onclick="document.getElementById('sources').scrollIntoView({behavior:'smooth'})">Sources</button></div>
 </div>
 
 <article class="art">
   <aside class="toc" id="toc">
     <p>In this story</p>
-    <a href="#s1">1. Two pictures of Berlin</a>
+    <a href="#s1">1. The timeline, 1914–1970</a>
     <a href="#s2">2. The constraint: foreign currency</a>
-    <a href="#s3">3. Weimar: printing, then austerity</a>
-    <a href="#s4">4. The hidden money</a>
-    <a href="#s5">5. Eight tools</a>
-    <a href="#s6">6. Guns instead of butter</a>
-    <a href="#s7">7. The fall of the wizard</a>
-    <a href="#s8">8. What it teaches</a>
+    <a href="#s3">3. The hidden money</a>
+    <a href="#s4">4. Eight tools</a>
+    <a href="#s5">5. Guns instead of butter</a>
+    <a href="#s6">6. What it teaches</a>
     <a href="#sources">Sources</a>
   </aside>
 
@@ -68,16 +64,221 @@
     </ul>
   </div>
 
-  <h2 id="s1"><span class="n">Part 1</span>Two pictures of Berlin</h2>
+  <h2 id="s1"><span class="n">Part 1</span>The timeline, 1914–1970</h2>
   <p class="t dropcap">At the bottom of the Great Depression, in 1932–33, close to <b>six million</b> Germans were registered unemployed, roughly <b>30%</b><sup class="fn"><a href="#src-4" id="ref-4">4</a></sup> of the workforce. Six years later, on Hitler’s 50th birthday in April 1939, Berlin staged a vast military parade, and registered unemployment had fallen below half a million. In between, Germany had built an air force and a tank army almost from scratch, in breach of the Treaty of Versailles, while short of nearly every raw material a modern army needs.</p>
   <p class="t">The recovery was not unique: America’s was of a similar size. What made Germany’s unusual was doing it <b>without a currency crisis, without visible inflation and without foreign credit</b>, in a country that had twice in fifteen years been wrecked by exactly those problems. The man most responsible for the financial side was <b>Hjalmar Schacht</b>, a banker who had begun his political life as a liberal democrat and was nicknamed abroad the “wizard” of German finance.</p>
 
-  <figure class="fig rv" id="lifeFig">
-    <div class="ft">Hjalmar Schacht, 1877–1970</div>
-    <div class="fs">A career that ran through every German regime of his lifetime</div>
-    <ol class="sc-tl" id="lifeTl"></ol>
-    <figcaption>Sources: Deutsches Historisches Museum<sup class="fn"><a href="#src-5" id="ref-5">5</a></sup>; US Holocaust Memorial Museum; Britannica; the Nuremberg judgment. Exact dates of some appointments differ by a few days between sources.</figcaption>
-  </figure>
+  <p class="t">The timeline follows Schacht through every German regime of his lifetime, one event at a time. The graphic pinned beside it shows what he was up against: first the <b>collapse of the mark</b>, then <b>unemployment</b> and the central bank’s <b>foreign-currency reserves</b><sup class="fn"><a href="#src-5" id="ref-5">5</a></sup>. It moves with the event you are reading.</p>
+
+  <div class="scrolly sc-scrolly" id="scScrolly">
+    <div class="sticky"><div class="chartbox sc-box">
+      <div class="sc-head"><span class="sc-date" id="scDate">1914–1916</span><span class="sc-who" id="scWho">Empire</span></div>
+      <svg id="scTrack" role="img" aria-label="A line from 1914 to 1970 divided into Empire, Weimar, Nazi Germany and after the war, with a dot for each event in this timeline. The event you are reading is highlighted."></svg>
+      <div class="sc-vals" id="scVals" aria-live="polite"></div>
+      <svg id="scChart" role="img" aria-label="For events up to 1927: marks per US dollar on a log scale, from 4.2 in 1914 to about 4.2 trillion in December 1923, then 4.2 new marks from 1924. For later events, two panels. Registered unemployed, rising from about 1.3 million in mid-1929 to 6.1 million in February 1932 and falling to under 200,000 in late 1938. Reichsbank gold and foreign-currency reserves, falling from 2.8 billion Reichsmarks in 1930 to 75 million in 1936."></svg>
+      <div class="sc-key" id="scKey"></div>
+    </div></div>
+
+    <div class="steps" id="scSteps">
+      <div class="step" data-t="1914.7" data-p="Empire"><div class="card">
+        <div class="lab">1914–1916</div><h3>A banker in an occupied country</h3>
+        <p>Schacht is 37 when war breaks out: son of a German merchant and a Danish mother, with a doctorate in economics from Kiel and a senior post at Dresdner Bank. In occupied Brussels he works in the banking department of the German administration, which sets up a new note-issuing bank and raises the payments forced on Belgium<sup class="fn"><a href="#src-6" id="ref-6">6</a></sup>. By 1916 he is a director of another bank, the Nationalbank für Deutschland.</p>
+      </div></div>
+
+      <div class="step" data-t="1918.87" data-p="Weimar"><div class="card">
+        <div class="lab">November 1918</div><h3>The Kaiser falls</h3>
+        <p>Germany loses the war and becomes a republic. Schacht helps found the liberal <b>German Democratic Party</b>.</p>
+        <p>The war has been paid for largely by <b>borrowing from Germany’s own citizens</b>, so the republic starts life owing them an enormous debt. A dollar, worth 4.2 marks before the war, now costs over 7.</p>
+      </div></div>
+
+      <div class="step" data-t="1919.49" data-p="Weimar"><div class="card">
+        <div class="lab">June 1919</div><h3>Versailles</h3>
+        <p>The peace treaty takes away industrial regions and most of the merchant fleet, both of which earned foreign currency, and makes Germany liable for <b>reparations</b>. The amount is left for later.</p>
+      </div></div>
+
+      <div class="step" data-t="1921.38" data-p="Weimar"><div class="card">
+        <div class="lab">May 1921</div><h3>The bill arrives</h3>
+        <p>The Allies set reparations at <b>132 billion gold marks</b><sup class="fn"><a href="#src-7" id="ref-7">7</a></sup>, to be paid in gold, foreign currency or goods, not paper marks. Even the Allies expect only part of it to be paid in full. To pay, Germany has to sell marks for dollars and pounds, which pushes the mark down.</p>
+      </div></div>
+
+      <div class="step" data-t="1922.96" data-p="Weimar"><div class="card">
+        <div class="lab">December 1922</div><h3>The printing press</h3>
+        <p>Raising exports fast is impossible, and squeezing imports would choke industry. The government prints instead. A dollar cost 192 marks in January; it now costs about <b>7,600</b>.</p>
+        <p>One reading, made in the video this piece draws on, is that this was less a failure to understand economics than a choice of the least-bad option.</p>
+      </div></div>
+
+      <div class="step" data-t="1923.04" data-p="Weimar"><div class="card">
+        <div class="lab">January 1923</div><h3>The Ruhr is occupied</h3>
+        <p>After Germany defaults on a payment, French and Belgian troops march into the Ruhr, its industrial heartland, on 11 January. Workers go on strike with the government’s backing, and the government pays them with newly printed money<sup class="fn"><a href="#src-8" id="ref-8">8</a></sup>.</p>
+      </div></div>
+
+      <div class="step" id="hyper" data-t="1923.87" data-p="Weimar"><div class="card">
+        <div class="lab">November 1923</div><h3>A trillion old marks for one new</h3>
+        <p>On 12 November Schacht is made <b>currency commissioner</b>. Three days later the <b>Rentenmark</b> appears, worth one trillion old marks. By 20 November a dollar costs 4.2 trillion; the rate is then held there, and the inflation stops.</p>
+        <p>The war debt is wiped out, and so are the savings and pensions of the middle class. How printing money turns into inflation is the subject of <a href="seigniorage.html">The Lord’s Cut</a>.</p>
+      </div></div>
+
+      <div class="step" data-t="1923.97" data-p="Weimar"><div class="card">
+        <div class="lab">December 1923</div><h3>President of the Reichsbank</h3>
+        <p>On 22 December Schacht takes over the central bank, against the unanimous vote of its own directors.</p>
+      </div></div>
+
+      <div class="step" data-t="1924.67" data-p="Weimar"><div class="card">
+        <div class="lab">August 1924</div><h3>The Dawes Plan</h3>
+        <p>Schacht takes part in the talks that tie reparations to what the economy can bear. Foreign banks lend Germany <b>$200 million</b>, and much more American money follows. For a few years the foreign-currency books balance, on borrowed dollars.</p>
+      </div></div>
+
+      <div class="step" data-t="1926.38" data-p="Weimar"><div class="card">
+        <div class="lab">May 1926</div><h3>Leaving the liberals</h3>
+        <p>Schacht quits the party he helped found, after it declines to oppose a referendum on seizing the property of the former princes without compensation. He begins to move towards the nationalist right.</p>
+      </div></div>
+
+      <div class="step" data-t="1927.37" data-p="Weimar"><div class="card">
+        <div class="lab">May 1927</div><h3>Berlin’s Black Friday</h3>
+        <p>Worried that foreign loans are feeding share speculation, Schacht presses the banks to lend less against shares. On 13 May prices on the Berlin exchange fall by an average of <b>11%</b><sup class="fn"><a href="#src-9" id="ref-9">9</a></sup>. The economic historian Hans-Joachim Voth argues there was no real bubble, and that the crash helped push Germany towards depression.</p>
+      </div></div>
+
+      <div class="step" data-t="1929.46" data-p="Weimar"><div class="card">
+        <div class="lab">June 1929</div><h3>The Young Plan</h3>
+        <p>Schacht leads the German side in Paris as experts draw up what is meant to be the final reparations settlement, with payments spread over <b>58 years</b>. He signs after his government tells him to give way.</p>
+      </div></div>
+
+      <div class="step" data-t="1929.83" data-p="Weimar"><div class="card">
+        <div class="lab">October 1929</div><h3>Wall Street crashes</h3>
+        <p>American lending, already slowing, dries up, and countries raise barriers to German exports. The reparations are still due. By February 1930 more than <b>3.3 million</b> Germans are registered unemployed.</p>
+      </div></div>
+
+      <div class="step" data-t="1930.2" data-p="Weimar"><div class="card">
+        <div class="lab">March 1930</div><h3>Schacht resigns</h3>
+        <p>He argues that the government has accepted worse terms than he signed, and leaves the Reichsbank. He retires to his country estate, and campaigns against the plan.</p>
+      </div></div>
+
+      <div class="step" data-t="1930.96" data-p="Weimar"><div class="card">
+        <div class="lab">December 1930</div><h3>Austerity</h3>
+        <p>With printing ruled out by the memory of 1923, Chancellor Heinrich <b>Brüning</b> cuts spending and wages and raises taxes. A poorer country imports less, which saves foreign currency, at the price of mass unemployment: 4.4 million by the end of the year. In the September election the Nazis have become the second-largest party.</p>
+      </div></div>
+
+      <div class="step" data-t="1931.54" data-p="Weimar"><div class="card">
+        <div class="lab">July 1931</div><h3>The banks close</h3>
+        <p>Depositors and foreign lenders pull out. The Reichsbank’s reserves drop from about <b>2.6 billion</b> Reichsmarks at the end of May to 1.6 billion at the end of July. On 13 July Danatbank, one of the biggest banks, fails; the government shuts the banks and then restricts access to foreign currency<sup class="fn"><a href="#src-10" id="ref-10">10</a></sup>. Those <b>exchange controls</b> are already in place when Hitler arrives.</p>
+      </div></div>
+
+      <div class="step" data-t="1931.79" data-p="Weimar"><div class="card">
+        <div class="lab">October 1931</div><h3>Alongside Hitler at Harzburg</h3>
+        <p>At a rally of the nationalist right, Schacht tells the crowd that Germany’s finances are far worse than the public has been told. The finance minister calls the speech untrue “from A to Z”<sup class="fn"><a href="#src-11" id="ref-11">11</a></sup>.</p>
+      </div></div>
+
+      <div class="step" data-t="1932.54" data-p="Weimar"><div class="card">
+        <div class="lab">July 1932</div><h3>Reparations end</h3>
+        <p>The <b>Lausanne conference</b> cuts what is left of reparations by about 90%<sup class="fn"><a href="#src-12" id="ref-12">12</a></sup>, to a final payment that is never made. It comes too late. Unemployment has peaked at over 6.1 million in February, and at the end of the month the Nazis become the largest party in parliament.</p>
+      </div></div>
+
+      <div class="step" data-t="1932.88" data-p="Weimar"><div class="card">
+        <div class="lab">November 1932</div><h3>A letter to Hindenburg</h3>
+        <p>Schacht helps organise a petition from bankers, industrialists and landowners asking President Hindenburg to make Hitler chancellor.</p>
+      </div></div>
+
+      <div class="step" data-t="1933.13" data-p="Nazi Germany"><div class="card">
+        <div class="lab">February 1933</div><h3>Passing the hat</h3>
+        <p>Hitler became chancellor on 30 January. On 20 February he meets leading industrialists at Göring’s official residence. After he leaves, Schacht asks them for a <b>3 million</b> Reichsmark election fund; records suggest about 2 million was paid in<sup class="fn"><a href="#src-13" id="ref-13">13</a></sup>.</p>
+      </div></div>
+
+      <div class="step" data-t="1933.21" data-p="Nazi Germany"><div class="card">
+        <div class="lab">March 1933</div><h3>Back at the Reichsbank</h3>
+        <p>Hitler reappoints him on 17 March. The bank’s reserves average about <b>530 million</b> Reichsmarks in 1933, under a fifth of their 1930 level, and six million people have been out of work through the winter.</p>
+      </div></div>
+
+      <div class="step" data-t="1933.6" data-p="Nazi Germany"><div class="card">
+        <div class="lab">1933</div><h3>A company that barely exists</h3>
+        <p>Four large firms set up <b>Mefo</b>, a shell company whose IOUs will pay for weapons without showing up in the budget. <a href="#s3">Part 3</a> takes one apart.</p>
+      </div></div>
+
+      <div class="step" data-t="1934.46" data-p="Nazi Germany"><div class="card">
+        <div class="lab">June 1934</div><h3>Stopping payment abroad</h3>
+        <p>With reserves almost gone, Germany suspends transfers on most of its foreign debt from 1 July. Creditors with leverage, such as Britain, later get partial deals. Americans do not.</p>
+      </div></div>
+
+      <div class="step" data-t="1934.71" data-p="Nazi Germany"><div class="card">
+        <div class="lab">September 1934</div><h3>The New Plan</h3>
+        <p>Now economics minister as well, Schacht puts every import under licence. State boards decide who gets foreign currency and for what<sup class="fn"><a href="#src-14" id="ref-14">14</a></sup>, and trade moves towards barter-style deals with countries that will take German goods in return.</p>
+      </div></div>
+
+      <div class="step" data-t="1935.21" data-p="Nazi Germany"><div class="card">
+        <div class="lab">March 1935</div><h3>Rearmament in the open</h3>
+        <p>Germany announces it has an air force and brings back <b>conscription</b>, both banned by Versailles. The peacetime army is to have 36 divisions, about 580,000 men<sup class="fn"><a href="#src-15" id="ref-15">15</a></sup>. Other governments protest and do little else.</p>
+      </div></div>
+
+      <div class="step" data-t="1935.38" data-p="Nazi Germany"><div class="card">
+        <div class="lab">May 1935</div><h3>In charge of the war economy</h3>
+        <p>On 3 May Schacht writes to Hitler that everything else should be subordinated to rearmament. Within weeks he is secretly appointed <b>plenipotentiary for the war economy</b><sup class="fn"><a href="#src-16" id="ref-16">16</a></sup>.</p>
+      </div></div>
+
+      <div class="step" data-t="1936.8" data-p="Nazi Germany"><div class="card">
+        <div class="lab">October 1936</div><h3>Göring takes over</h3>
+        <p>Steel, labour and foreign currency are all running short. Schacht wants to slow down. Hitler instead launches a <b>Four-Year Plan</b> to make Germany ready for war and as self-sufficient as possible, and on 16 October puts Göring in charge of it, over Schacht’s objections.</p>
+      </div></div>
+
+      <div class="step" data-t="1936.9" data-p="Nazi Germany"><div class="card">
+        <div class="lab">November 1936</div><h3>Prices frozen</h3>
+        <p>From 26 November prices may not rise without a permit<sup class="fn"><a href="#src-17" id="ref-17">17</a></sup>. With almost everyone in work and wages already controlled, rising demand shows up as shortages instead.</p>
+      </div></div>
+
+      <div class="step" data-t="1937.88" data-p="Nazi Germany"><div class="card">
+        <div class="lab">November 1937</div><h3>Out of the ministry</h3>
+        <p>After months of fighting Göring, and on leave since September, Schacht gives up the economics ministry. He keeps the Reichsbank, and stays in the cabinet without a ministry.</p>
+      </div></div>
+
+      <div class="step" data-t="1938.21" data-p="Nazi Germany"><div class="card">
+        <div class="lab">March 1938</div><h3>Austria’s gold</h3>
+        <p>Germany annexes Austria. Its central bank is absorbed into the Reichsbank, and its gold and foreign currency are sent to Berlin<sup class="fn"><a href="#src-18" id="ref-18">18</a></sup>. Schacht marks the takeover with a speech praising Hitler. At the end of the month the Reichsbank stops issuing Mefo bills.</p>
+      </div></div>
+
+      <div class="step" data-t="1938.95" data-p="Nazi Germany"><div class="card">
+        <div class="lab">December 1938</div><h3>A plan to charge the victims</h3>
+        <p>Weeks after the November pogrom, Schacht goes to London with a proposal for Jewish emigration. Jewish property in Germany would be held as security for loans raised abroad, and repayment tied to German exports<sup class="fn"><a href="#src-19" id="ref-19">19</a></sup>. It is never carried out.</p>
+      </div></div>
+
+      <div class="step" data-t="1939.05" data-p="Nazi Germany"><div class="card">
+        <div class="lab">January 1939</div><h3>Dismissed</h3>
+        <p>On 7 January the Reichsbank’s directors send Hitler a memorandum calling for an end to uncontrolled spending. About two weeks later Schacht is dismissed.</p>
+      </div></div>
+
+      <div class="step" data-t="1939.67" data-p="Nazi Germany"><div class="card">
+        <div class="lab">September 1939</div><h3>The war</h3>
+        <p>Germany invades Poland. Schacht is still a minister, with nothing to run. The war economy is pushed much further by Göring and later Albert Speer, through plunder and forced labour: about <b>12 million people</b> are taken from across Europe to work for Germany<sup class="fn"><a href="#src-20" id="ref-20">20</a></sup>.</p>
+      </div></div>
+
+      <div class="step" data-t="1943.06" data-p="Nazi Germany"><div class="card">
+        <div class="lab">January 1943</div><h3>Out of the cabinet</h3>
+        <p>Hitler removes him as minister without portfolio, citing his “whole attitude” to the war.</p>
+      </div></div>
+
+      <div class="step" data-t="1944.56" data-p="Nazi Germany"><div class="card">
+        <div class="lab">July 1944</div><h3>Arrested</h3>
+        <p>Three days after the bomb plot against Hitler, the Gestapo arrests Schacht. He is held in concentration camps until the end of the war.</p>
+      </div></div>
+
+      <div class="step" data-t="1946.75" data-p="After the war"><div class="card">
+        <div class="lab">October 1946</div><h3>Acquitted at Nuremberg</h3>
+        <p>The tribunal finds that rearming was not a crime in itself, and that it was not proved beyond reasonable doubt that Schacht knew of Hitler’s plans for aggressive war. He is found <b>not guilty</b>, over Soviet objections.</p>
+      </div></div>
+
+      <div class="step" data-t="1949.14" data-p="After the war"><div class="card">
+        <div class="lab">1947–1949</div><h3>Tried again by Germans</h3>
+        <p>A denazification court classes him as a main offender and sentences him to eight years in a labour camp. After appeals that go both ways, the sentence is lifted in February 1949<sup class="fn"><a href="#src-21" id="ref-21">21</a></sup>.</p>
+      </div></div>
+
+      <div class="step" data-t="1953.0" data-p="After the war"><div class="card">
+        <div class="lab">1951–1963</div><h3>Adviser and banker</h3>
+        <p>He advises Indonesia’s government in 1951, meets Iran’s prime minister Mohammad Mosaddegh in 1952, and in 1953 founds a foreign-trade bank<sup class="fn"><a href="#src-22" id="ref-22">22</a></sup> in Düsseldorf, which he runs until 1963.</p>
+      </div></div>
+
+      <div class="step" data-t="1970.42" data-p="After the war"><div class="card">
+        <div class="lab">1967–1970</div><h3>The last word</h3>
+        <p>An English edition of his book <i>The Magic of Money</i> comes out in 1967. He dies in Munich on 3 June 1970, aged 93.</p>
+      </div></div>
+    </div>
+  </div>
 
   <h2 id="s2"><span class="n">Part 2</span>The constraint: foreign currency</h2>
   <p class="t">To follow Schacht you need one idea: the <b>balance of payments</b>. A country earns foreign currency when it exports and when foreigners invest in it; it spends foreign currency when it imports, and when it pays interest and principal on foreign debts. If more goes out than comes in, the central bank makes up the gap from its <b>reserves</b> of gold and foreign money. When the reserves run out, factories can no longer buy the imported materials they need, and the economy seizes up.</p>
@@ -96,17 +297,10 @@
       <button type="button" data-t="exp" aria-pressed="false">Subsidise exports</button>
     </div>
     <div class="bp-out" id="bpOut"></div>
-    <figcaption>Illustrative. The 1933 starting point<sup class="fn"><a href="#src-6" id="ref-6">6</a></sup> (exports about 4.8 billion Reichsmarks, imports about 4.2 billion, about 1 billion of debt service, so a drain of about 0.4 billion a year) follows the figures cited in the video this piece draws on; the effects of recovery, rearmament and each tool are my round-number assumptions to show the direction and rough scale, not historical estimates.</figcaption>
+    <figcaption>Illustrative. The 1933 starting point<sup class="fn"><a href="#src-23" id="ref-23">23</a></sup> (exports about 4.8 billion Reichsmarks, imports about 4.2 billion, about 1 billion of debt service, so a drain of about 0.4 billion a year) follows the figures cited in the video this piece draws on; the effects of recovery, rearmament and each tool are my round-number assumptions to show the direction and rough scale, not historical estimates.</figcaption>
   </figure>
 
-  <h2 id="s3"><span class="n">Part 3</span>Weimar: printing, then austerity</h2>
-  <p class="t">The squeeze explains both of Weimar Germany’s economic disasters. After 1919 the new republic faced two huge bills at once. The Treaty of Versailles demanded reparations in foreign currency, while taking away industrial regions and the merchant fleet that earned it; in 1923 French and Belgian troops occupied the Ruhr, the industrial heartland, and its workers went on strike. And the Kaiser had financed the war largely by <b>borrowing from his own citizens</b>, leaving the republic an enormous domestic war debt.</p>
-  <p class="t">Raising exports fast was impossible, defaulting with Allied armies on the border looked worse, and squeezing imports would have choked industry. The government turned to the printing press. One reading, made in the video this piece draws on, is that this was less a failure to understand economics than a choice of the least-bad option. Printed marks bought foreign currency for reparations and paid workers in the occupied Ruhr, but every round pushed the mark down and prices up. By November 1923 a dollar cost about <b>4.2 trillion</b> marks. The war debt was wiped out, and so were the savings and pensions of the middle class. How money creation turns into inflation is the subject of <a href="seigniorage.html">The Lord’s Cut</a>.</p>
-  <p class="t">Schacht, then a bank director and a founder of the liberal German Democratic Party, was appointed <b>currency commissioner</b> in November 1923 and helped introduce the <b>Rentenmark</b>, worth one trillion old marks. A month later he became president of the central bank, the <b>Reichsbank</b>. The 1924 <b>Dawes Plan</b>, which he helped negotiate, cut reparation payments to a level the economy could bear and opened the door to American loans. Germany borrowed heavily, the economy boomed, and for a few years the foreign-currency books balanced.</p>
-  <p class="t">The Wall Street crash ended that. American loans stopped, protectionism hit German exports, and the reparations were still due. Schacht resigned from the Reichsbank in March 1930 over the terms of the Young Plan, the reparations settlement he had helped negotiate. Chancellor Heinrich Brüning, with printing ruled out by the memory of 1923, chose deep <b>austerity</b>: cutting spending and wages and raising taxes. A poorer population imports less, which saved foreign currency, at the price of mass unemployment. By 1932 the queues at soup kitchens were everywhere, and voters were deserting the centre for the Communists and the Nazis. Schacht himself moved right: in October 1931 he spoke at the Harzburg rally of nationalist parties alongside Hitler.</p>
-  <p class="t">Ironically, relief was arriving. At the <b>Lausanne conference</b> in July 1932 reparations were cut by about 90%<sup class="fn"><a href="#src-7" id="ref-7">7</a></sup> to a final payment that was never made, and the government was preparing job-creation programmes. It came too late. In January 1933 Hitler became chancellor, and in March Schacht was back at the Reichsbank.</p>
-
-  <h2 id="s4"><span class="n">Part 4</span>The hidden money</h2>
+  <h2 id="s3"><span class="n">Part 3</span>The hidden money</h2>
   <p class="t">Hitler wanted three things at once: jobs, a huge army and no repeat of 1923. With factories half idle and millions out of work, the first step was not mysterious. Like Roosevelt’s New Deal, the regime borrowed and spent to put idle people and machines back to work; when an economy has that much slack, more spending raises output more than prices. In 1933 much of the money went on civilian public works. From 1934 it went overwhelmingly on weapons.</p>
   <p class="t">Rearmament broke the Treaty of Versailles, and the regime feared an Allied reaction if it showed up in the budget. Schacht’s answer was to move it off the books. Four large firms set up a company with almost no capital, the <b>Metallurgische Forschungsgesellschaft</b> (Metallurgical Research Company), or Mefo. Arms makers were paid not in cash but in bills of exchange accepted by Mefo, and the Reichsbank promised to buy those bills whenever their holders wanted cash.</p>
 
@@ -121,7 +315,7 @@
 
   <p class="t">The effect was government borrowing that appeared on no government balance sheet. Because the bills paid interest, many holders kept them instead of cashing them in, so most never came back to the Reichsbank as new money, which helped keep inflation down. Mefo bills paid for roughly half of weapons purchases in 1934–36. When rearmament became public in 1935, the secrecy was no longer needed, and new issues stopped in 1938.</p>
 
-  <h2 id="s5"><span class="n">Part 5</span>Eight tools</h2>
+  <h2 id="s4"><span class="n">Part 4</span>Eight tools</h2>
   <p class="t">Spending on that scale soon used up the slack. Once almost everyone had a job, more spending would normally have meant rising wages, rising prices and a flood of imports. The regime suppressed all three with controls, some of them designed by Schacht and his ministry, others added by the Nazi state around him. Tap each tool for what it did and the cost it moved somewhere else.</p>
 
   <figure class="fig rv" id="toolFig">
@@ -132,44 +326,55 @@
     <figcaption>Grouped and simplified. Not every measure was Schacht’s own invention; price controls in particular were tightened from 1936 under the Four-Year Plan, after his influence had begun to wane.</figcaption>
   </figure>
 
-  <div class="note warn"><b class="h">The cost that fell on Jewish Germans</b>Schacht opposed the street violence against Jews mainly because frightened emigrants converting their wealth into foreign currency would drain the Reichsbank. The regime’s answer was to let them leave but not their money. The Reich Flight Tax, a 25% levy on emigrants’ wealth from 1931, was applied from 1934 to anyone with more than 50,000<sup class="fn"><a href="#src-8" id="ref-8">8</a></sup> Reichsmarks, down from 200,000, and what remained went into blocked accounts that could be converted only at punishing discounts, which reached over 90% by 1939. The state collected about 941 million Reichsmarks through the flight tax alone. Many who could not afford to leave with nothing stayed, and were later murdered.</div>
+  <div class="note warn"><b class="h">The cost that fell on Jewish Germans</b>Schacht opposed the street violence against Jews mainly because frightened emigrants converting their wealth into foreign currency would drain the Reichsbank. The regime’s answer was to let them leave but not their money. The Reich Flight Tax, a 25% levy on emigrants’ wealth from 1931, was applied from 1934 to anyone with more than 50,000<sup class="fn"><a href="#src-24" id="ref-24">24</a></sup> Reichsmarks, down from 200,000, and what remained went into blocked accounts that could be converted only at punishing discounts, which reached over 90% by 1939. The state collected about 941 million Reichsmarks through the flight tax alone. Many who could not afford to leave with nothing stayed, and were later murdered.</div>
 
-  <h2 id="s6"><span class="n">Part 6</span>Guns instead of butter</h2>
+  <h2 id="s5"><span class="n">Part 5</span>Guns instead of butter</h2>
   <p class="t">By 1935–36 money was no longer the limit; <b>steel, labour and foreign currency</b> were. Every tonne of imported ore for tanks was a tonne not available for anything else, so the controls were turned against the civilian economy. Imports of cotton, wool and leather were cut to save foreign currency, and with clothing prices capped, the result was shortages: the boom lasted barely a year for the textile industry. Steel quotas, smaller local-government budgets and limits on mortgages squeezed house-building, worsening a housing shortage.</p>
   <p class="t">Officially the slogan was “guns <i>and</i> butter”. In practice, Hermann Göring said in 1936 that guns would make Germany powerful while butter only made people fat. Real wages barely grew, working hours lengthened, and the gains of the recovery went into the military, not into consumption.</p>
   <p class="t">This was not communism: factories stayed in private hands and business profits soared. But ownership came with orders. Firms had to join state-controlled business associations, and owners who refused paid for it. The aircraft pioneer Hugo Junkers was forced out of his own company in 1933; the steel magnate Fritz Thyssen, an early Nazi backer, broke with the regime and ended up in camps.</p>
 
-  <h2 id="s7"><span class="n">Part 7</span>The fall of the wizard</h2>
-  <p class="t">Schacht and Hitler wanted different things. Schacht wanted to restore Germany’s pre-1914 strength and then ease off before the economy overheated. Hitler expected a war of conquest in the east and, eventually, with Britain and America, which between them had far more people, land and raw materials; the logic of racing them pointed to ever more armament, not less. In 1936 Hitler announced a <b>Four-Year Plan</b> to make Germany ready for war and as self-sufficient as possible, so that no blockade could starve it as in 1918, and put Göring above the economics minister.</p>
-  <p class="t">Schacht warned that more spending would bring inflation. He lost. He gave up the economics ministry in November 1937<sup class="fn"><a href="#src-9" id="ref-9">9</a></sup>, though he stayed at the Reichsbank, where he still helped the regime: squeezing better terms from smaller trading partners in south-eastern Europe, and absorbing Austria’s gold and foreign-currency reserves after the 1938 annexation. In January 1939 the Reichsbank’s directors sent Hitler a memorandum demanding a cut in arms spending and a balanced budget. Days later Schacht was dismissed.</p>
-  <p class="t">He stayed on as a minister without portfolio until 1943. In July 1944, after the failed bomb plot against Hitler, he was arrested and held in concentration camps until the end of the war. At Nuremberg the International Military Tribunal <b>acquitted</b> him in 1946, over Soviet objections; a German denazification court then sentenced him to eight years in a labour camp, a verdict overturned on appeal. He later founded a bank in Düsseldorf, advised governments including Indonesia’s and Egypt’s, wrote <i>The Magic of Money</i>, and died in Munich in 1970, aged 93.</p>
-  <p class="t">The war economy he left behind was pushed much further by Göring and later Albert Speer, through plunder of occupied countries, forced and slave labour, and terror. It was still outproduced: by Britain in some categories, by the Soviet Union in most, and by the United States in all of them.</p>
+    <p class="t">This is where Schacht and Hitler parted. Schacht wanted to restore Germany’s pre-1914 strength and then ease off before the economy overheated. Hitler expected a war of conquest in the east and, eventually, a contest with Britain and America, which between them had far more people, land and raw materials. The logic of racing them pointed to ever more armament, not less. Even so, Germany was outproduced in the war that followed: by Britain in some categories, by the Soviet Union in most, and by the United States in all of them.</p>
 
-  <h2 id="s8"><span class="n">Part 8</span>What it teaches</h2>
+  <h2 id="s6"><span class="n">Part 6</span>What it teaches</h2>
   <p class="t">Schacht’s “miracle” is often told as financial magic. It is more useful as a demonstration that the hard limits don’t go away. Germany wanted a fixed currency, its own monetary policy and full employment, which is the <a href="forex.html#sreg">impossible trinity</a> in its starkest form: the only way to have all of it was to shut down the free movement of money and goods, exactly what Malaysia did on a small scale in 1998, as <a href="asian-crisis.html#s8">the Asian crisis explainer</a> describes. And when the money constraint was lifted, the real constraints, steel, labour and foreign currency, simply took its place.</p>
   <p class="t">The controls worked in the narrow sense: no inflation in the statistics, no currency crisis, a giant army. They worked by hiding the costs, in queues instead of prices, in frozen wages, in shortages, and in the property of people the state had decided to persecute. And they put enormous power in the hands of a state that was going to war. As the world again splits into rival blocs, the toolkit of import licences, capital controls and directed credit is being taken off the shelf. Schacht’s career is a reminder of what comes with it, and of what happened to a banker who thought he could serve such a state on his own terms.</p>
 
-  <h2 id="sources"><span class="n">Notes</span>Sources</h2>
+    <h2 id="sources"><span class="n">Notes</span>Sources</h2>
   <p class="t" style="font-size:17px">Where the figures and claims come from.</p>
   <ul class="sources">
     <li id="src-1"><span class="src-n">1</span>Hyperinflation peak of about 4.2 trillion marks per dollar and the Rentenmark at one trillion paper marks: <a href="https://www.britannica.com/event/hyperinflation-in-the-Weimar-Republic" target="_blank" rel="noopener">Britannica</a>; <a href="https://www.bundestag.de/parlament/geschichte/100-jahre-weimar/hyperinflation-970722" target="_blank" rel="noopener">German Bundestag</a>. <a class="src-back" href="#ref-1" aria-label="Back to the text">↩</a></li>
     <li id="src-2"><span class="src-n">2</span>Mefo bills (about 12 billion Reichsmarks outstanding in 1938, six-month bills extendable, about 4% interest, roughly half of arms purchases in 1934–36): <a href="https://nuremberg.law.harvard.edu/documents/2138-deposition-on-schachts-funding?mode=text" target="_blank" rel="noopener">Harvard Law School Nuremberg Trials Project, deposition on Schacht’s funding</a>; Adam Tooze, <i>The Wages of Destruction</i> (2006). <a class="src-back" href="#ref-2" aria-label="Back to the text">↩</a></li>
     <li id="src-3"><span class="src-n">3</span>The June 1934 transfer moratorium on foreign debt and the bilateral deals with creditors including Britain (Anglo-German Payments Agreement, November 1934): <a href="https://history.state.gov/historicaldocuments/frus1934v02/d313" target="_blank" rel="noopener">Foreign Relations of the United States, 1934</a>; <a href="https://priceschool.usc.edu/wp-content/uploads/2024/10/Accominotti-Albers-Kessler-Oosterlinck.pdf" target="_blank" rel="noopener">Accominotti, Albers, Kessler and Oosterlinck</a>. <a class="src-back" href="#ref-3" aria-label="Back to the text">↩</a></li>
     <li id="src-4"><span class="src-n">4</span>Unemployment of nearly six million (about 30%) at the 1932–33 peak and near full employment by 1939: <a href="https://en.wikipedia.org/wiki/Great_Depression_in_Germany" target="_blank" rel="noopener">overview with sources</a>; <a href="https://www.bpb.de/shop/zeitschriften/apuz/deutschland-1933-2023/517474/der-aufschwung-der-anderen/" target="_blank" rel="noopener">Bundeszentrale für politische Bildung</a>. <a class="src-back" href="#ref-4" aria-label="Back to the text">↩</a></li>
-    <li id="src-5"><span class="src-n">5</span>Schacht’s life (doctorate at Kiel, 1899; Dresdner Bank; currency commissioner, November 1923; Reichsbank president from 22 December 1923; resignation March 1930; Reichsbank 1933–39; economics minister 1934–37): <a href="https://www.dhm.de/lemo/biografie/hjalmar-schacht" target="_blank" rel="noopener">Deutsches Historisches Museum (LeMO)</a>; <a href="https://www.britannica.com/biography/Hjalmar-Schacht" target="_blank" rel="noopener">Britannica</a>; <a href="https://encyclopedia.ushmm.org/content/en/article/hjalmar-schacht" target="_blank" rel="noopener">US Holocaust Memorial Museum</a>. <a class="src-back" href="#ref-5" aria-label="Back to the text">↩</a></li>
-    <li id="src-6"><span class="src-n">6</span>Video this piece draws on, including the 1933 balance-of-payments figures and the framing of Schacht’s “eight tools”: <a href="https://www.youtube.com/watch?v=yRlbUeji01U" target="_blank" rel="noopener">YouTube explainer on Schacht and the Nazi economic “miracle”</a>. Claims in it were checked against the sources below and corrected where they differed. <a class="src-back" href="#ref-6" aria-label="Back to the text">↩</a></li>
-    <li id="src-7"><span class="src-n">7</span>Dawes and Young plans: <a href="https://history.state.gov/milestones/1921-1936/dawes" target="_blank" rel="noopener">US Office of the Historian</a>. Lausanne conference, 1932, cutting reparations by about 90%: <a href="https://www.britannica.com/EBchecked/topic/332518/Lausanne-Conference" target="_blank" rel="noopener">Britannica</a>. <a class="src-back" href="#ref-7" aria-label="Back to the text">↩</a></li>
-    <li id="src-8"><span class="src-n">8</span>Reich Flight Tax (threshold cut to 50,000 Reichsmarks in 1934; about 941 million Reichsmarks collected) and blocked-mark discounts: <a href="https://www.berlin.de/sen/finanzen/ueber-uns/architektur-geschichte/artikel.5183.php" target="_blank" rel="noopener">Berlin Senate Department for Finance</a>; <a href="https://www.jta.org/archive/reichs-devaluation-of-sperrmark-makes-inroads-on-jews-capital" target="_blank" rel="noopener">JTA archive</a>; <a href="https://www.yadvashem.org/articles/academic/minister-of-economics-and-expulsion-of-jews-from-german-economy.html" target="_blank" rel="noopener">Yad Vashem</a>. <a class="src-back" href="#ref-8" aria-label="Back to the text">↩</a></li>
-    <li id="src-9"><span class="src-n">9</span>Schacht’s leave from the economics ministry (September 1937) and resignation (November 1937), the January 1939 Reichsbank memorandum and his dismissal, his arrest on 23 July 1944 and acquittal: <a href="https://avalon.law.yale.edu/imt/chap16_part12.asp" target="_blank" rel="noopener">Nuremberg judgment (Avalon Project, Yale)</a>; <a href="https://jewishvirtuallibrary.org/nuremberg-trial-judgements-hjalmar-schacht" target="_blank" rel="noopener">Jewish Virtual Library</a>. Denazification sentence and appeal: <a href="https://paperspast.natlib.govt.nz/newspapers/GRA19490216.2.44" target="_blank" rel="noopener">contemporary press reports (1949)</a>. <a class="src-back" href="#ref-9" aria-label="Back to the text">↩</a></li>
+    <li id="src-5"><span class="src-n">5</span>Marks per dollar, monthly averages in Berlin, 1914–23, and the new mark’s parity of 4.198: <a href="https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEMonografie_derivate_00001667/WiSta-Sonderheft-01.pdf" target="_blank" rel="noopener">Statistisches Reichsamt, <i>Zahlen zur Geldentwertung</i></a>. Registered unemployed at month-end, 1928–38: <a href="https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514401303_1938/pdf/514401303_0423.pdf" target="_blank" rel="noopener">Statistical Yearbook 1938, p. 371</a> (1928 figures are estimates; the Saarland is included from March 1935). Reichsbank gold and eligible foreign currency, annual averages: yearbooks for <a href="https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514401303_1932/pdf/514401303_0373.pdf" target="_blank" rel="noopener">1932</a>, <a href="https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514401303_1936/pdf/514401303_0419.pdf" target="_blank" rel="noopener">1936</a> and <a href="https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514401303_1937/pdf/514401303_0430.pdf" target="_blank" rel="noopener">1937</a>. The regime flattered the unemployment count from 1933, partly by leaving out people on work schemes: <a href="https://pages.uoregon.edu/dluebke/NaziGermany443/410Unemployment1928-1938.html" target="_blank" rel="noopener">University of Oregon</a>. <a class="src-back" href="#ref-5" aria-label="Back to the text">↩</a></li>
+    <li id="src-6"><span class="src-n">6</span>Schacht’s life and appointments: <a href="https://www.dhm.de/lemo/biografie/hjalmar-schacht" target="_blank" rel="noopener">Deutsches Historisches Museum (LeMO)</a>; <a href="https://www.britannica.com/biography/Hjalmar-Schacht" target="_blank" rel="noopener">Britannica</a>; <a href="https://encyclopedia.ushmm.org/content/en/article/hjalmar-schacht" target="_blank" rel="noopener">US Holocaust Memorial Museum</a>; Belgium and the 1926 party row: <a href="https://de.wikipedia.org/wiki/Hjalmar_Schacht" target="_blank" rel="noopener">German Wikipedia</a>. Exact dates of some appointments differ by a few days between sources. <a class="src-back" href="#ref-6" aria-label="Back to the text">↩</a></li>
+    <li id="src-7"><span class="src-n">7</span>The 132 billion gold mark bill, the Dawes Plan and its loan, and the Young Plan: <a href="https://history.state.gov/milestones/1921-1936/dawes" target="_blank" rel="noopener">US Office of the Historian</a>; on how much was expected to be paid: <a href="https://en.wikipedia.org/wiki/World_War_I_reparations" target="_blank" rel="noopener">Wikipedia</a>. <a class="src-back" href="#ref-7" aria-label="Back to the text">↩</a></li>
+    <li id="src-8"><span class="src-n">8</span><a href="https://en.wikipedia.org/wiki/Occupation_of_the_Ruhr" target="_blank" rel="noopener">Occupation of the Ruhr</a>, overview with sources. <a class="src-back" href="#ref-8" aria-label="Back to the text">↩</a></li>
+    <li id="src-9"><span class="src-n">9</span>Hans-Joachim Voth, <a href="https://www.jvoth.com/With_a_Bang.pdf" target="_blank" rel="noopener">“With a Bang, not a Whimper: Pricking Germany’s ‘Stock Market Bubble’ in 1927 and the Slide into Depression”</a>. <a class="src-back" href="#ref-9" aria-label="Back to the text">↩</a></li>
+    <li id="src-10"><span class="src-n">10</span>Danatbank, the bank closures and exchange controls: <a href="https://en.wikipedia.org/wiki/European_banking_crisis_of_1931" target="_blank" rel="noopener">European banking crisis of 1931</a>. Monthly reserves are from the 1932 Statistical Yearbook. <a class="src-back" href="#ref-10" aria-label="Back to the text">↩</a></li>
+    <li id="src-11"><span class="src-n">11</span>Schacht’s Harzburg speech and the reply: <a href="https://time.com/archive/6747988/germany-old-paul-young-adolf" target="_blank" rel="noopener"><i>Time</i>, October 1931</a>; <a href="https://www.dhm.de/lemo/kapitel/weimarer-republik/innenpolitik/harzburger-front-1931.html" target="_blank" rel="noopener">Deutsches Historisches Museum</a>. <a class="src-back" href="#ref-11" aria-label="Back to the text">↩</a></li>
+    <li id="src-12"><span class="src-n">12</span>Lausanne conference, 1932: <a href="https://www.britannica.com/EBchecked/topic/332518/Lausanne-Conference" target="_blank" rel="noopener">Britannica</a>. <a class="src-back" href="#ref-12" aria-label="Back to the text">↩</a></li>
+    <li id="src-13"><span class="src-n">13</span><a href="https://en.wikipedia.org/wiki/Secret_Meeting_of_20_February_1933" target="_blank" rel="noopener">Secret meeting of 20 February 1933</a>, overview with sources. Schacht later said he had collected the full 3 million. <a class="src-back" href="#ref-13" aria-label="Back to the text">↩</a></li>
+    <li id="src-14"><span class="src-n">14</span>The New Plan and its supervisory boards: <a href="https://nuremberg.law.harvard.edu/documents/2139-affidavit-concerning-the-financial" target="_blank" rel="noopener">Harvard Law School Nuremberg Trials Project</a>. <a class="src-back" href="#ref-14" aria-label="Back to the text">↩</a></li>
+    <li id="src-15"><span class="src-n">15</span><a href="https://www.dhm.de/lemo/kapitel/ns-regime/aussenpolitik/wehrpflicht-1935.html" target="_blank" rel="noopener">Deutsches Historisches Museum, “Wehrpflicht 1935”</a>. <a class="src-back" href="#ref-15" aria-label="Back to the text">↩</a></li>
+    <li id="src-16"><span class="src-n">16</span>Schacht’s offices, the May 1935 memorandum, his break with Göring, the January 1939 memorandum, his dismissals, arrest and acquittal: <a href="https://avalon.law.yale.edu/imt/judschac.asp" target="_blank" rel="noopener">Nuremberg judgment (Avalon Project, Yale)</a>. The judgment gives both 19 and 20 January 1939 for his dismissal. <a class="src-back" href="#ref-16" aria-label="Back to the text">↩</a></li>
+    <li id="src-17"><span class="src-n">17</span>Günter Reimann, <a href="https://mises.org/online-book/vampire-economy/vi-price-dictatorship-and-private-initiative" target="_blank" rel="noopener"><i>The Vampire Economy</i></a> (1939), chapter 6. <a class="src-back" href="#ref-17" aria-label="Back to the text">↩</a></li>
+    <li id="src-18"><span class="src-n">18</span><a href="https://www.oenb.at/en/About-Us/History/1938-1945.html" target="_blank" rel="noopener">Oesterreichische Nationalbank, 1938–1945</a>. <a class="src-back" href="#ref-18" aria-label="Back to the text">↩</a></li>
+    <li id="src-19"><span class="src-n">19</span>Contemporary reports: <a href="https://www.jta.org/archive/schacht-airs-plan-on-refugees-in-talk-with-rublee-winterton-would-spur-nazi-trade" target="_blank" rel="noopener">Jewish Telegraphic Agency, December 1938</a>; <a href="https://en.wikipedia.org/wiki/Rublee-Wohlthat-Plan" target="_blank" rel="noopener">Rublee–Wohlthat plan</a>, overview with sources. <a class="src-back" href="#ref-19" aria-label="Back to the text">↩</a></li>
+    <li id="src-20"><span class="src-n">20</span><a href="https://en.wikipedia.org/wiki/Forced_labour_under_German_rule_during_World_War_II" target="_blank" rel="noopener">Forced labour under German rule</a>, overview with sources. <a class="src-back" href="#ref-20" aria-label="Back to the text">↩</a></li>
+    <li id="src-21"><span class="src-n">21</span>Press reports, February 1949: <a href="https://paperspast.natlib.govt.nz/newspapers/GRA19490216.2.44" target="_blank" rel="noopener">appeal rejected</a>; <a href="https://paperspast.natlib.govt.nz/newspapers/GEST19490226.2.41" target="_blank" rel="noopener">sentence lifted</a>. <a class="src-back" href="#ref-21" aria-label="Back to the text">↩</a></li>
+    <li id="src-22"><span class="src-n">22</span><a href="https://en.wikipedia.org/wiki/Hjalmar_Schacht" target="_blank" rel="noopener">Hjalmar Schacht</a>, overview with sources. <a class="src-back" href="#ref-22" aria-label="Back to the text">↩</a></li>
+    <li id="src-23"><span class="src-n">23</span>Video this piece draws on, including the 1933 balance-of-payments figures and the framing of Schacht’s “eight tools”: <a href="https://www.youtube.com/watch?v=yRlbUeji01U" target="_blank" rel="noopener">YouTube explainer on Schacht and the Nazi economic “miracle”</a>. Claims in it were checked against the sources below and corrected where they differed. <a class="src-back" href="#ref-23" aria-label="Back to the text">↩</a></li>
+    <li id="src-24"><span class="src-n">24</span>Reich Flight Tax (threshold cut to 50,000 Reichsmarks in 1934; about 941 million Reichsmarks collected) and blocked-mark discounts: <a href="https://www.berlin.de/sen/finanzen/ueber-uns/architektur-geschichte/artikel.5183.php" target="_blank" rel="noopener">Berlin Senate Department for Finance</a>; <a href="https://www.jta.org/archive/reichs-devaluation-of-sperrmark-makes-inroads-on-jews-capital" target="_blank" rel="noopener">JTA archive</a>; <a href="https://www.yadvashem.org/articles/academic/minister-of-economics-and-expulsion-of-jews-from-german-economy.html" target="_blank" rel="noopener">Yad Vashem</a>. <a class="src-back" href="#ref-24" aria-label="Back to the text">↩</a></li>
   </ul>
   <p class="end">Economic history, simplified. Figures for the 1930s are approximate. Corrections welcome.</p>
 </article>
 
 <footer>
   <div class="in">
-    <div><a class="logo" href="../explainers.html"><i></i>BOTTLENECK</a><p style="margin-top:12px">Explainers on the companies the world can't do without. A series by <a href="../../index.html">Jun Wei Heung</a>.</p></div>
-    <div><h5>The author</h5><p>Words, data and graphics by Jun Wei, a Business AI Systems student at NUS. Corrections and tips welcome via the <a href="../../index.html">homepage</a>.</p><p style="margin-top:10px"><a href="../../index.html">← Back to the homepage</a></p></div>
-    <div><h5>Read</h5><p><a href="#bopFig">The foreign-currency squeeze</a><br><a href="#mefoFig">How a Mefo bill worked</a><br><a href="#toolFig">The eight tools</a><br><a href="../all.html">All explainers</a></p></div>
+    <div><a class="logo" href="../explainers.html"><i></i>BOTTLENECK</a><p style="margin-top:12px">Explainers on the companies the world can't do without.</p></div>
+    <div><h5>Corrections</h5><p>Corrections and tips welcome via the <a href="../../index.html">homepage</a>.</p><p style="margin-top:10px"><a href="../../index.html">← Back to the homepage</a></p></div>
+    <div><h5>Read</h5><p><a href="#scScrolly">The timeline</a><br><a href="#bopFig">The foreign-currency squeeze</a><br><a href="#mefoFig">How a Mefo bill worked</a><br><a href="#toolFig">The eight tools</a><br><a href="../all.html">All explainers</a></p></div>
   </div>
   <div class="legal">Bottleneck publishes for education and information only. Nothing on this page is investment, legal or tax advice.</div>
 </footer>

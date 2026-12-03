@@ -1,0 +1,96 @@
+/* Page-specific styles for the George Soros explainer. Shared: bottleneck.css + article.css
+   (the timeline uses article.css's .scrolly / .sticky / .steps / .step / .chartbox and sup.fn). */
+
+/* ---------- The pinned graphic: life track + money-milestone chart ---------- */
+.gs-scrolly{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px}
+.gs-box{padding:16px 16px 12px}
+.gs-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-family:var(--sans)}
+.gs-date{font-size:22px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.gs-age{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6fae7e;border:1px solid #28402f;border-radius:20px;padding:3px 10px}
+#gsTrack{width:100%;height:auto;display:block;margin:10px 0 4px}
+#gsTrack .ev{transition:r .3s ease,fill .3s ease}
+#gsTrack .fill{transition:width .5s ease}
+.gs-vals{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--sans);font-size:13px;color:#b9b5ad;min-height:22px;align-items:baseline;margin:6px 0 2px}
+.gs-vals b{font-size:17px;font-variant-numeric:tabular-nums}
+.gs-vals .vb b{color:#9fd3ad}
+.gs-vals .vn{font-size:11.5px;color:#8d8a84}
+#gsChart{width:100%;height:auto;max-height:calc(100vh - 320px);display:block}
+#gsChart .clipr{transition:width .6s ease}
+#gsChart .cur{transition:x1 .5s ease,x2 .5s ease}
+.gs-key{display:flex;gap:12px;flex-wrap:wrap;font-family:var(--sans);font-size:11.5px;color:#b9b5ad;margin-top:6px;align-items:center}
+.gs-key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.gs-key .gs-note{flex-basis:100%;color:#8d8a84;font-size:11px;margin-top:2px}
+
+/* ---------- Event cards ---------- */
+.gs-scrolly .step{min-height:64vh;padding:48px 0;box-sizing:border-box}
+.gs-scrolly .step .card{font-size:17px;line-height:1.6;width:100%;box-sizing:border-box}
+.gs-scrolly .step .card h3{font-family:var(--serif);font-size:24px;line-height:1.2;margin:2px 0 10px}
+.gs-scrolly .step .card p{margin:0 0 12px}
+.gs-scrolly .step .card p:last-child{margin-bottom:0}
+.gs-scrolly .step .card .lab{margin-bottom:4px}
+
+@media(max-width:900px){
+  .gs-scrolly{grid-template-columns:minmax(0,1fr);gap:0}
+  .gs-scrolly .sticky{z-index:7}
+  .gs-box{padding:10px 10px 8px}
+  .gs-date{font-size:17px}
+  .gs-age{font-size:10.5px;padding:2px 8px}
+  #gsTrack{margin:6px 0 2px}
+  .gs-vals{font-size:12px;gap:10px;min-height:18px}
+  .gs-vals b{font-size:14px}
+  .gs-vals .vn{display:none}
+  #gsChart{max-height:26vh}
+  .gs-key{font-size:11px;gap:10px}
+  .gs-key .gs-note{display:none}
+  .gs-scrolly .step{min-height:62vh;align-items:flex-end;padding:32px 0}
+  .gs-scrolly .step .card{padding:18px 16px;font-size:16px}
+  .gs-scrolly .step .card h3{font-size:21px}
+}
+
+/* ---------- Method callouts in the cards, tracker in the pinned graphic, Part list ---------- */
+.gs-scrolly .step .card .gs-lesson{margin:14px 0 0;padding:10px 12px;border-left:3px solid #4f8a62;background:#eef5ef;font-family:var(--sans);font-size:14px;line-height:1.55;color:#2d382f}
+.gs-lesson .gs-why{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#2f6a46;margin-right:8px}
+.gs-lesson .gs-tag{display:inline-block;font-size:11px;font-weight:700;color:#234d33;background:#d6e7da;border-radius:10px;padding:1px 8px;margin:0 6px 4px 0}
+.gs-method{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;padding-top:8px;border-top:1px solid #2a2a30;font-family:var(--sans)}
+.gs-method .lz-count{flex-basis:100%;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8d8a84;margin-bottom:2px}
+.gs-method .lz{font-size:10.5px;line-height:1;padding:4px 7px;border-radius:10px;border:1px solid #33333a;color:#5c5a56;transition:background .3s ease,color .3s ease,border-color .3s ease}
+.gs-method .lz.seen{color:#d6d2ca;border-color:#2f6a46}
+.gs-method .lz.now{background:#5f9e6e;border-color:#5f9e6e;color:#0d1a10;font-weight:700}
+.gs-whylist{margin:18px 0 22px;padding-left:1.4em;font-size:17px;line-height:1.6}
+.gs-whylist li{margin-bottom:10px;padding-left:4px}
+.gs-whylist li::marker{font-family:var(--sans);font-weight:800;color:#2f6a46}
+@media(max-width:900px){
+  .gs-method{gap:3px;margin-top:6px;padding-top:6px}
+  .gs-method .lz{font-size:0;padding:0;width:9px;height:9px;border-radius:50%}
+  .gs-method .lz.seen{background:#2f6a46}
+  .gs-method .lz.now{background:#6fae7e}
+  .gs-method .lz-count{flex-basis:auto;margin:0 6px 0 0;font-size:10px}
+  .gs-method .lz-now{font-size:10px;color:#9fd3ad;margin-left:6px;font-weight:700}
+  .gs-scrolly .step .card .gs-lesson{font-size:13.5px;padding:9px 10px}
+}
+@media(min-width:901px){.gs-method .lz-now{display:none}}
+
+/* ---------- Tooltip in a card ---------- */
+.gs-scrolly .step .card{position:relative}
+.gs-scrolly .step .card .gs-tipline{margin:4px 0 0}
+.gs-tipbtn{font:600 13px/1.3 var(--sans);color:#2f6a46;background:none;border:0;border-bottom:1px dashed #4f8a62;padding:0 0 1px;cursor:help}
+.gs-tipbtn::before{content:"?";display:inline-block;width:16px;height:16px;line-height:16px;text-align:center;border-radius:50%;background:#4f8a62;color:#fff;font-size:11px;font-weight:800;margin-right:6px;vertical-align:1px}
+.gs-tipbtn:focus-visible{outline:2px solid #4f8a62;outline-offset:3px}
+.gs-tipbox{display:none;position:absolute;left:12px;right:12px;margin-top:8px;z-index:3;background:#1b1b1f;color:#e9e6df;font:400 13.5px/1.55 var(--sans);padding:12px 14px;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.gs-tipbox b{color:#9fd3ad}
+.gs-tipbox a{color:#9fd3ad}
+.gs-tipend{display:block;margin-top:8px;padding-top:8px;border-top:1px solid #34343a;color:#cfcbc3}
+.gs-tip.open .gs-tipbox{display:block}
+@media(hover:hover){.gs-tip:hover .gs-tipbox{display:block}}
+@media(max-width:900px){.gs-tipbox{left:8px;right:8px;font-size:13px}}
+
+/* ---------- Pull quote ---------- */
+.gs-scrolly .step .card .gs-quote{margin:14px 0 0;padding:4px 0 4px 14px;border-left:3px solid #4f8a62;font-family:var(--serif);font-size:16px;font-style:italic;color:#2d382f}
+
+/* ---------- Reflexivity figure ---------- */
+#reflexSvg{width:100%;height:auto;display:block;background:#fbfaf6;border:1px solid var(--rule)}
+
+@media(prefers-reduced-motion:reduce){
+  #gsTrack .ev,#gsTrack .fill,#gsChart .clipr,#gsChart .cur{transition:none}
+  .gs-method .lz{transition:none}
+}

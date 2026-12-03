@@ -1,17 +1,143 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
-  "title": "Bottleneck by Jun Wei",
+  "title": "Bottleneck",
   "home_page_url": "https://junweiheung.github.io/junweiheung/html/explainers.html",
   "feed_url": "https://junweiheung.github.io/junweiheung/feed.json",
   "description": "Explainers on the companies and industries the world can't do without.",
-  "authors": [
-    {
-      "name": "Jun Wei Heung",
-      "url": "https://junweiheung.github.io/junweiheung/"
-    }
-  ],
   "language": "en-SG",
   "items": [
+    {
+      "id": "george-soros",
+      "url": "https://junweiheung.github.io/junweiheung/html/explainers/george-soros.html",
+      "title": "The Speculator and the Philosopher: George Soros, Event by Event",
+      "summary": "He survived Nazi-occupied Budapest, studied philosophy under Karl Popper, then built one of the greatest records in finance by betting that markets are driven by human error, not reason. The life of George Soros told one dated event at a time, from the Quantum Fund to breaking the Bank of England to giving away $32 billion.",
+      "content_text": "He survived Nazi-occupied Budapest, studied philosophy under Karl Popper, then built one of the greatest records in finance by betting that markets are driven by human error, not reason. The life of George Soros told one dated event at a time, from the Quantum Fund to breaking the Bank of England to giving away $32 billion.",
+      "date_published": "2026-12-04T09:00:00+08:00",
+      "tags": [
+        "Investing"
+      ],
+      "image": "https://junweiheung.github.io/junweiheung/images/thumbs/png/george-soros.png",
+      "_bottleneck": {
+        "short": "George Soros's timeline",
+        "topic": "Investing",
+        "readMins": 20,
+        "stat": {
+          "big": "~30%",
+          "text": "The Quantum Fund's average annual return from 1970 to 2000, one of the best long-run records in investing (commonly cited figure)."
+        },
+        "png": "https://junweiheung.github.io/junweiheung/images/thumbs/png/george-soros.png"
+      }
+    },
+    {
+      "id": "taiwan-seats",
+      "url": "https://junweiheung.github.io/junweiheung/html/explainers/taiwan-seats.html",
+      "title": "Taiwan, Seat by Seat: A Map of Who Won and Why (in Chinese)",
+      "summary": "This page is in Chinese. A map of every district legislator, mayor, presidential vote, council and township head in Taiwan. Open a seat to see who won each time, what the winner stood for, and whether any source explains the result. Each explanation is graded: tested with data, an analyst's or reporter's view, or the politicians' own account.",
+      "content_text": "This page is in Chinese. A map of every district legislator, mayor, presidential vote, council and township head in Taiwan. Open a seat to see who won each time, what the winner stood for, and whether any source explains the result. Each explanation is graded: tested with data, an analyst's or reporter's view, or the politicians' own account.",
+      "date_published": "2026-12-03T09:00:00+08:00",
+      "tags": [
+        "Taiwan elections"
+      ],
+      "image": "https://junweiheung.github.io/junweiheung/images/thumbs/png/taiwan-seats.png",
+      "_bottleneck": {
+        "short": "Taiwan, seat by seat",
+        "topic": "Taiwan elections",
+        "readMins": 5,
+        "stat": {
+          "big": "519",
+          "text": "Places to open on the map, across five kinds of election."
+        },
+        "png": "https://junweiheung.github.io/junweiheung/images/thumbs/png/taiwan-seats.png"
+      }
+    },
+    {
+      "id": "halal",
+      "url": "https://junweiheung.github.io/junweiheung/html/explainers/halal.html",
+      "title": "More Than No Pork: How Food Becomes Halal, and Stays That Way",
+      "summary": "“No pork, no lard” is where many people think halal ends. It is barely the beginning. Halal is a chain of conditions that runs from how an animal is killed, through every additive and shared fryer, to the certificate on the box. This explains how food is made halal, why avoiding pork is not enough, and how Muslims in places with no trusted certifier hold the line anyway.",
+      "content_text": "“No pork, no lard” is where many people think halal ends. It is barely the beginning. Halal is a chain of conditions that runs from how an animal is killed, through every additive and shared fryer, to the certificate on the box. This explains how food is made halal, why avoiding pork is not enough, and how Muslims in places with no trusted certifier hold the line anyway.",
+      "date_published": "2026-12-03T09:00:00+08:00",
+      "tags": [
+        "Halal food"
+      ],
+      "image": "https://junweiheung.github.io/junweiheung/images/thumbs/png/halal.png",
+      "_bottleneck": {
+        "short": "How food becomes halal",
+        "topic": "Halal food",
+        "readMins": 12,
+        "stat": {
+          "big": "5+",
+          "text": "Conditions for lawful slaughter (dhabihah): a permitted animal, alive and healthy, a Muslim (or, per many scholars, People of the Book) slaughterer, God’s name invoked, a swift cut of the throat vessels with a sharp blade, and the blood drained."
+        },
+        "png": "https://junweiheung.github.io/junweiheung/images/thumbs/png/halal.png"
+      }
+    },
+    {
+      "id": "ukraine-war-economy",
+      "url": "https://junweiheung.github.io/junweiheung/html/explainers/ukraine-war-economy.html",
+      "title": "The Borrowed War: Russia and Ukraine's Economies, 2022–2026",
+      "summary": "Nearly five years after Russia's full-scale invasion, the front line has barely moved since 2022 and both economies have been bent around the war. Where the fighting stands, what it costs, who pays, and why the cheapest weapon on the battlefield is a drone.",
+      "content_text": "Nearly five years after Russia's full-scale invasion, the front line has barely moved since 2022 and both economies have been bent around the war. Where the fighting stands, what it costs, who pays, and why the cheapest weapon on the battlefield is a drone.",
+      "date_published": "2026-12-02T09:00:00+08:00",
+      "tags": [
+        "Russia and Ukraine"
+      ],
+      "image": "https://junweiheung.github.io/junweiheung/images/thumbs/png/ukraine-war-economy.png",
+      "_bottleneck": {
+        "short": "The Russia–Ukraine war economy",
+        "topic": "Russia and Ukraine",
+        "readMins": 26,
+        "stat": {
+          "big": "~19%",
+          "text": "Share of Ukraine held by Russia in November 2026, Crimea included, down from about 27% at the peak of its advance in March 2022."
+        },
+        "png": "https://junweiheung.github.io/junweiheung/images/thumbs/png/ukraine-war-economy.png"
+      }
+    },
+    {
+      "id": "indonesia-rupiah",
+      "url": "https://junweiheung.github.io/junweiheung/html/explainers/indonesia-rupiah.html",
+      "title": "Counting the Zeros: Indonesia's Money and Power, 1945–2026",
+      "summary": "Indonesia has cut its banknotes in half, struck three zeros off them and watched them lose four-fifths of their value in a year. Eighty years of its economy and politics, from Sukarno's printing presses and Suharto's cronies to the 1998 collapse and the rupiah's new lows under Prabowo, told through its currency.",
+      "content_text": "Indonesia has cut its banknotes in half, struck three zeros off them and watched them lose four-fifths of their value in a year. Eighty years of its economy and politics, from Sukarno's printing presses and Suharto's cronies to the 1998 collapse and the rupiah's new lows under Prabowo, told through its currency.",
+      "date_published": "2026-12-02T09:00:00+08:00",
+      "tags": [
+        "Currencies"
+      ],
+      "image": "https://junweiheung.github.io/junweiheung/images/thumbs/png/indonesia-rupiah.png",
+      "_bottleneck": {
+        "short": "Indonesia's rupiah",
+        "topic": "Currencies",
+        "readMins": 29,
+        "stat": {
+          "big": "1,000 → 1",
+          "text": "The redenomination of 13 December 1965, which struck three zeros off the rupiah and did not stop inflation."
+        },
+        "png": "https://junweiheung.github.io/junweiheung/images/thumbs/png/indonesia-rupiah.png"
+      }
+    },
+    {
+      "id": "warren-buffett",
+      "url": "https://junweiheung.github.io/junweiheung/html/explainers/warren-buffett.html",
+      "title": "The Long Game: Warren Buffett, Event by Event",
+      "summary": "From a first stock bought at 11 to a $1 trillion conglomerate: the life of Warren Buffett told one dated event at a time, with what a dollar in Berkshire Hathaway became at each step.",
+      "content_text": "From a first stock bought at 11 to a $1 trillion conglomerate: the life of Warren Buffett told one dated event at a time, with what a dollar in Berkshire Hathaway became at each step.",
+      "date_published": "2026-12-02T09:00:00+08:00",
+      "tags": [
+        "Investing"
+      ],
+      "image": "https://junweiheung.github.io/junweiheung/images/thumbs/png/warren-buffett.png",
+      "_bottleneck": {
+        "short": "Warren Buffett's timeline",
+        "topic": "Investing",
+        "readMins": 22,
+        "stat": {
+          "big": "19.7%",
+          "text": "Berkshire's compound annual gain in market value per share, 1965–2025, against 10.5% for the S&P 500 with dividends."
+        },
+        "png": "https://junweiheung.github.io/junweiheung/images/thumbs/png/warren-buffett.png"
+      }
+    },
     {
       "id": "degree-pay",
       "url": "https://junweiheung.github.io/junweiheung/html/explainers/degree-pay.html",
@@ -262,13 +388,13 @@
       "content_text": "In 1933 six million Germans were out of work. By 1939 unemployment had all but vanished and Hitler was parading a new army, built by a country short of gold, oil and rubber. Much of the financing was engineered by one central banker, Hjalmar Schacht. Here is how the tricks worked, what they hid, and what they cost.",
       "date_published": "2026-11-25T09:00:00+08:00",
       "tags": [
-        "Germany, 1918–1939"
+        "Germany, 1914–1970"
       ],
       "image": "https://junweiheung.github.io/junweiheung/images/thumbs/png/schacht.png",
       "_bottleneck": {
         "short": "The dark wizard",
-        "topic": "Germany, 1918–1939",
-        "readMins": 15,
+        "topic": "Germany, 1914–1970",
+        "readMins": 16,
         "stat": {
           "big": "~6M",
           "text": "Registered unemployed in Germany at the 1932–33 peak, about 30% of the workforce."
@@ -422,7 +548,7 @@
       "_bottleneck": {
         "short": "Japan's lost decades",
         "topic": "Asset bubbles",
-        "readMins": 14,
+        "readMins": 22,
         "stat": {
           "big": "38,915",
           "text": "The Nikkei 225's peak, reached at the end of December 1989. One broker predicted it would hit 80,000 by 1995; instead it fell about 60% by 1992."
@@ -538,138 +664,6 @@
           "text": "Main building blocks: futures (fix a price now for a trade later), options (the right but not the duty to trade), and swaps (exchange one cash-flow stream for another)."
         },
         "png": "https://junweiheung.github.io/junweiheung/images/thumbs/png/derivatives.png"
-      }
-    },
-    {
-      "id": "stablecoins",
-      "url": "https://junweiheung.github.io/junweiheung/html/explainers/stablecoins.html",
-      "title": "Keeping a Coin Worth a Dollar: How Stablecoins Hold (and Lose) Their Peg",
-      "summary": "A stablecoin promises to be worth one dollar. Some hold that promise with cash in a bank, some with crypto locked in a contract, and some with nothing but code and confidence. The last kind wiped out about $40 billion in three days. Here's what keeps a dollar a dollar, and what breaks it.",
-      "content_text": "A stablecoin promises to be worth one dollar. Some hold that promise with cash in a bank, some with crypto locked in a contract, and some with nothing but code and confidence. The last kind wiped out about $40 billion in three days. Here's what keeps a dollar a dollar, and what breaks it.",
-      "date_published": "2026-11-23T09:00:00+08:00",
-      "tags": [
-        "Crypto"
-      ],
-      "image": "https://junweiheung.github.io/junweiheung/images/thumbs/png/stablecoins.png",
-      "_bottleneck": {
-        "short": "Keeping a coin worth $1",
-        "topic": "Crypto",
-        "readMins": 11,
-        "stat": {
-          "big": "1:1",
-          "text": "What a fiat-backed coin like USDC promises: one dollar of cash or reserves for each token."
-        },
-        "png": "https://junweiheung.github.io/junweiheung/images/thumbs/png/stablecoins.png"
-      }
-    },
-    {
-      "id": "govt-bonds",
-      "url": "https://junweiheung.github.io/junweiheung/html/explainers/govt-bonds.html",
-      "title": "Lending to Governments: US Treasuries vs Singapore's Bonds",
-      "summary": "A bond is a loan you make to a government. The US borrows to spend and now pays more interest than it spends on defence. Singapore borrows more, relative to its economy, yet almost none of it funds spending. Two countries, two very different reasons to issue debt.",
-      "content_text": "A bond is a loan you make to a government. The US borrows to spend and now pays more interest than it spends on defence. Singapore borrows more, relative to its economy, yet almost none of it funds spending. Two countries, two very different reasons to issue debt.",
-      "date_published": "2026-11-22T09:00:00+08:00",
-      "tags": [
-        "Government debt"
-      ],
-      "image": "https://junweiheung.github.io/junweiheung/images/thumbs/png/govt-bonds.png",
-      "_bottleneck": {
-        "short": "Lending to governments",
-        "topic": "Government debt",
-        "readMins": 13,
-        "stat": {
-          "big": "$963B",
-          "text": "US interest on the debt in the first ten months of fiscal 2026, more than the $763B spent on defence (CBO)."
-        },
-        "png": "https://junweiheung.github.io/junweiheung/images/thumbs/png/govt-bonds.png"
-      }
-    },
-    {
-      "id": "bond-market",
-      "url": "https://junweiheung.github.io/junweiheung/html/explainers/bond-market.html",
-      "title": "One Seesaw, Two Fears: How the Fed Uses the Bond Market",
-      "summary": "The Fed aims for 2% inflation. Afraid of a slump in 2020, it pushed bond prices up and yields down; afraid of inflation in 2022–23, it did the reverse. One price-yield seesaw explains both.",
-      "content_text": "The Fed aims for 2% inflation. Afraid of a slump in 2020, it pushed bond prices up and yields down; afraid of inflation in 2022–23, it did the reverse. One price-yield seesaw explains both.",
-      "date_published": "2026-11-21T09:00:00+08:00",
-      "tags": [
-        "Central banking"
-      ],
-      "image": "https://junweiheung.github.io/junweiheung/images/thumbs/png/bond-market.png",
-      "_bottleneck": {
-        "short": "One seesaw, two fears",
-        "topic": "Central banking",
-        "readMins": 10,
-        "stat": {
-          "big": "0.52%",
-          "text": "Record-low 10-year US Treasury yield, 4 August 2020, after the Fed cut to near zero and bought bonds (US Treasury)."
-        },
-        "png": "https://junweiheung.github.io/junweiheung/images/thumbs/png/bond-market.png"
-      }
-    },
-    {
-      "id": "iodine",
-      "url": "https://junweiheung.github.io/junweiheung/html/explainers/iodine.html",
-      "title": "The Crystal Behind Your Scan and Your Screen: Who Controls the World's Iodine",
-      "summary": "Iodine goes into CT-scan dye and the films inside LCD screens. About two-thirds of it comes from one Chilean desert, one company says it sells about 37% of the world's supply, and the price has more than tripled since 2017.",
-      "content_text": "Iodine goes into CT-scan dye and the films inside LCD screens. About two-thirds of it comes from one Chilean desert, one company says it sells about 37% of the world's supply, and the price has more than tripled since 2017.",
-      "date_published": "2026-11-21T09:00:00+08:00",
-      "tags": [
-        "Iodine"
-      ],
-      "image": "https://junweiheung.github.io/junweiheung/images/thumbs/png/iodine.png",
-      "_bottleneck": {
-        "short": "The crystal behind your scan and your screen",
-        "topic": "Iodine",
-        "readMins": 11,
-        "stat": {
-          "big": "~2/3",
-          "text": "Share of world iodine produced in Chile, excluding the US (USGS, 2025)."
-        },
-        "png": "https://junweiheung.github.io/junweiheung/images/thumbs/png/iodine.png"
-      }
-    },
-    {
-      "id": "cls",
-      "url": "https://junweiheung.github.io/junweiheung/html/explainers/cls.html",
-      "title": "The Bank Behind the Currency Market: How CLS Keeps FX Trades From Going Wrong",
-      "summary": "More than US$14 trillion of currency trades come due every day, in two currencies across two clocks. One little-known New York bank, CLS, locks the two halves together for 18 currencies, Singapore's among them. Yet only about a third of the market settles that safely.",
-      "content_text": "More than US$14 trillion of currency trades come due every day, in two currencies across two clocks. One little-known New York bank, CLS, locks the two halves together for 18 currencies, Singapore's among them. Yet only about a third of the market settles that safely.",
-      "date_published": "2026-11-20T09:00:00+08:00",
-      "tags": [
-        "FX settlement"
-      ],
-      "image": "https://junweiheung.github.io/junweiheung/images/thumbs/png/cls.png",
-      "_bottleneck": {
-        "short": "The bank behind the currency market",
-        "topic": "FX settlement",
-        "readMins": 11,
-        "stat": {
-          "big": "$14tn+",
-          "text": "Gross FX obligations coming due on an average day in April 2025 (BIS)."
-        },
-        "png": "https://junweiheung.github.io/junweiheung/images/thumbs/png/cls.png"
-      }
-    },
-    {
-      "id": "oil-window",
-      "url": "https://junweiheung.github.io/junweiheung/html/explainers/oil-window.html",
-      "title": "The Price Behind the Price: Who Sets the Number Oil Is Sold Against",
-      "summary": "Most of the world's exported crude oil is sold against a number that a news-and-data firm fixes once a day, from a thin slice of trades. One of those numbers, Dubai, has less and less Dubai in it. This month, Abu Dhabi moved its own crude onto it.",
-      "content_text": "Most of the world's exported crude oil is sold against a number that a news-and-data firm fixes once a day, from a thin slice of trades. One of those numbers, Dubai, has less and less Dubai in it. This month, Abu Dhabi moved its own crude onto it.",
-      "date_published": "2026-11-20T09:00:00+08:00",
-      "tags": [
-        "Oil price benchmarks"
-      ],
-      "image": "https://junweiheung.github.io/junweiheung/images/thumbs/png/oil-window.png",
-      "_bottleneck": {
-        "short": "The price behind the price",
-        "topic": "Oil price benchmarks",
-        "readMins": 12,
-        "stat": {
-          "big": "~78%",
-          "text": "Share of exported crude priced off Brent, directly or indirectly (Energy Intelligence via ICE). Other estimates: about two-thirds."
-        },
-        "png": "https://junweiheung.github.io/junweiheung/images/thumbs/png/oil-window.png"
       }
     }
   ]

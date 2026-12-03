@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>臺灣選區誌 — Bottleneck</title>
+<meta name="description" content="一張地圖，看臺灣每個選區歷次由誰當選，以及有哪些來源說明勝負原因。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/bottleneck.css">
+<link rel="stylesheet" href="../../css/article.css">
+<link rel="stylesheet" href="../../css/taiwan-seats.css">
+</head>
+<body>
+<header class="mast">
+  <div class="in">
+    <a class="logo" href="../explainers.html"><i></i>BOTTLENECK</a>
+    <details class="menu">
+      <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
+      <div class="sheet">
+        <a href="../explainers.html">Home</a>
+        <a href="../all.html">All explainers</a>
+        <a class="base" href="../../index.html">← Homepage</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<div class="head ts-head" id="top">
+  <div class="kicker">Explainer <span>· 歷史 · 臺灣</span></div>
+  <h1>臺灣選區誌</h1>
+  <p class="dek">點選地圖上的選區，看歷次由誰當選、當選人主張什麼，以及有沒有來源真正說明勝負原因。</p>
+</div>
+
+<main id="ts">
+  <div class="bar"><div class="levels" id="levels" role="tablist" aria-label="選舉種類"></div></div>
+  <div id="app">
+    <section class="mapwrap" id="mapwrap" aria-label="選區地圖">
+      <svg id="map" role="img"></svg>
+      <div class="scenecap" id="sceneCap" aria-live="polite"></div>
+      <div class="keybox" id="keybox"></div>
+      <div class="zoom" id="zoomBtns">
+        <button type="button" data-z="1.6" aria-label="放大">+</button><button type="button" data-z="0.625" aria-label="縮小">−</button>
+      </div>
+      <button type="button" class="locator" id="locator" aria-label="返回臺灣地圖"></button>
+      <div class="years" id="years" role="radiogroup" aria-label="選舉年份"></div>
+      <div class="tip" id="tip" hidden></div>
+    </section>
+    <section class="panel" id="panel" tabindex="-1" hidden></section>
+  </div>
+</main>
+<noscript><p style="padding:20px">本地圖需要啟用 JavaScript。</p></noscript>
+
+<div class="byline">
+  <div>2026年12月3日 · 約5分鐘</div>
+  <div class="share"><button type="button" onclick="document.getElementById('sources').scrollIntoView()">資料來源</button></div>
+</div>
+
+<article class="art ts-notes">
+  <h2 id="s1"><span class="n">說明一</span>勝負原因怎麼分級</h2>
+  <p class="t">「勝負原因」只收錄有來源就該次選舉提出的說法，並註明是誰說的、依據什麼。每則說法分為三級。</p>
+  <ul class="grades">
+    <li class="data"><span class="grade">有數據支持</span><br>有民調、選後調查或投票資料檢驗過這個原因。調查顯示的是關聯，仍不等於證明因果。</li>
+    <li class="view"><span class="grade">分析者或媒體的看法</span><br>學者、記者或評論的判斷，沒有用數據檢驗。</li>
+    <li class="self"><span class="grade">候選人或政黨自己的說法</span><br>當事人的解釋，可能對自己有利。</li>
+  </ul>
+  <p class="t">當選人的主張另列一區，因為提出主張不代表選民因此投票給他。「票數變化」只說明選票如何移動，也不是原因。沒有來源說明時，頁面會直接寫明。</p>
+  <div class="tblwrap" id="counts"></div>
+
+  <h2 id="s2"><span class="n">說明二</span>資料與限制</h2>
+  <p class="t">開票結果來自中央選舉委員會<sup class="fn"><a href="#src-1" id="ref-1">1</a></sup>。2026年的結果是初步數字，中選會預定12月4日公告；雲林縣與花蓮縣縣長選舉另有驗票。縣市議會只顯示各黨席次，立委地圖只包含區域選舉，不含原住民與不分區席次。</p>
+  <p class="t">選區界線取自內政部資料<sup class="fn"><a href="#src-2" id="ref-2">2</a></sup>。較早的立委選區若與現今範圍重疊不到九成，地圖以斜線表示，不直接比較。</p>
+  <p class="t">2022年以後的政見多引自選舉公報的轉錄<sup class="fn"><a href="#src-3" id="ref-3">3</a></sup>。較早的縣市長與2018年以前的鄉鎮市長，仍有許多主張尚待查證。</p>
+
+  <h2 id="sources">資料來源</h2>
+  <ul class="sources">
+    <li id="src-1"><span class="src-n">1</span><a href="https://db.cec.gov.tw/" target="_blank" rel="noopener">中央選舉委員會選舉資料庫</a>。 <a class="src-back" href="#ref-1" aria-label="回到內文">↩</a></li>
+    <li id="src-2"><span class="src-n">2</span>內政部界線圖資，經 <a href="https://github.com/dkaoster/taiwan-atlas" target="_blank" rel="noopener">taiwan-atlas</a> 整理（<a href="../../data/taiwan-seats/LICENSES.txt">MIT授權</a>）。 <a class="src-back" href="#ref-2" aria-label="回到內文">↩</a></li>
+    <li id="src-3"><span class="src-n">3</span><a href="https://github.com/linziyou0601/taiwan-policy-atlas" target="_blank" rel="noopener">Taiwan Policy Atlas</a>（<a href="../../data/taiwan-seats/LICENSES.txt">MIT授權</a>，© 2026 Jerry Lin）。 <a class="src-back" href="#ref-3" aria-label="回到內文">↩</a></li>
+  </ul>
+  <p class="end">各選區的勝負原因、事件與主張，來源列在各段文字下方。</p>
+</article>
+
+<footer>
+  <div class="in">
+    <div><a class="logo" href="../explainers.html"><i></i>BOTTLENECK</a><p style="margin-top:12px">Explainers on the companies the world can't do without.</p></div>
+    <div><h5>Corrections</h5><p>Corrections and tips welcome via the homepage.</p><p style="margin-top:10px"><a href="../../index.html">← Back to the homepage</a></p></div>
+    <div><h5>Read</h5><p><a href="#ts">選區地圖</a><br><a href="#s1">勝負原因怎麼分級</a><br><a href="../all.html">All explainers</a></p></div>
+  </div>
+  <div class="legal">Bottleneck publishes for education and information only.</div>
+</footer>
+
+<script src="../../js/vendor/d3.v7.min.js"></script>
+<script src="../../js/vendor/topojson-client.min.js"></script>
+<script src="../../js/menu.js"></script>
+<script src="../../js/taiwan-seats-geo.js"></script>
+<script src="../../js/taiwan-seats-results.js"></script>
+<script src="../../js/taiwan-seats-stories.js"></script>
+<script src="../../js/taiwan-seats-reasons.js"></script>
+<script src="../../js/taiwan-seats-platforms.js"></script>
+<script src="../../js/taiwan-seats-towns.js"></script>
+<script src="../../js/taiwan-seats.js"></script>
+</body>
+</html>

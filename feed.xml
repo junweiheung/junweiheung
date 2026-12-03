@@ -1,12 +1,60 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>Bottleneck by Jun Wei</title>
+  <title>Bottleneck</title>
   <link>https://junweiheung.github.io/junweiheung/html/explainers.html</link>
   <atom:link href="https://junweiheung.github.io/junweiheung/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Explainers on the companies and industries the world can't do without.</description>
   <language>en-sg</language>
-  <lastBuildDate>Mon, 30 Nov 2026 01:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 01:00:00 GMT</lastBuildDate>
+  <item>
+    <title>The Speculator and the Philosopher: George Soros, Event by Event</title>
+    <link>https://junweiheung.github.io/junweiheung/html/explainers/george-soros.html</link>
+    <guid isPermaLink="false">bottleneck-george-soros</guid>
+    <pubDate>Fri, 04 Dec 2026 01:00:00 GMT</pubDate>
+    <category>Investing</category>
+    <description>He survived Nazi-occupied Budapest, studied philosophy under Karl Popper, then built one of the greatest records in finance by betting that markets are driven by human error, not reason. The life of George Soros told one dated event at a time, from the Quantum Fund to breaking the Bank of England to giving away $32 billion.</description>
+  </item>
+  <item>
+    <title>Taiwan, Seat by Seat: A Map of Who Won and Why (in Chinese)</title>
+    <link>https://junweiheung.github.io/junweiheung/html/explainers/taiwan-seats.html</link>
+    <guid isPermaLink="false">bottleneck-taiwan-seats</guid>
+    <pubDate>Thu, 03 Dec 2026 01:00:00 GMT</pubDate>
+    <category>Taiwan elections</category>
+    <description>This page is in Chinese. A map of every district legislator, mayor, presidential vote, council and township head in Taiwan. Open a seat to see who won each time, what the winner stood for, and whether any source explains the result. Each explanation is graded: tested with data, an analyst&apos;s or reporter&apos;s view, or the politicians&apos; own account.</description>
+  </item>
+  <item>
+    <title>More Than No Pork: How Food Becomes Halal, and Stays That Way</title>
+    <link>https://junweiheung.github.io/junweiheung/html/explainers/halal.html</link>
+    <guid isPermaLink="false">bottleneck-halal</guid>
+    <pubDate>Thu, 03 Dec 2026 01:00:00 GMT</pubDate>
+    <category>Halal food</category>
+    <description>“No pork, no lard” is where many people think halal ends. It is barely the beginning. Halal is a chain of conditions that runs from how an animal is killed, through every additive and shared fryer, to the certificate on the box. This explains how food is made halal, why avoiding pork is not enough, and how Muslims in places with no trusted certifier hold the line anyway.</description>
+  </item>
+  <item>
+    <title>The Borrowed War: Russia and Ukraine&apos;s Economies, 2022–2026</title>
+    <link>https://junweiheung.github.io/junweiheung/html/explainers/ukraine-war-economy.html</link>
+    <guid isPermaLink="false">bottleneck-ukraine-war-economy</guid>
+    <pubDate>Wed, 02 Dec 2026 01:00:00 GMT</pubDate>
+    <category>Russia and Ukraine</category>
+    <description>Nearly five years after Russia&apos;s full-scale invasion, the front line has barely moved since 2022 and both economies have been bent around the war. Where the fighting stands, what it costs, who pays, and why the cheapest weapon on the battlefield is a drone.</description>
+  </item>
+  <item>
+    <title>Counting the Zeros: Indonesia&apos;s Money and Power, 1945–2026</title>
+    <link>https://junweiheung.github.io/junweiheung/html/explainers/indonesia-rupiah.html</link>
+    <guid isPermaLink="false">bottleneck-indonesia-rupiah</guid>
+    <pubDate>Wed, 02 Dec 2026 01:00:00 GMT</pubDate>
+    <category>Currencies</category>
+    <description>Indonesia has cut its banknotes in half, struck three zeros off them and watched them lose four-fifths of their value in a year. Eighty years of its economy and politics, from Sukarno&apos;s printing presses and Suharto&apos;s cronies to the 1998 collapse and the rupiah&apos;s new lows under Prabowo, told through its currency.</description>
+  </item>
+  <item>
+    <title>The Long Game: Warren Buffett, Event by Event</title>
+    <link>https://junweiheung.github.io/junweiheung/html/explainers/warren-buffett.html</link>
+    <guid isPermaLink="false">bottleneck-warren-buffett</guid>
+    <pubDate>Wed, 02 Dec 2026 01:00:00 GMT</pubDate>
+    <category>Investing</category>
+    <description>From a first stock bought at 11 to a $1 trillion conglomerate: the life of Warren Buffett told one dated event at a time, with what a dollar in Berkshire Hathaway became at each step.</description>
+  </item>
   <item>
     <title>What a Degree Pays: NUS, NTU and SMU</title>
     <link>https://junweiheung.github.io/junweiheung/html/explainers/degree-pay.html</link>
@@ -100,7 +148,7 @@
     <link>https://junweiheung.github.io/junweiheung/html/explainers/schacht.html</link>
     <guid isPermaLink="false">bottleneck-schacht</guid>
     <pubDate>Wed, 25 Nov 2026 01:00:00 GMT</pubDate>
-    <category>Germany, 1918–1939</category>
+    <category>Germany, 1914–1970</category>
     <description>In 1933 six million Germans were out of work. By 1939 unemployment had all but vanished and Hitler was parading a new army, built by a country short of gold, oil and rubber. Much of the financing was engineered by one central banker, Hjalmar Schacht. Here is how the tricks worked, what they hid, and what they cost.</description>
   </item>
   <item>
@@ -198,54 +246,6 @@
     <pubDate>Mon, 23 Nov 2026 01:00:00 GMT</pubDate>
     <category>Derivatives</category>
     <description>A derivative is a contract whose value comes from something else: a price, a rate, an index. Farmers and airlines use them to lock in costs; speculators use them to bet with borrowed size, or to bet that a price will fall. In 2002 Warren Buffett called them &quot;financial weapons of mass destruction.&quot; Here is what they are, why they are useful, and how the same tools helped blow up LTCM, AIG and the 2008 crisis.</description>
-  </item>
-  <item>
-    <title>Keeping a Coin Worth a Dollar: How Stablecoins Hold (and Lose) Their Peg</title>
-    <link>https://junweiheung.github.io/junweiheung/html/explainers/stablecoins.html</link>
-    <guid isPermaLink="false">bottleneck-stablecoins</guid>
-    <pubDate>Mon, 23 Nov 2026 01:00:00 GMT</pubDate>
-    <category>Crypto</category>
-    <description>A stablecoin promises to be worth one dollar. Some hold that promise with cash in a bank, some with crypto locked in a contract, and some with nothing but code and confidence. The last kind wiped out about $40 billion in three days. Here&apos;s what keeps a dollar a dollar, and what breaks it.</description>
-  </item>
-  <item>
-    <title>Lending to Governments: US Treasuries vs Singapore&apos;s Bonds</title>
-    <link>https://junweiheung.github.io/junweiheung/html/explainers/govt-bonds.html</link>
-    <guid isPermaLink="false">bottleneck-govt-bonds</guid>
-    <pubDate>Sun, 22 Nov 2026 01:00:00 GMT</pubDate>
-    <category>Government debt</category>
-    <description>A bond is a loan you make to a government. The US borrows to spend and now pays more interest than it spends on defence. Singapore borrows more, relative to its economy, yet almost none of it funds spending. Two countries, two very different reasons to issue debt.</description>
-  </item>
-  <item>
-    <title>One Seesaw, Two Fears: How the Fed Uses the Bond Market</title>
-    <link>https://junweiheung.github.io/junweiheung/html/explainers/bond-market.html</link>
-    <guid isPermaLink="false">bottleneck-bond-market</guid>
-    <pubDate>Sat, 21 Nov 2026 01:00:00 GMT</pubDate>
-    <category>Central banking</category>
-    <description>The Fed aims for 2% inflation. Afraid of a slump in 2020, it pushed bond prices up and yields down; afraid of inflation in 2022–23, it did the reverse. One price-yield seesaw explains both.</description>
-  </item>
-  <item>
-    <title>The Crystal Behind Your Scan and Your Screen: Who Controls the World&apos;s Iodine</title>
-    <link>https://junweiheung.github.io/junweiheung/html/explainers/iodine.html</link>
-    <guid isPermaLink="false">bottleneck-iodine</guid>
-    <pubDate>Sat, 21 Nov 2026 01:00:00 GMT</pubDate>
-    <category>Iodine</category>
-    <description>Iodine goes into CT-scan dye and the films inside LCD screens. About two-thirds of it comes from one Chilean desert, one company says it sells about 37% of the world&apos;s supply, and the price has more than tripled since 2017.</description>
-  </item>
-  <item>
-    <title>The Bank Behind the Currency Market: How CLS Keeps FX Trades From Going Wrong</title>
-    <link>https://junweiheung.github.io/junweiheung/html/explainers/cls.html</link>
-    <guid isPermaLink="false">bottleneck-cls</guid>
-    <pubDate>Fri, 20 Nov 2026 01:00:00 GMT</pubDate>
-    <category>FX settlement</category>
-    <description>More than US$14 trillion of currency trades come due every day, in two currencies across two clocks. One little-known New York bank, CLS, locks the two halves together for 18 currencies, Singapore&apos;s among them. Yet only about a third of the market settles that safely.</description>
-  </item>
-  <item>
-    <title>The Price Behind the Price: Who Sets the Number Oil Is Sold Against</title>
-    <link>https://junweiheung.github.io/junweiheung/html/explainers/oil-window.html</link>
-    <guid isPermaLink="false">bottleneck-oil-window</guid>
-    <pubDate>Fri, 20 Nov 2026 01:00:00 GMT</pubDate>
-    <category>Oil price benchmarks</category>
-    <description>Most of the world&apos;s exported crude oil is sold against a number that a news-and-data firm fixes once a day, from a thin slice of trades. One of those numbers, Dubai, has less and less Dubai in it. This month, Abu Dhabi moved its own crude onto it.</description>
   </item>
 </channel>
 </rss>

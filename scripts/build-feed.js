@@ -60,11 +60,10 @@ const isoDate = (d) => d + "T09:00:00+08:00";                    // date only in
 
 const json = {
   version: "https://jsonfeed.org/version/1.1",
-  title: "Bottleneck by Jun Wei",
+  title: "Bottleneck",
   home_page_url: SITE + "html/explainers.html",
   feed_url: SITE + "feed.json",
   description: "Explainers on the companies and industries the world can't do without.",
-  authors: [{ name: "Jun Wei Heung", url: SITE }],
   language: "en-SG",
   items: items.map((a) => ({
     id: a.id,
@@ -84,7 +83,7 @@ const rfc822 = (d) => new Date(isoDate(d)).toUTCString();
 const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>Bottleneck by Jun Wei</title>
+  <title>Bottleneck</title>
   <link>${SITE}html/explainers.html</link>
   <atom:link href="${SITE}feed.xml" rel="self" type="application/rss+xml"/>
   <description>Explainers on the companies and industries the world can't do without.</description>

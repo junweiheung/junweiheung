@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <style>
+    text{font-family:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+    .ln{stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 2.4s ease .3s forwards}
+    @keyframes draw{to{stroke-dashoffset:0}}
+    @media (prefers-reduced-motion:reduce){.ln{animation:none;stroke-dashoffset:0}}
+  </style>
+  <rect width="1600" height="900" fill="#0d0d0f"/>
+  <text x="120" y="118" fill="#fff" font-size="48" font-weight="700">Counting the zeros</text>
+  <text x="120" y="166" fill="#8d8a84" font-size="26">Indonesia's money and power, 1945–2026</text>
+
+  <!-- banknote cut in half -->
+  <g transform="translate(120,250)">
+    <rect x="0" y="0" width="200" height="110" rx="6" fill="#3a2a22" stroke="#c2412d" stroke-width="3"/>
+    <rect x="230" y="0" width="200" height="110" rx="6" fill="#2a2220" stroke="#5a2f2a" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="100" y="70" fill="#f0a15a" font-size="40" font-weight="800" text-anchor="middle">Rp1,0</text>
+    <text x="330" y="70" fill="#6a4a40" font-size="40" font-weight="800" text-anchor="middle">00</text>
+    <line x1="215" y1="-20" x2="215" y2="130" stroke="#e9e6df" stroke-width="3" stroke-dasharray="10 8"/>
+  </g>
+
+  <!-- axes -->
+  <g stroke="#24242a" stroke-width="2">
+    <line x1="560" y1="760" x2="1480" y2="760"/>
+    <line x1="560" y1="580" x2="1480" y2="580"/>
+    <line x1="560" y1="400" x2="1480" y2="400"/>
+  </g>
+  <g fill="#8d8a84" font-size="24" text-anchor="end">
+    <text x="540" y="768">100</text><text x="540" y="588">1,000</text><text x="540" y="408">10,000</text>
+  </g>
+  <!-- rupiah per dollar, log scale, 1967-2026 (simplified from World Bank yearly averages) -->
+  <path class="ln" fill="none" stroke="#e9e6df" stroke-width="6" stroke-linejoin="round"
+    d="M560,729 L590,675 L620,666 L650,659 L700,647 L800,647 L830,612 L900,604 L930,580 L990,555 L1020,541 L1100,521 L1130,500 L1150,400 L1165,420 L1200,407 L1250,404 L1300,395 L1340,374 L1400,374 L1440,365 L1480,353"/>
+  <circle cx="1150" cy="400" r="12" fill="#c2412d"/>
+  <circle cx="1480" cy="353" r="12" fill="#f0b23a"/>
+  <text x="1130" y="372" fill="#f08a7c" font-size="26" font-weight="700" text-anchor="end">1998</text>
+  <text x="1480" y="322" fill="#f0b85a" font-size="26" font-weight="700" text-anchor="end">2026 ≈18,400</text>
+  <text x="120" y="820" fill="#8d8a84" font-size="24">Rupiah per US dollar, log scale</text>
+</svg>

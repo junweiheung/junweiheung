@@ -28,10 +28,10 @@
       items: [['Settlement', 'cls'], ['Benchmarks', 'oil-window'], ['Insurance', 'pi-clubs']] },
     { id: 'crises', x: 1300, y: 80, w: 320, title: 'When it breaks',
       note: 'Bubbles, runs and currency crises, and what they left behind.',
-      items: [['Germany', 'schacht'], ['Japan', 'japan-bubble'], ['Asia', 'asian-crisis'], ['Greece', 'greece-crisis'], ['Bank runs', 'bank-run']] },
+      items: [['Germany', 'schacht'], ['Japan', 'japan-bubble'], ['Asia', 'asian-crisis'], ['Indonesia', 'indonesia-rupiah'], ['Greece', 'greece-crisis'], ['War economy', 'ukraine-war-economy'], ['Bank runs', 'bank-run'], ['The pound', 'george-soros']] },
     { id: 'companies', x: 1300, y: 470, w: 330, title: 'Companies',
       note: 'How companies raise money from markets, and hand it back.',
-      items: [['Raising', 'anthropic-ipo'], ['Returning', 'buybacks'], ['Comeback', 'amd'], ['Rivals', 'chip-share'], ['Collapse', 'enron']] },
+      items: [['Raising', 'anthropic-ipo'], ['Returning', 'buybacks'], ['Comeback', 'amd'], ['Rivals', 'chip-share'], ['Collapse', 'enron'], ['Compounder', 'warren-buffett']] },
     { id: 'chips', x: 1300, y: 900, w: 330, title: 'Chips and AI',
       note: 'The industry the money is pouring into right now.',
       items: [['Value chain', 'smile'], ['Compute', 'gpu-unlock'], ['Data centres', 'stargate'], ['Inference', 'inference'], ['Open vs closed', 'open-vs-closed'], ['The lab', 'anthropic-story']] },
@@ -40,7 +40,7 @@
       items: [['Glass cloth', 'glass-cloth'], ['Iodine', 'iodine']] },
     { id: 'beyond', x: 60, y: 920, w: 320, title: 'Beyond finance',
       note: 'Stories off the money map.',
-      items: [['Neurotech', 'implants'], ['AD 184–280', 'three-kingdoms'], ['210–180 BC', 'chu-han']] }
+      items: [['Neurotech', 'implants'], ['AD 184–280', 'three-kingdoms'], ['210–180 BC', 'chu-han'], ['Halal food', 'halal'], ['Taiwan', 'taiwan-seats']] }
   ];
   const ARROWS = [
     ['savers', 'hub', 'invest in'],

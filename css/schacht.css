@@ -13,21 +13,49 @@
 .seg button+button{border-left:1px solid var(--rule)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 
-/* ---------- Part 1: timeline ---------- */
-.sc-tl{list-style:none;margin:0;padding:0;font-family:var(--sans);position:relative}
-.sc-tl::before{content:"";position:absolute;left:118px;top:6px;bottom:6px;width:2px;background:var(--rule)}
-.sc-tl li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 30px;padding:8px 0;position:relative}
-.sc-tl li::before{content:"";position:absolute;left:113px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1px var(--c)}
-.tl-y{font-size:13px;font-weight:800;color:var(--ink);text-align:right;padding-top:2px}
-.tl-e{grid-column:2;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--c)}
-.sc-tl li p{grid-column:2;margin:0;font-size:14px;line-height:1.5;color:var(--ink2)}
-.sc-tl li .tl-y{grid-row:1/3}
-@media(max-width:560px){
-  .sc-tl::before{left:8px}
-  .sc-tl li{grid-template-columns:minmax(0,1fr);padding-left:28px;gap:2px}
-  .sc-tl li::before{left:3px}
-  .tl-y{text-align:left;grid-row:auto!important}
-  .tl-e,.sc-tl li p{grid-column:1}
+/* ---------- Part 1: the pinned timeline graphic ----------
+   Uses article.css's .scrolly / .sticky / .steps / .step / .chartbox, as on indonesia-rupiah. */
+.sc-scrolly{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px}
+.sc-box{padding:16px 16px 12px}
+.sc-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-family:var(--sans)}
+.sc-date{font-size:22px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.sc-who{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e0574a;border:1px solid #5a2620;border-radius:20px;padding:3px 10px}
+#scTrack{width:100%;height:auto;display:block;margin:10px 0 4px}
+#scTrack .fill{transition:width .5s ease}
+#scTrack .now{transition:cx .5s ease}
+.sc-vals{display:flex;gap:6px 16px;flex-wrap:wrap;font-family:var(--sans);font-size:13px;color:#b9b5ad;min-height:22px;align-items:baseline;margin:6px 0 2px}
+.sc-vals b{font-size:17px;font-variant-numeric:tabular-nums}
+.sc-vals .vu b{color:#f0a15a}
+.sc-vals .vr b{color:#8fd0a8}
+.sc-vals .vn{font-size:11.5px;color:#8d8a84}
+#scChart{width:100%;height:auto;max-height:calc(100vh - 290px);display:block}
+#scChart .clipr{transition:width .6s ease}
+#scChart .bar{transition:opacity .4s ease}
+.sc-key{font-family:var(--sans);font-size:11.5px;line-height:1.4;color:#8d8a84;margin-top:6px;min-height:2.8em}
+.sc-scrolly .step{min-height:64vh;padding:48px 0;box-sizing:border-box}
+.sc-scrolly .step .card{font-size:17px;line-height:1.6;width:100%;box-sizing:border-box}
+.sc-scrolly .step .card h3{font-family:var(--serif);font-size:24px;line-height:1.2;margin:2px 0 10px}
+.sc-scrolly .step .card p{margin:0 0 12px}
+.sc-scrolly .step .card p:last-child{margin-bottom:0}
+.sc-scrolly .step .card .lab{margin-bottom:4px}
+@media(max-width:900px){
+  .sc-scrolly{grid-template-columns:1fr;gap:0}
+  .sc-scrolly .sticky{z-index:7}
+  .sc-box{padding:10px 10px 8px}
+  .sc-date{font-size:15px}
+  .sc-who{font-size:10.5px;padding:2px 8px}
+  #scTrack{margin:6px 0 2px}
+  .sc-vals{font-size:11.5px;gap:2px 10px;min-height:18px}
+  .sc-vals b{font-size:14px}
+  .sc-vals b + .vn{display:none}
+  #scChart{max-height:25vh}
+  .sc-key{display:none}
+  .sc-scrolly .step{min-height:62vh;align-items:flex-end;padding:32px 0}
+  .sc-scrolly .step .card{padding:18px 16px;font-size:16px}
+  .sc-scrolly .step .card h3{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+  #scTrack .fill,#scTrack .now,#scChart .clipr,#scChart .bar{transition:none}
 }
 
 /* ---------- Part 2: balance of payments ---------- */
@@ -48,7 +76,7 @@
 .bp-why{font-family:var(--sans);font-size:14px;line-height:1.55;color:var(--ink2);margin:12px 0 0}
 @media(max-width:560px){.bp-r{grid-template-columns:minmax(0,1fr) 44px}.bp-b{grid-column:1/-1;grid-row:2}}
 
-/* ---------- Part 4: Mefo flow ---------- */
+/* ---------- Part 3: Mefo flow ---------- */
 .mf-tabs{margin-bottom:14px}
 .mf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;font-family:var(--sans)}
 .mf-n{border:1px solid var(--rule);background:#faf8f3;padding:10px;opacity:.4;transition:opacity .25s,border-color .25s,background .25s;min-width:0}
@@ -63,7 +91,7 @@
 .mf-why{font-family:var(--sans);font-size:14px;line-height:1.55;color:var(--ink2);margin:12px 0 0;min-height:3em}
 @media(max-width:640px){.mf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* ---------- Part 5: toolkit ---------- */
+/* ---------- Part 4: toolkit ---------- */
 .tk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-family:var(--sans);margin-bottom:14px}
 .tk-b{display:flex;gap:8px;align-items:flex-start;text-align:left;font-family:var(--sans);font-size:13px;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--rule);border-top:3px solid var(--rule);padding:10px;cursor:pointer;line-height:1.3}
 .tk-b span{flex:none;width:20px;height:20px;border-radius:50%;background:#f3efe6;color:var(--ink2);font-size:11px;display:flex;align-items:center;justify-content:center}
