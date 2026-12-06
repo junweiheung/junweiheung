@@ -1,8 +1,8 @@
 /* 臺灣選區誌: why a side won or lost, as given by a source for that contest. Every entry was read at its source.
-   Key: level/year/seat key (js/taiwan-seats-results.js), or seat/step id for the two full stories. pres/year/* = the whole country.
+   Key: level/year/seat key (js/taiwan-seats-results.js), or seat/step id for the two full stories. pres/year/* = the whole country; pres/year/<county> adds that county's own causes, shown before the national ones.
    facts: background that no source gives as a cause.   [text, [source ids]]
    why:   causes only.   [side, grade, who says so, on what basis, text, [source ids]]
-     side   W = the winning side, L = the losing side
+     side   W = the winning side, L = the losing side, X = another candidate (president only)
      grade  data = polls, surveys or vote data that test the cause
             view = the opinion of an analyst or the press
             self = what a candidate or party says about itself or a rival
@@ -21,12 +21,16 @@
     's-osu': ['Christopher A. Reed，Origins，2008年', 'https://origins.osu.edu/article/taiwans-2008-elections-new-direction-other-china'],
     's-rigger': ['Shelley Rigger，布魯金斯研究院，2024年2月', 'https://www.brookings.edu/articles/taiwans-2024-elections-everyones-a-winner-and-a-loser/'],
     's-apf': ['Yves Tiberghien、Chung-min Tsai，加拿大亞太基金會，2024年1月', 'https://asiapacific.ca/publication/taiwan-elections-2024-process-outcomes-implications-analysis'],
+    's-ltn-hc': ['自由時報，2024年1月14日', 'https://news.ltn.com.tw/news/politics/breakingnews/4552440'],
+    's-rep-24': ['報導者，〈35張圖表，帶你看2024大選關鍵結果〉，2024年1月15日', 'https://www.twreporter.org/a/2024-election-results-chart'],
+    's-rep-ind': ['報導者，〈深入部落現場，看原住民鐵票倉如何煉成〉，2023年8月20日', 'https://www.twreporter.org/a/indigenous-iron-vote-relationship'],
+    's-pts-km': ['公視新聞網，2023年10月6日', 'https://news.pts.org.tw/article/660684'],
     's-cfr': ['美國外交關係協會，2020年1月', 'https://www.cfr.org/blog/tsai-ing-wens-victory-few-initial-notes']
   });
   var TALK = '選後談話';
 
   window.TS_REASONS = {
-    // ---------- President: causes for the whole country, shown in every county ----------
+    // ---------- President: causes for the whole country, shown in every county under their own heading ----------
     'pres/2000/*': { why: [
       ['L', 'view', '學者Gang Lin', '赴臺觀選後的分析', '國民黨分裂，連戰與宋楚瑜分別參選；黑金問題也使選民不信任國民黨。', ['s-wilson']]] },
     'pres/2004/*': { why: [
@@ -49,6 +53,16 @@
       ['L', 'view', '學者Shelley Rigger', '選後評論，作者表示仍待民調釐清', '柯文哲的支持者求變且對民進黨疲乏，其中許多人原本可能投給侯友宜。', ['s-rigger']],
       ['L', 'view', '學者Yves Tiberghien、Chung-min Tsai', '選後評論', '國民黨未能爭取年輕與未決定的選民，也未能說服民眾黨支持者策略性投票。', ['s-apf']]] },
 
+    // County causes for 2024: only what a source says about that county
+    'pres/2024/新竹縣': { why: [
+      ['X', 'self', '民眾黨新竹縣黨部副主委、縣議員林碩彥', '選後受訪，個人分析', '柯文哲在新竹縣得票35.6%，原因是：他的個人魅力與新竹同鄉關係；黨籍公職與志工長期在竹北、新豐經營，這兩地柯文哲得票最高；竹北、竹東移入許多科技業年輕家庭，容易認同他的訴求。', ['s-ltn-hc']],
+      ['X', 'view', '自由時報引述未具名的地方人士', '選後評論', '新竹縣約七成人口住在傳統客家鄉鎮，柯文哲的個人魅力在這些地方難以轉為選票。', ['s-ltn-hc']]] },
+    'pres/2024/臺北市': { facts: [['賴清德與侯友宜在臺北市只差641票。', ['s-rep-24']]], why: [
+      ['X', 'view', '報導者記者簡毅慧、柯皓翔', '選後開票資料分析', '柯文哲曾任兩屆臺北市長，這次在臺北市得票率降至23.8%。報導認為他在藍綠夾殺下，沒有在任何一區領先。', ['s-rep-24']]] },
+    'pres/2024/花蓮縣': { why: [['W', 'view', '報導者記者嚴文廷，及淡江大學學者包正豪', '部落實地採訪；包正豪2015年的原住民投票研究', '原住民部落投票重人情與選民服務，多過政黨顏色；部落的基層民代多屬泛藍，國民黨長期在地經營。包正豪認為，族人支持國民黨是因為受到照顧，而不是出於政黨認同。此文寫於2024年選前，談的是部落的一般情形，沒有專門分析這次結果。', ['s-rep-ind']]] },
+    'pres/2024/臺東縣': { why: [['W', 'view', '報導者記者嚴文廷，及淡江大學學者包正豪', '部落實地採訪；包正豪2015年的原住民投票研究', '原住民部落投票重人情與選民服務，多過政黨顏色；部落的基層民代多屬泛藍，國民黨長期在地經營。包正豪認為，族人支持國民黨是因為受到照顧，而不是出於政黨認同。此文寫於2024年選前，談的是部落的一般情形，沒有專門分析這次結果。', ['s-rep-ind']]] },
+    'pres/2024/金門縣': { facts: [['選前公視在金門採訪，受訪居民多表示感受不到兩岸緊張，並期待金廈大橋帶來的經濟效益；侯友宜主張金廈大橋公投，柯文哲提出「金門和平試驗區」。這是選前的態度報導，沒有說明投票結果。', ['s-pts-km']]], why: [] },
+
     // ---------- Mayors and magistrates ----------
     'head/2001/臺北市': { why: [
       ['W', 'view', '社會學者瞿海源', '選後評論，引用多次市政滿意度民調', '約七成市民滿意馬英九的市政表現，使他從一開始就幾乎篤定當選。作者也提醒，滿意度不必然轉為選票。', ['p-tt-ma']],
@@ -65,12 +79,16 @@
       ['L', 'self', '落選人魏平政', TALK, '自己努力不夠。', ['r-yam-ch']],
       ['L', 'self', '落選人邱建富', TALK, '沒有政黨奧援。', ['r-yam-ch']]] },
     'head/2026/雲林縣': { facts: [
-      ['此結果仍有爭議。張嘉郡先自行宣布當選，後聲請驗票，並指出無效票逾8,000張。', ['r-pts-yl', 'r-udn-yl']]], why: [
+      ['此結果仍有爭議。張嘉郡先自行宣布當選，後聲請驗票，並指出無效票逾8,000張。', ['r-pts-yl', 'r-udn-yl']],
+      ['兩人差距173票，約為有效票的千分之0.48，低於可聲請重新計票的千分之3。張嘉郡已向法院聲請重新計票。', ['r-udn-yl2']],
+      ['中選會於12月4日依原計票結果公告劉建國當選。法院重新計票仍未完成，結果可能變動。', ['r-cna-cert']]], why: [
       ['W', 'view', '自由時報', '記者特稿', '總統賴清德擔任劉建國競選總部主委，五度到雲林輔選。', ['r-ltn-yl']],
       ['L', 'view', '自由時報', '記者特稿', '斗六市長選舉使藍營分裂，農會動員不如以往，支持者又以為穩贏。', ['r-ltn-yl']],
       ['L', 'view', '自由時報', '記者特稿', '民進黨未在虎尾、土庫提名鎮長，兩地同額競選，投票意願降低，藍營在票倉流失選票。', ['r-ltn-yl']]] },
     'head/2026/花蓮縣': { facts: [
-      ['此結果仍有爭議，落選一方已要求驗票。三名候選人都出自藍營。', ['r-udn-hl']]], why: [
+      ['此結果仍有爭議，落選一方已要求驗票。三名候選人都出自藍營。', ['r-udn-hl']],
+      ['張峻以357票之差落敗，聲請重新計票。花蓮地方法院12月4日開始清點近17萬張選票，依法應於20天內完成。', ['r-pts-hl2']],
+      ['中選會同日依原計票結果公告游淑貞當選；重新計票結果可能改變此結果。', ['r-cna-cert']]], why: [
       ['L', 'view', '聯合報、太報', '選後分析', '反對傅崐萁家族的力量未能整合，魏嘉賢分走張峻需要的選票。', ['r-udn-hl', 'r-ts-hl']],
       ['W', 'view', '聯合報、太報', '選後分析，說明為何贏得驚險', '傅家的支持未完全轉移給游淑貞，加上她本身的爭議，原本穩固的選情變得接近。', ['r-ts-hl', 'r-udn-hl']]] },
     'head/2026/嘉義市': { facts: [

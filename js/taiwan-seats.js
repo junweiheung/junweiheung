@@ -16,15 +16,17 @@
 
   // ---------- Words ----------
   var TITLE = '臺灣選區誌';
+  var SIDES = { W: '勝因', L: '敗因', X: '其他候選人' };
   var LEVELS = { ly: '立法委員', head: '縣市長', pres: '總統', council: '縣市議會', town: '鄉鎮市長' };
   var PARTY = { KMT: '國民黨', DPP: '民進黨', TPP: '民眾黨', PFP: '親民黨', NP: '新黨', TSU: '台聯', NPP: '時代力量', TSP: '台灣基進', NPSU: '無黨團結聯盟', IND: '無黨籍' };
   var T = {
-    hatch: '選區已重劃，無法對照', nov: '無此項選舉', prov: '初步開票結果，中選會預定2026年12月4日公告。', cec: '中央選舉委員會',
+    hatch: '選區已重劃，無法對照', nov: '無此項選舉', prov: '法院正在重新計票，結果可能變動。中選會已於2026年12月4日依原計票結果公告當選人。', cec: '中央選舉委員會',
     fact: '已查證', calc: '計算', note: '說明', plat: '競選政見', record: '政績與規劃', r09: '政績（2009年報導）', party: '所屬政黨的全國主張',
     why: '勝負原因', plan: '當選人的主張', planPres: '領先者的主張', nums: '票數變化',
     planNote: '以下是當選人向選民提出的主張或任內政績，不是當選原因的證據。',
     none: '本站尚未查得可靠資料說明勝負原因。', noneRead: '已查閱相關報導，沒有來源說明勝負原因。', alone: '只有一名候選人，沒有競爭對手。',
-    numsNote: '以下只說明選票如何移動，不說明選民為何這樣投票。', nation: '以下原因針對全國結果，不是只針對本縣市。'
+    numsNote: '以下只說明選票如何移動，不說明選民為何這樣投票。', nation: '這些說法解釋全國勝負，每個縣市都顯示同樣內容，不代表本縣市的選民也是如此。', local: '針對本縣市的說法', nationHead: '針對全國結果的說法',
+    noLocal: '沒有找到來源專門說明本縣市為何這樣投票。'
   };
   var GRADES = { data: '有數據支持', view: '分析者或媒體的看法', self: '候選人或政黨自己的說法' };
   var KINDS = { election: '選舉', by: '補選', recall: '罷免投票', boundary: '選區變更', court: '司法案件', recount: '驗票與訴訟', office: '職務異動', party: '政黨動態', event: '事件' };
@@ -129,8 +131,8 @@
   var gIn = root.append('g'), gMap = root.append('g'), gMesh = root.append('g'), gDet = root.append('g'), gTxt = root.append('g');
   var tf = d3.zoomIdentity;
   var zoom = d3.zoom().scaleExtent([0.2, 60])
-    .filter(function (e) { // plain wheel and one finger belong to the page
-      return e.type === 'wheel' ? e.ctrlKey || e.metaKey : e.touches ? e.touches.length > 1 : !e.button;
+    .filter(function (e) { // the wheel zooms the map; on touch screens one finger still scrolls the page and two fingers zoom
+      return e.type === 'wheel' ? true : e.touches ? e.touches.length > 1 : !e.button;
     }).on('zoom', function (e) {
     tf = e.transform; root.attr('transform', tf); pat.attr('patternTransform', 'rotate(45) scale(' + 1 / tf.k + ')'); texts();
   });
@@ -319,7 +321,9 @@
     var y = ys[i], y0 = ys[i - 1], a = result(level, y, r), b = y0 && result(level, y0, r), li = [], text = '', src = ['@cec'];
     var add = function (s) { li.push(s); }, pt = function (n) { return Math.abs(n).toFixed(1); };
     var out = function (alone) {
-      var e = REASONS[level + '/' + y.slice(0, 4) + '/' + r.key] || REASONS[level + '/' + y.slice(0, 4) + '/*'];
+      var own = REASONS[level + '/' + y.slice(0, 4) + '/' + r.key], all = REASONS[level + '/' + y.slice(0, 4) + '/*'], e = own || all;
+      if (level === 'pres' && (own || all)) // a county's own causes first, then the national ones, kept apart on screen
+        e = { facts: own && own.facts, why: (own && own.why || []).concat(all && all.why || []), local: own && own.why ? own.why.length : 0 };
       return { blocks: text ? [['fact', text, ['@cec']]] : [], nums: li.length ? [['calc', li, src]] : [], reason: e, alone: alone,
         plans: level === 'council' ? null : policies(level, y.slice(0, 4), [r.key], a.c[0]) };
     };
@@ -411,7 +415,7 @@
     var ys = years(level).filter(function (y) { return result(level, y, f.r); });
     var steps = ys.map(function (y, i) {
       var a = result(level, y, f.r);
-      return Object.assign(explain(level, f.r, ys, i), { id: y.replace('–', '-'), y: y, date: a.d || R[level][y].date || y, type: 'election', auto: a, provisional: y === '2026', title: headlineTitle(level, a) });
+      return Object.assign(explain(level, f.r, ys, i), { id: y.replace('–', '-'), y: y, date: a.d || R[level][y].date || y, type: 'election', auto: a, provisional: y === '2026' && level === 'head' && /^(雲林縣|花蓮縣)$/.test(f.r.name), title: headlineTitle(level, a) });
     });
     return { auto: true, title: f.r.name + (level === 'ly' || level === 'town' ? '' : '：' + { head: '縣市長', pres: '總統選舉', council: '議會' }[level]), steps: steps, region: f };
   }
@@ -502,10 +506,14 @@
   function whyHTML(st, s) { // causes a source gives for this contest, each with its grade; or a plain statement that there are none
     var e = s.reason, h = '<h4>' + T.why + '</h4>';
     if (!e || !e.why.length) return h + '<p class="none">' + (s.alone ? T.alone : e && e.facts ? T.noneRead : T.none) + '</p>';
-    if (state.level === 'pres') h += '<p class="lead">' + T.nation + '</p>';
-    return h + e.why.map(function (w) {
-      return '<div class="cause ' + w[1] + '"><span class="grade">' + GRADES[w[1]] + '</span><p><b>' + (w[0] === 'W' ? '勝因' : '敗因') + '：</b>' + w[4] + '</p><small>說法出自' + w[2] + '（' + w[3] + '）。' + srcs(st, s, w[5]) + '</small></div>';
-    }).join('');
+    var one = function (w) {
+      return '<div class="cause ' + w[1] + '"><span class="grade">' + GRADES[w[1]] + '</span><p><b>' + SIDES[w[0]] + '：</b>' + w[4] + '</p><small>說法出自' + w[2] + '（' + w[3] + '）。' + srcs(st, s, w[5]) + '</small></div>';
+    };
+    if (state.level !== 'pres') return h + e.why.map(one).join('');
+    var mine = e.why.slice(0, e.local), all = e.why.slice(e.local);
+    h += '<h5 class="whysub">' + T.local + '</h5>' + (mine.length ? mine.map(one).join('') : '<p class="none">' + T.noLocal + '</p>');
+    if (all.length) h += '<h5 class="whysub">' + T.nationHead + '</h5><p class="lead">' + T.nation + '</p>' + all.map(one).join('');
+    return h;
   }
 
   function panelHTML(st) {
@@ -553,7 +561,7 @@
   function hash() {
     return '#/' + state.level + '/' + state.year.replace('–', '-') + (state.seat ? '/' + state.seat + (state.step ? '/' + state.step : '') : '');
   }
-  function mine() { return !location.hash || location.hash.indexOf('#/') === 0; } // #s1 and the like belong to the notes under the map
+  function mine() { return !location.hash || location.hash.indexOf('#/') === 0; } // other hashes are not map links
   function read() {
     var a = mine() ? location.hash.split('/').slice(1) : [];
     state.level = LEVELS[a[0]] ? a[0] : 'ly';
@@ -601,7 +609,7 @@
     if (hatched || (lv === 'ly' && empty)) h += li('', T.hatch, 'hatch');
     else if (empty) h += li(NONE, T.nov);
     h += '</ul><p class="long">' + (lv === 'council' ? '淺色：沒有政黨過半' : '淺色：差距小於5個百分點') + '</p>';
-    if (state.year === '2026') h += '<p class="prov">' + T.prov + '</p>';
+    if (state.year === '2026') h += '<p class="long">' + (lv === 'town' ? '鄉鎮市長由各縣選舉委員會公告，本頁未逐一核對。' : link('https://www.cna.com.tw/news/aipl/202612040238.aspx', '中選會已於2026年12月4日審定公告當選人') + '。' + (lv === 'head' ? '<span class="prov">雲林、花蓮縣長選舉正由法院重新計票。</span>' : '')) + '</p>';
     if (years(lv).indexOf(state.year) > 0) h += '<label><input type="checkbox" id="flip"' + (state.flip ? ' checked' : '') + '>' + '標示政黨輪替的選區' + (state.flip ? '：' + flips : '') + '</label>';
     h += '<select id="find" aria-label="尋找選區"><option value="">尋找選區</option>' + fs.slice().sort(function (a, b) { return a.r.name.localeCompare(b.r.name, 'zh-Hant', { numeric: true }); })
       .map(function (f) { return '<option value="' + f.r.id + '">' + esc(f.r.name) + '</option>'; }).join('') + '</select>';
@@ -686,33 +694,6 @@
     if (innerWidth === wide) return; wide = innerWidth; clearTimeout(rz); rz = setTimeout(function () { render(true); }, 180);
   });
 
-  // ---------- The notes under the map: how many contests have a sourced reason ----------
-  function tally() { // each contest counts once, at the best grade it has; redrawn seats are left out because no result is shown
-    var out = {};
-    var count = function (level, e, alone) {
-      var o = out[level] = out[level] || { n: 0, data: 0, view: 0, self: 0, alone: 0, none: 0 }, gs = e ? e.why.map(function (w) { return w[1]; }) : [];
-      o.n++; o[['data', 'view', 'self'].find(function (g) { return gs.indexOf(g) >= 0; }) || (alone ? 'alone' : 'none')]++;
-    };
-    Object.keys(LEVELS).forEach(function (level) {
-      if (level === 'pres') { years(level).forEach(function (y) { count(level, REASONS['pres/' + y + '/*']); }); return; }
-      var seen = {};
-      years(level).forEach(function (y) { shapes(level, y).forEach(function (f) {
-        var id = f.r.id;
-        if (seen[id] || storyFor(level, id)) return; seen[id] = 1;
-        var ys = years(level).filter(function (q) { return result(level, q, f.r) && shapes(level, q).some(function (x) { return x.r.key === f.r.key; }); });
-        ys.forEach(function (q, i) { var x = explain(level, f.r, ys, i); if (!x.skip) count(level, x.reason, x.alone); });
-      }); });
-      Object.keys(STORIES).forEach(function (k) { if (k.split('/')[0] === level) STORIES[k].steps.forEach(function (s) { if (voteOf(STORIES[k], s)) count(level, s.reason); }); });
-    });
-    return out;
-  }
-  function counts() {
-    var o = tally(), tot = { n: 0, data: 0, view: 0, self: 0, alone: 0, none: 0 }, cols = ['n', 'data', 'view', 'self', 'alone', 'none'];
-    var tr = function (a, b) { return '<tr><td>' + a + '</td>' + cols.map(function (c) { return '<td>' + num(b[c]) + '</td>'; }).join('') + '</tr>'; };
-    var h = Object.keys(LEVELS).map(function (k) { cols.forEach(function (c) { tot[c] += o[k][c]; }); return tr(LEVELS[k], o[k]); }).join('');
-    $('counts').innerHTML = '<table><thead><tr><th>選舉</th><th>場次</th><th>有數據</th><th>分析或媒體</th><th>當事人</th><th>僅一人參選</th><th>無說明</th></tr></thead><tbody>' + h + tr('<b>合計</b>', tot) + '</tbody></table><p class="disc">每場只計入最高一級。總統選舉以全國一場計算。選區重劃而不顯示結果的場次不計。</p>';
-  }
-
-  read(); render(true); counts();
+  read(); render(true);
   if (state.seat) $('ts').scrollIntoView(); // a shared link opens on the story
 })();

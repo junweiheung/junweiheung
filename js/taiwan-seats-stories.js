@@ -79,6 +79,9 @@ window.TS_SOURCES = {
   'r-pts-yl': ['公視新聞網，雲林縣，2026年11月', 'https://news.pts.org.tw/article/837820'],
   'r-udn-yl': ['聯合新聞網，雲林縣，2026年11月', 'https://udn.com/news/story/124652/9908179'],
   'r-udn-hl': ['聯合新聞網，花蓮縣，2026年11月', 'https://udn.com/news/story/124652/9908450'],
+  'r-pts-hl2': ['公視新聞網，花蓮縣長選舉驗票，2026年12月4日', 'https://news.pts.org.tw/article/838595'],
+  'r-udn-yl2': ['聯合新聞網，雲林縣長選舉驗票，2026年12月2日', 'https://udn.com/news/story/124652/9915186'],
+  'r-cna-cert': ['中央社，中選會公告當選名單，2026年12月4日', 'https://www.cna.com.tw/news/aipl/202612040238.aspx'],
   'r-ts-hl': ['太報，花蓮縣，2026年11月', 'https://www.taisounds.com/news/content/73/312686'],
   'r-yh-cy': ['Yahoo新聞，嘉義市，2026年11月', 'https://tw.news.yahoo.com/%E5%BE%9E%E8%AD%B0%E5%93%A1%E5%8A%A9%E7%90%86%E5%88%B0%E5%B8%82%E9%95%B7-%E7%8E%8B%E7%BE%8E%E6%83%A0%E6%8B%BF%E4%B8%8B%E5%98%89%E7%BE%A9%E5%B8%82-121000209.html'],
   'r-kml': ['噶瑪蘭新聞網，宜蘭縣，2026年', 'https://www.kamalan-news.com/political/56/19641'],
@@ -282,7 +285,7 @@ window.TS_STORIES = {
       { id: 'primary-2026', date: '2026-01-13', type: 'party', scene: { outline: true },
         title: '0.6個百分點定初選', blocks: [
           ['fact', '陳其邁不得再連任。賴瑞隆在民進黨初選民調平均獲55.9995%，險勝邱議瑩的55.3807%。', ['focus-2026', 'pts-primary']]] },
-      { id: 'election-2026', date: '2026-11-28', type: 'election', vote: '2026', provisional: true, scene: { vote: '2026' },
+      { id: 'election-2026', date: '2026-11-28', type: 'election', vote: '2026', scene: { vote: '2026' },
         title: '民進黨守住高雄', blocks: [
           ['fact', '賴瑞隆擊敗二度參選的柯志恩。', ['@vote', 'focus-2026']],
           ['fact', '賴瑞隆主張延續陳其邁的政策：亞洲新灣區、半導體廊帶與捷運擴建。他2016年起任立委，此前曾任市府局長。', ['focus-lai']]], nums: [

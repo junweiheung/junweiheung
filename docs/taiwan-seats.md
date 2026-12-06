@@ -25,7 +25,7 @@ The first version, with its English text, is in `drafts/taiwan-seats-original/` 
 "level/year/seat": { facts: [[text, [source]]], why: [[side, grade, who, basis, text, [source]]] }
 ```
 
-`pres/<year>/*` applies to the whole country. `side` is `W` (why the winner won) or `L` (why the loser lost).
+`pres/<year>/*` applies to the whole country. `pres/<year>/<county>` holds what a source says about that county; the panel shows it first, under its own heading, then the national causes. If a county has none, the panel says so. `side` is `W` (why the winner won), `L` (why the loser lost) or `X` (another candidate, president only).
 
 | Grade | Shown as | Use when |
 |---|---|---|
@@ -37,13 +37,12 @@ The first version, with its English text, is in `drafts/taiwan-seats-original/` 
 - Vote arithmetic and policies are not causes. They have their own sections.
 - If no source explains a result, add nothing. The page then says so.
 
-The counts table on the page updates itself. The counts in `js/articles.js` do not.
-
 ## Known gaps
 
+- Presidential county causes exist only for 2024, in Hsinchu County, Taipei, Hualien and Taitung (Kinmen has background only). Hualien and Taitung rest on a 2023 article about indigenous villages in general.
 - Most legislative and township results have no researched cause. Councils have none.
 - Platforms are missing for some early mayors, and for township heads before 2022.
-- 2026 results are provisional until the official announcement, due on 4 December 2026. Recounts were requested in Yunlin and Hualien. Rebuild afterwards, then remove the notices in the page and scripts.
+- 2026: the Commission certified mayors, magistrates and councillors on 4 December 2026 (rebuilt 6 December, numbers unchanged). Court recounts are under way for the Yunlin and Hualien magistrates; the page flags those two. When the courts finish, rebuild, update their facts in `js/taiwan-seats-reasons.js`, and remove the two-county check in `autoStory` and the recount line in the key box (`js/taiwan-seats.js`). Township heads are certified by county commissions and have not been checked.
 - Indigenous and party-list legislators are not covered.
 - Three Kaohsiung steps (1994, 2006 and the 2007 recount) rest partly on Wikipedia.
 - Boundaries date from 2021. An older legislative seat that shares under 90% of its electors with today's is hatched.

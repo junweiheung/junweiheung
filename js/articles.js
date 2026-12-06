@@ -943,7 +943,7 @@ window.BOTTLENECK = {
       kicker: "Explainer",
       topic: "Investing",
       category: "Economic history",
-      date: "2026-12-02",
+      date: "2026-12-04",
       readMins: 22,
       dek: "From a first stock bought at 11 to a $1 trillion conglomerate: the life of Warren Buffett told one dated event at a time, with what a dollar in Berkshire Hathaway became at each step.",
       summary: "A scrollytelling timeline of Warren Buffett's life and career, from Omaha in 1930 to his death in December 2026, tracking $1 in Berkshire against the S&P 500 and the eleven habits behind the record",

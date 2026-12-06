@@ -1,14 +1,4 @@
 /* 臺灣選區誌 (html/explainers/taiwan-seats.html): the seat map and its story panel. Everything the map uses is inside #ts. */
-.ts-head{padding-top:34px}
-.ts-head h1{max-width:none;font-size:clamp(34px,4.4vw,56px);margin:12px 0 10px}
-.ts-head .dek{max-width:44em;font-size:clamp(17px,1.5vw,20px);margin-bottom:26px}
-.ts-notes h2{margin-top:52px}
-.ts-notes .grades{list-style:none;font-family:var(--sans);font-size:15px;line-height:1.6;border-top:1px solid var(--rule);margin:20px 0}
-.ts-notes .grades li{padding:12px 0;border-bottom:1px solid var(--rule)}
-.ts-notes table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:14px;margin:20px 0;font-variant-numeric:tabular-nums}
-.ts-notes th,.ts-notes td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--rule);vertical-align:bottom}
-.ts-notes th:first-child,.ts-notes td:first-child{text-align:left}
-.ts-notes .tblwrap{overflow-x:auto}
 .grade,#ts .grade{display:inline-block;font:600 12px/1.3 var(--sans);padding:3px 8px;border:1px solid var(--ink);color:var(--ink);white-space:nowrap}
 .data .grade,#ts .data .grade{background:var(--ink);color:#fff}
 .self .grade,#ts .self .grade{border-style:dashed;border-color:#69665f;color:#3d3d3d}
@@ -17,6 +7,8 @@
   --kmt:#2b59b0;--dpp:#4da673;--oth:#c7701c;--ind:#8d8980;
   --serif:"Source Serif 4",Georgia,"Songti TC","Noto Serif TC",serif;--sans:"Inter",-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
   --bar:48px;--panel:min(500px,44vw)}
+/* The page is the map alone: the title is for screen readers and search */
+.ts-h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #ts *{box-sizing:border-box;margin:0;padding:0}
 #ts{background:var(--paper);color:var(--ink);border-top:1px solid var(--ink);scroll-margin-top:57px;font-family:var(--sans);-webkit-font-smoothing:antialiased}
 #ts button,#ts select{font:inherit;color:inherit}
@@ -31,7 +23,7 @@
 #ts .levels button[aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
 
 /* Map */
-#ts #app{position:relative;height:calc(100vh - 58px - var(--bar));height:calc(100svh - 58px - var(--bar));min-height:480px}
+#ts #app{position:relative;height:calc(100vh - 60px - var(--bar));height:calc(100svh - 60px - var(--bar));min-height:480px}
 #ts .mapwrap{position:absolute;inset:0;background:var(--sea);overflow:hidden}
 #ts #map{width:100%;height:100%;display:block;touch-action:pan-x pan-y;cursor:grab}
 #ts #map path{vector-effect:non-scaling-stroke}
@@ -122,6 +114,8 @@
 #ts .lead,#ts .none{font-size:13.5px;line-height:1.55;color:var(--muted);margin-top:4px}
 #ts .none{font-size:15px;color:var(--ink2)}
 #ts .cause{margin-top:16px}
+#ts .whysub{font-size:13px;font-weight:700;margin:20px 0 2px;padding-top:12px;border-top:1px solid var(--rule)}
+#ts .whysub:first-of-type{border-top:0;padding-top:0;margin-top:10px}
 #ts .cause p{font:400 17px/1.6 var(--serif);margin-top:6px}
 #ts .cause p b,#ts .blk li b{font-weight:600}
 #ts .cause small{display:block;font-size:12px;line-height:1.55;color:var(--muted);margin-top:3px}
