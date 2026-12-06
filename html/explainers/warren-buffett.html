@@ -386,6 +386,20 @@
     <figcaption>Compounded from the annual figures in Berkshire's 2025 annual report. 1965–1969 is five years and 2020–2025 six; 1965 and 1966 run to September. The table uses rounded annual figures, so the decade averages may differ slightly from figures compounded from exact prices.</figcaption>
   </figure>
 
+  <p class="t">The same patience shows up holding by holding. Plot his best-known deals by how long he held each one and what every dollar put in turned into, and the shape of his record appears. The chart splits into four corners: quick wins and <b>forever winners</b> up top, quick mistakes and the ones he <b>held and regretted</b> below the break-even line. Almost everything that made real money he held for <b>decades</b>, and the biggest winners were often <b>not</b> the biggest cheques he wrote.</p>
+
+  <figure class="fig rv" id="holdFig">
+    <div class="ft">Buffett's best and worst bets</div>
+    <div class="fs">31 famous deals, 1962 to 2026 &middot; years he held it &times; what each $1 became; each bubble sized by what the stake originally cost</div>
+    <div class="hold-stage" id="holdStage">
+      <svg id="holdSvg" role="img" aria-label="A bubble chart of 31 Buffett deals from 1962 to 2026. The horizontal axis is years held, from three months to sixty years on a log scale; the vertical axis is what each dollar put in became, on a log scale crossing the one-dollar break-even line. Four quadrants are labelled quick wins, forever winners, quick mistakes and held and regretted. Berkshire itself and See's Candies sit high on the right as forever winners; Dexter Shoe and the textile mill fall to the floor as losses; TSMC sits at the far left as a three-month exit."></svg>
+      <div class="hold-tip" id="holdTip" hidden></div>
+    </div>
+    <div class="hold-legend" id="holdLegend" aria-label="Sectors: select one to highlight it"></div>
+    <p class="hold-note">Bubble colour = sector; area = original cost. Deals below the $1 line lost money and are drawn faded. A dashed outline means the deal ran off the chart and is pinned to its edge. Select a sector to highlight it.</p>
+    <figcaption>Hover or tap a bubble for the detail. See's Candies cost just $25m yet turned every dollar into about $54, while the much larger Kraft Heinz and Precision Castparts lost money: size of cheque and size of payoff are only loosely related. The one thing the winners share is time on the x-axis. Sources: Berkshire Hathaway letters and filings, Fortune, CNBC, Reuters and Bloomberg. Coca-Cola, American Express and Moody's are at end-2024 values; Berkshire and the S&amp;P 500 run 1965 to 2024, per share.</figcaption>
+  </figure>
+
   <p class="t">He was unusually open about his errors. He listed the Berkshire purchase itself, National Indemnity bought for the wrong vehicle, a second textile mill in 1975, and Dexter Shoe, bought in 1993 with Berkshire shares later worth billions for a business whose value went to zero. His successor's first letter carries on the habit, admitting that the Kraft Heinz investment had disappointed.</p>
   <p class="pull">"Forget what you know about buying fair businesses at wonderful prices; instead, buy wonderful businesses at fair prices."<small>Buffett, quoting Munger's advice, 2014</small></p>
   <p class="t">The index did not stand still either. A dollar in the S&amp;P 500 at the end of 1964 grew more than 450 times by 2025, and since 2010 a cheap index fund has more or less matched Berkshire. Buffett long told ordinary investors to buy just such a fund, and asked the trustee of the money he left his wife to put 90% of it in one. Read alongside <a href="index-weights.html">how index weights work</a> and <a href="valuation.html">how to value a stock</a>, the timeline is less a recipe than a record of what patience did for one very unusual investor.</p>
@@ -445,6 +459,7 @@
 
 <script src="../../js/menu.js"></script>
 <script src="../../js/warren-buffett-data.js"></script>
+<script src="../../js/warren-buffett-bubbles.js"></script>
 <script src="../../js/warren-buffett.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* 臺灣選區誌 (Taiwan, seat by seat). One map element serves both the national view and the two full stories.
+/* 臺灣選區誌 (Taiwan, seat by seat). One map element serves both the national view and the three full stories.
    Share links: #/<level>/<year>[/<seat>[/<event>]]   e.g. #/ly/2024/taichung-city-2/recall-2021 */
 (function () {
   'use strict';
@@ -26,14 +26,16 @@
     planNote: '以下是當選人向選民提出的主張或任內政績，不是當選原因的證據。',
     none: '本站尚未查得可靠資料說明勝負原因。', noneRead: '已查閱相關報導，沒有來源說明勝負原因。', alone: '只有一名候選人，沒有競爭對手。',
     numsNote: '以下只說明選票如何移動，不說明選民為何這樣投票。', nation: '這些說法解釋全國勝負，每個縣市都顯示同樣內容，不代表本縣市的選民也是如此。', local: '針對本縣市的說法', nationHead: '針對全國結果的說法',
-    noLocal: '沒有找到來源專門說明本縣市為何這樣投票。'
+    noLocal: '沒有找到來源專門說明本縣市為何這樣投票。',
+    noImpact: '沒有找到來源評估此事對雙方支持度的影響。', impactNote: '以下是來源對此事影響的評估。民調只顯示當時的支持度，不能單獨證明變化是此事造成的。'
   };
   var GRADES = { data: '有數據支持', view: '分析者或媒體的看法', self: '候選人或政黨自己的說法' };
-  var KINDS = { election: '選舉', by: '補選', recall: '罷免投票', boundary: '選區變更', court: '司法案件', recount: '驗票與訴訟', office: '職務異動', party: '政黨動態', event: '事件' };
+  var KINDS = { election: '選舉', by: '補選', recall: '罷免投票', boundary: '選區變更', court: '司法案件', recount: '驗票與訴訟', office: '職務異動', party: '政黨動態', event: '事件', china: '中國因素', policy: '市政', poll: '民調', debate: '辯論' };
+  var DIRS = { up: ['▲', '有利'], down: ['▼', '不利'], mixed: ['◆', '有利有弊'], unclear: ['?', '影響不明'] };
   function pname(p) { return PARTY[p] || p.replace('OTH:', ''); }
   function num(n) { return Number(n).toLocaleString('en-GB'); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function day(d) { var a = d.split('-'); return a.length < 3 ? d + '年' : a[0] + '年' + +a[1] + '月' + +a[2] + '日'; }
+  function day(d) { var a = d.split('-'); return a.length < 2 ? d + '年' : a.length < 3 ? a[0] + '年' + +a[1] + '月' : a[0] + '年' + +a[1] + '月' + +a[2] + '日'; }
   function cecLink(s) {
     var a = s.split('/');
     return 'https://db.cec.gov.tw/ElecTable/Election/ElecTickets?dataType=tickets&typeId=' + a[0] + '&subjectId=' + a[1] + '&legisId=' + a[2] + '&themeId=' + a[3] + '&dataLevel=' + a[4] + '&prvCode=00&cityCode=000&areaCode=00&deptCode=000&liCode=0000';
@@ -241,6 +243,7 @@
     });
     if (rec || (v && v.agree != null)) msg.push('橘色：同意票較多。灰色：不同意票較多。'); else if (v) msg.push('顏色代表各區領先者。');
     if (s.flat) msg.push('官方資料庫未收錄各區結果，故全選區以單一顏色顯示。');
+    if (s.towns && s.label) msg.push(s.label);
     if (s.part) msg.push('斜線：大里區僅兩個里屬於本選區。');
     if (then && inSeat.size < 20 && (v || s.outline === 'old')) msg.push('斜線：當時的高雄縣，另有縣長。');
     texts();
@@ -423,7 +426,7 @@
     if (redrawn(level, a)) return T.hatch;
     return level === 'council' ? pname(lead(level, a).p) + '為最大黨' : a.c[0][0] + (level === 'pres' ? '在此領先' : '當選');
   }
-  // The two full stories keep their reasons and the winner's policies in the same files as every other seat
+  // The full stories keep their reasons and the winner's policies in the same files as every other seat
   Object.keys(STORIES).forEach(function (id) {
     var st = STORIES[id], level = id.split('/')[0], ly = level === 'ly';
     st.steps.forEach(function (s) {
@@ -431,7 +434,7 @@
       s.reason = REASONS[st.seat + '/' + s.id] || { why: [] };
       if (s.type !== 'election') return;
       var y = s.date.slice(0, 4), term = { '2002': '2001', '2006': '2005', '2010': '2009' }[y] || y;
-      s.plans = policies(level, ly ? y : term, ly ? ['66000-2'] : s.date < '2010' ? ['高雄市#'] : ['高雄市'], voteOf(st, s).c[0]);
+      s.plans = policies(level, ly ? y : term, ly ? ['66000-2'] : st.seat === 'kaohsiung-mayor' && s.date < '2010' ? ['高雄市#'] : [st.county], voteOf(st, s).c[0]);
     });
   });
   function voteOf(st, step) { // the votes behind a step, in one form
@@ -516,6 +519,36 @@
     return h;
   }
 
+  // What sources say an event did to each side, graded like the causes. No source, no claim.
+  function impactHTML(st, s) {
+    var h = '<h4>對雙方的影響</h4>';
+    if (!s.impact || !s.impact.length) return h + '<p class="none">' + T.noImpact + '</p>';
+    return h + '<p class="lead">' + T.impactNote + '</p>' + s.impact.map(function (m) { // [who, party, direction, grade, who says, basis, text, sources]
+      var d = DIRS[m[2]];
+      return '<div class="cause impact ' + m[3] + '"><span class="grade">' + GRADES[m[3]] + '</span><p><b class="dir ' + m[2] + '" style="--c:' + colour(m[1]) + '"><i aria-hidden="true">' + d[0] + '</i>對' + esc(m[0]) + d[1] + '：</b>' + m[6] + '</p><small>說法出自' + m[4] + '（' + m[5] + '）。' + srcs(st, s, m[7]) + '</small></div>';
+    }).join('');
+  }
+  // Each 2026 poll as 蔣萬安's lead over 沈伯洋, against the result. Pollsters differ, so only TVBS's own series is joined up.
+  function pollsHTML(st) {
+    var W = 360, H = 190, L = 34, R = 40, T0 = 12, B = 26, ps = st.polls, ev = st.steps.filter(function (s) { return s.date >= '2026-05' && s.date < '2026-11-28' && /party|china|debate/.test(s.type); });
+    var t = function (d) { return +new Date(d.length < 8 ? d + '-15' : d); }, x0 = t('2026-05-01'), x1 = t('2026-11-30');
+    var X = function (d) { return L + (W - L - R) * (t(d) - x0) / (x1 - x0); }, Y = function (g) { return T0 + (H - T0 - B) * (30 - g) / 50; };
+    var res = voteOf(st, st.steps[st.steps.length - 1]), real = res.c[0][3] - res.c[1][3], g = '';
+    [-20, -10, 0, 10, 20, 30].forEach(function (v) { g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" class="' + (v ? 'gl' : 'zero') + '"/><text x="' + (L - 5) + '" y="' + (Y(v) + 3.5) + '" text-anchor="end">' + (v > 0 ? '+' : '') + v + '</text>'; });
+    ['2026-05-01', '2026-07-01', '2026-09-01', '2026-11-01'].forEach(function (d) { g += '<text x="' + X(d) + '" y="' + (H - 8) + '" text-anchor="middle">' + +d.slice(5, 7) + '月</text>'; });
+    ev.forEach(function (s) { g += '<line class="ev" x1="' + X(s.date) + '" x2="' + X(s.date) + '" y1="' + T0 + '" y2="' + (H - B) + '"><title>' + esc(day(s.date) + ' ' + s.title) + '</title></line>'; });
+    var tv = ps.filter(function (p) { return p[0] === 'TVBS'; }).map(function (p) { return X(p[1]).toFixed(1) + ',' + Y(p[2] - p[3]).toFixed(1); });
+    g += '<polyline class="tvbs" points="' + tv.join(' ') + '"/><text class="tvl" x="' + (X('2026-05-26') + 4) + '" y="' + (Y(28) + 15) + '">TVBS</text>';
+    ps.forEach(function (p) { var d = p[2] - p[3]; g += '<circle cx="' + X(p[1]).toFixed(1) + '" cy="' + Y(d).toFixed(1) + '" r="' + (p[0] === 'TVBS' ? 4 : 3.2) + '" fill="' + (d > 0 ? COL.KMT : COL.DPP) + '"><title>' + esc(p[0] + '，' + day(p[1]) + '：蔣萬安' + p[2] + '%、沈伯洋' + p[3] + '%') + '</title></circle>'; });
+    var rx = X('2026-11-28'), ry = Y(real);
+    g += '<path class="res" d="M' + rx + ' ' + (ry - 6) + 'l6 6-6 6-6-6z"><title>' + esc('實際結果：蔣萬安領先' + real.toFixed(2) + '個百分點') + '</title></path><text class="resl" x="' + (rx + 9) + '" y="' + (ry - 2) + '">結果</text><text class="resl" x="' + (rx + 9) + '" y="' + (ry + 10) + '">+' + real.toFixed(1) + '</text>';
+    g += '<text class="side" x="' + (W - R) + '" y="' + (T0 + 9) + '" text-anchor="end">↑ 蔣萬安領先</text><text class="side" x="' + (L + 4) + '" y="' + (H - B - 5) + '">↓ 沈伯洋領先</text>';
+    var rows = ps.map(function (p) { return '<tr><td>' + day(p[1]) + '</td><td>' + esc(p[0]) + '</td><td class="n">' + p[2] + '</td><td class="n">' + p[3] + '</td><td>' + link(SRC[p[4]][1], SRC[p[4]][0]) + '</td></tr>'; }).join('');
+    return '<h3 class="sec">2026年選前民調：蔣萬安領先幾個百分點</h3><svg class="polls" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + ps.length + '份民調，蔣萬安領先幅度從+28到−17不等；實際結果蔣萬安領先' + real.toFixed(1) + '個百分點">' + g + '</svg>'
+      + '<p class="hint">每點是一份民調（游標移上可看機構與數字），藍色為蔣萬安領先，綠色為沈伯洋領先；只有同一家TVBS的四次調查連成線，因為各家方法不同，不宜互相連接。灰色直線是下方提到的事件，菱形是實際結果。</p>'
+      + '<details class="nums"><summary>民調明細（' + ps.length + '份）</summary><div class="tblwrap" tabindex="0"><table><thead><tr><th>調查結束</th><th>機構</th><th class="n">蔣萬安</th><th class="n">沈伯洋</th><th>來源</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="lead">各家數字取自維基百科整理的民調表，部分已對照原報導。</p></details>';
+  }
+
   function panelHTML(st) {
     var h = '<div class="ptop"><button type="button" data-act="back">← 臺灣地圖</button><button type="button" data-act="copy">複製連結</button></div>';
     h += '<div class="intro"><h2>' + esc(st.title) + '</h2>' + (st.dek ? '<p class="dek">' + st.dek + '</p>' : !st.steps.length ? '<p class="warn">此處無此項選舉。六都的區長為官派，僅六個山地原住民區長由民選產生。</p>'
@@ -534,12 +567,14 @@
       });
       h += '<h3 class="sec">歷次投票勝負差距（百分點）</h3><div class="strip">' + bars + '</div><div class="striplab" aria-hidden="true">' + labs + '</div>' + (st.auto ? '' : '<p class="hint">罷免投票顯示同意與不同意的差距。虛線代表選區範圍變更，前後不宜直接比較。</p>');
     }
+    if (st.polls) h += pollsHTML(st);
     h += '</div>';
     st.steps.forEach(function (s, i) {
       var b = blk(st, s);
       h += '<article class="step" data-i="' + i + '" id="ev-' + s.id + '"><div class="when"><b>' + day(s.date) + '</b> · ' + KINDS[s.type] + (s.national ? ' · 同時影響其他選區' : '') + '</div><h3>' + esc(s.title) + '</h3>' + resultHTML(st, s);
       h += s.blocks.map(b).join('') + (s.reason && s.reason.facts || []).map(function (f) { return b(['fact', f[0], f[1]]); }).join('');
       if (voteOf(st, s) && !s.skip) h += whyHTML(st, s);
+      if (st.impact && !voteOf(st, s)) h += impactHTML(st, s);
       if (s.plans) h += '<h4>' + (state.level === 'pres' ? T.planPres : T.plan) + '</h4><p class="lead">' + T.planNote + '</p>' + s.plans.map(b).join('');
       if (s.nums && s.nums.length) h += '<details class="nums"><summary>' + T.nums + '</summary><p class="lead">' + T.numsNote + '</p>' + s.nums.map(b).join('') + '</details>';
       h += '</article>';

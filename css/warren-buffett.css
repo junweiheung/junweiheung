@@ -52,6 +52,32 @@
 #decSvg .bar{opacity:0;transition:opacity .6s ease}
 .fig.in-view #decSvg .bar{opacity:1}
 
+/* ---------- Holding-period bubble chart: same layout as the degree-pay map ---------- */
+/* aligned with the text column on the left, widening to the right on large screens */
+@media (min-width:1101px){.art>#holdFig{grid-column:2/4}}
+.hold-stage{position:relative}
+#holdSvg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--sans)}
+#holdSvg .b{cursor:pointer}
+#holdSvg .b circle{transition:opacity .25s,stroke-width .2s}
+#holdSvg .b:focus{outline:none}
+#holdSvg .b:focus-visible circle.dot{stroke:#111;stroke-width:2.5}
+#holdSvg .dim{opacity:.13}
+#holdSvg .lbl{pointer-events:none;font-weight:600;fill:#2b2b2b;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+#holdSvg .qd{pointer-events:none;font-weight:700;letter-spacing:.08em;text-transform:uppercase;fill:#b3aea3;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.hold-tip{position:absolute;z-index:5;pointer-events:none;background:#0d0d0f;color:#eee;font-family:var(--sans);font-size:12.5px;line-height:1.45;padding:10px 12px;border-radius:4px;max-width:250px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.hold-tip[hidden]{display:none}
+.hold-tip b{color:#fff;font-size:13.5px}
+.hold-tip .u{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin-bottom:2px}
+.hold-tip .nt{display:block;margin-top:6px;color:#b9b5ad;font-size:11.5px}
+.hold-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-family:var(--sans)}
+.hold-legend button{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--sans);color:var(--ink2);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 10px 4px 8px;cursor:pointer}
+.hold-legend button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.hold-legend button[aria-pressed=true]{border-color:#111;color:#111;font-weight:700}
+.hold-legend .fb{border-style:dashed;cursor:default}
+.hold-legend .fb i{background:none;border:1.5px dashed #555;width:8px;height:8px}
+.hold-note{font-family:var(--sans);font-size:13px;color:var(--ink2);margin:10px 0 0;line-height:1.5}
+@media (prefers-reduced-motion:reduce){#holdSvg .b circle{transition:none}}
+
 /* ---------- Why it worked: callouts in the cards, tally in the pinned graphic, Part 3 list ---------- */
 .bf-scrolly .step .card .bf-lesson{margin:14px 0 0;padding:10px 12px;border-left:3px solid #c9861a;background:#fbf5e8;font-family:var(--sans);font-size:14px;line-height:1.55;color:#3a362e}
 .bf-lesson .bf-why{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a5a0c;margin-right:8px}

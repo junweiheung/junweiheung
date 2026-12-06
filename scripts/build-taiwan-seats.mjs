@@ -204,10 +204,13 @@ for (const t of lyThemes) {
   t2[y] = await seatVote('ELC', 'L0', 'L1', t.theme_id, code, '02', t.vote_date);
 }
 t2['2013'] = await seatVote('BEL', 'L0', 'L1', '3e6717538cbdc339051862a62fc2ff79', '05_000', '02', '2013-01-26');
-const kh = (out.seats['kaohsiung-mayor'] = {});
+const kh = (out.seats['kaohsiung-mayor'] = {}), tp = (out.seats['taipei-mayor'] = {});
 for (const t of await themes('ELC_C1')) {
-  const r = rows(await get(`data/tickets/ELC/C1/00/${t.theme_id}/C/${ALL}.json`)).find(x => x.area_name === '高雄市');
-  kh[t.vote_date.slice(0, 4)] = await seatVote('ELC', 'C1', '00', t.theme_id, `${r.prv_code}_${r.city_code}`, null, t.vote_date);
+  const all = rows(await get(`data/tickets/ELC/C1/00/${t.theme_id}/C/${ALL}.json`));
+  for (const [name, o] of [['高雄市', kh], ['臺北市', tp]]) {
+    const r = all.find(x => x.area_name === name);
+    if (r) o[t.vote_date.slice(0, 4)] = await seatVote('ELC', 'C1', '00', t.theme_id, `${r.prv_code}_${r.city_code}`, null, t.vote_date);
+  }
 }
 kh['2020b'] = await seatVote('BEL', 'C1', '00', '4f9c64c708b10bbee8ff568fcc3529b8', '64_000', null, '2020-08-15');
 kh['2020r'] = await seatVote('RCL', 'C1', '00', '4352353c46fd35c96f5a332e231e67d4', '64_000', null, '2020-06-06');

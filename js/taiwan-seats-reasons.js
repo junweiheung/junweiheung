@@ -1,5 +1,5 @@
 /* 臺灣選區誌: why a side won or lost, as given by a source for that contest. Every entry was read at its source.
-   Key: level/year/seat key (js/taiwan-seats-results.js), or seat/step id for the two full stories. pres/year/* = the whole country; pres/year/<county> adds that county's own causes, shown before the national ones.
+   Key: level/year/seat key (js/taiwan-seats-results.js), or seat/step id for the full stories. pres/year/* = the whole country; pres/year/<county> adds that county's own causes, shown before the national ones.
    facts: background that no source gives as a cause.   [text, [source ids]]
    why:   causes only.   [side, grade, who says so, on what basis, text, [source ids]]
      side   W = the winning side, L = the losing side, X = another candidate (president only)
@@ -203,6 +203,28 @@
       ['L', 'self', '落選人林靜儀', TALK, '自己努力不夠。', ['pts-2024']]] },
     'taichung-2/recall-2025': { why: [] },
 
+    // ---------- Full story: mayor of Taipei ----------
+    'taipei-mayor/election-1994': { why: [
+      ['W', 'view', '維基百科條目', '整理當時報導，未註明出處', '國民黨與新黨分裂泛藍選票，使陳水扁以四成多的得票當選。', ['tp-zh94']]] },
+    'taipei-mayor/election-1998': { why: [
+      ['W', 'view', 'Taiwan Communiqué', '選後評論', '馬英九勝選主要是因為新黨支持者轉投給他；兩岸關係在檯面下也起了作用。', ['tp-tc98']],
+      ['L', 'view', '《今周刊》專欄', '選後評論', '馬英九參選後，新黨選民「棄王保馬」是必然趨勢；陳水扁1994年能勝，靠的是國、新兩黨對立且勢均力敵，這種機會可遇不可求。臺北的省籍情結仍然明顯。', ['tp-bt98']],
+      ['L', 'self', '落選人陳水扁', '自傳《台灣之子》', '外省籍選民大致肯定他的市政，但因族群緊張而投給馬英九。', ['tp-chen']]] },
+    'taipei-mayor/election-2006': { facts: [['美聯社指出，這場選舉被許多人視為對陳水扁執政的公投。這是對選舉意義的描述，不是對勝負的解釋。', ['tp-ap06']]], why: [] },
+    'taipei-mayor/election-2010': { why: [
+      ['W', 'view', '台灣智庫研究員劉世忠', '選後評論，引用一份未具名的媒體民調', '選前一晚的連勝文槍擊案鼓勵泛藍支持者出來投票；選後民調顯示3%的選民從蘇貞昌轉投郝龍斌。', ['tp-tt-liu']]] },
+    'taipei-mayor/election-2014': { why: [
+      ['L', 'view', '賓州州立大學榮譽教授張旭成', '選後評論', '連陣營操弄社會與族群對立的負面選戰嚴重反撲；不受歡迎的馬英九總統站台也沒有幫助。他指出柯文哲過去七個月幾乎在所有民調領先。', ['tp-tt-chang']]] },
+    'taipei-mayor/election-2018': { facts: [['New Bloom作者Brian Hioe認為，丁守中與柯文哲如此接近，只是因為姚文智分走了票；若姚未參選，柯文哲會大勝。這是對差距的解讀，不是勝負原因。', ['tp-nb18']]], why: [] },
+    'taipei-mayor/election-2022': { why: [
+      ['W', 'view', '台北時報引述一位匿名分析人士', '選後評論', '蔣萬安以活力、死忠支持者，以及在同性婚姻等議題上較開放的態度脫穎而出；開放的立場擴大了他在年輕選民中的支持。', ['tp-tt-22']]] },
+    'taipei-mayor/election-2002': { why: [
+      ['W', 'view', '社會學者瞿海源', '選後評論，引用多次市政滿意度民調', '約七成市民滿意馬英九的市政表現，使他從一開始就幾乎篤定當選。作者也提醒，滿意度不必然轉為選票。', ['p-tt-ma']],
+      ['L', 'view', '《基督科學箴言報》採訪的觀察者', '選前報導', '李應元訴諸省籍對立，似乎適得其反。', ['p-csm-ma']]] },
+    'taipei-mayor/election-2026': { why: [
+      ['W', 'view', '法新社引述前國民黨顧問Albert Tzeng', '選後評論', '民調低估了不願表態的國民黨選民；最能動員他們的不是國民黨的選戰，而是對沈伯洋支持者強勢表現的反感。', ['tp-hkfp']],
+      ['W', 'self', '蔣萬安', '當選感言，英國廣播公司報導', '市民用選票肯定市府四年的施政，「沉默的多數要的是穩定」。', ['tp-wiki']],
+      ['W', 'view', '風傳媒', '選後評論，由票數推論', '國民黨的勝差小於民眾黨的議員總得票，而民眾黨未推市長人選；評論據此認為民眾黨支持者對勝負很有份量。票數本身無法證明他們投給誰。', ['r-storm-tp']]] },
     // ---------- Full story: mayor of Kaohsiung ----------
     'kaohsiung-mayor/election-1994': { facts: [['吳敦義參選時已主政四年。', ['wiki-wu']]], why: [] },
     'kaohsiung-mayor/election-1998': { why: [

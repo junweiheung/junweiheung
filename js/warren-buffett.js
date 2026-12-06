@@ -269,3 +269,165 @@ document.querySelectorAll('.bf-tip').forEach((tip) => {
     say(lg, L + 18 + j * 120 * fs, 16, n, { 'font-size': 12 * fs, fill: '#1f1f22', 'font-weight': 600 });
   });
 })();
+
+/* ---------------- Holding period vs what each $1 became: bubble chart ----------------
+   Laid out like the degree-pay map: drawn at the stage's real pixel width (text stays full size on
+   phones), dotted grid, dashed dividing lines with value labels, axis titles, faint corner captions,
+   labels beside bubbles with collision checks, a pill legend that highlights a sector, and a tooltip
+   beside the bubble (hover, focus or tap).
+   x = years held (log, 0.2..70), y = what each $1 became (log, 0.2..500), area = original cost.
+   Data in js/warren-buffett-bubbles.js (BF_BUBBLES). */
+(function () {
+  const svg = document.getElementById('holdSvg'); if (!svg || typeof BF_BUBBLES === 'undefined') return;
+  const stage = document.getElementById('holdStage'), tip = document.getElementById('holdTip'), legend = document.getElementById('holdLegend');
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const SECTOR = {
+    consumer:   { c: '#c9861a', label: 'Consumer brands' },
+    finance:    { c: '#3f7d8c', label: 'Finance & insurance' },
+    tech:       { c: '#6a5aa8', label: 'Technology' },
+    industrial: { c: '#7a8b3d', label: 'Energy & industry' },
+    media:      { c: '#b5642e', label: 'Media' },
+    index:      { c: '#9a958b', label: 'Benchmark' }
+  };
+  const col = (d) => (SECTOR[d.sector] || SECTOR.index).c;
+  const fmtMult = (m) => m >= 1000 ? Math.round(m / 1000) + ',000×' : m >= 10 ? Math.round(m) + '×' : m >= 1 ? m.toFixed(1).replace(/\.0$/, '') + '×' : m <= 0.01 ? '→ $0' : '$' + m.toFixed(2);
+  const fmtCost = (c) => c >= 1000 ? '$' + (c / 1000).toFixed(c >= 10000 ? 0 : 1) + 'bn' : '$' + c + 'm';
+  const heldLab = (h) => h < 1 ? Math.round(h * 12) + ' months' : '~' + h + ' yrs';
+  // the deals the text and caption talk about are labelled first; the rest by size while room lasts
+  const KEY_ORDER = ['Berkshire itself', 'S&P 500, same 60 yrs', "See's Candies", 'Coca-Cola', 'Apple', 'Dexter Shoe', 'Precision Castparts', 'Kraft Heinz'];
+  const LABEL_SHORT = { 'S&P 500, same 60 yrs': 'S&P 500', 'Berkshire itself': 'Berkshire itself ↑' };
+  let hi = null, W, H, M, narrow, nodes = [];
+
+  function showTip(n) {
+    const d = n.d;
+    tip.innerHTML = `<span class="u">${SECTOR[d.sector].label}</span><b>${esc(d.name)}</b><br>` +
+      `Bought ${d.buy}, held ${heldLab(d.held)}<br>Cost ${fmtCost(d.cost)} · each $1 became <b>${fmtMult(d.mult)}</b>` +
+      `<span class="nt">${esc(d.note)}</span>`;
+    tip.hidden = false;
+    const sc = stage.clientWidth / W, tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = n.x * sc + n.r * sc + 10, top = n.y * sc - th / 2;
+    if (left + tw > stage.clientWidth) left = n.x * sc - n.r * sc - 10 - tw;
+    if (left < 0) left = Math.max(0, n.x * sc - tw / 2), top = n.y * sc + n.r * sc + 8;
+    tip.style.left = left + 'px'; tip.style.top = Math.max(0, Math.min(top, H * sc - th)) + 'px';
+  }
+  const hideTip = () => { tip.hidden = true; };
+
+  function legendDraw() {
+    legend.innerHTML = '';
+    Object.entries(SECTOR).forEach(([k, s]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-pressed', hi === k ? 'true' : 'false');
+      b.innerHTML = `<i style="background:${s.c}"></i>${esc(s.label)}`;
+      b.addEventListener('click', () => { hi = hi === k ? null : k; draw(); });
+      legend.appendChild(b);
+    });
+    const s = document.createElement('span');
+    s.innerHTML = '<button type="button" class="fb" tabindex="-1" aria-hidden="true"><i></i>Off the chart</button>';
+    legend.appendChild(s.firstChild);
+  }
+
+  function draw() {
+    hideTip();
+    W = stage.clientWidth || 680; narrow = W < 560;
+    H = narrow ? Math.round(W * 1.3) : Math.round(Math.min(W * 0.78, 660));
+    M = narrow ? { l: 46, r: 10, t: 12, b: 34 } : { l: 74, r: 16, t: 14, b: 40 };
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.innerHTML = '';
+    const fs = narrow ? 10 : 11, L = M.l, R = W - M.r, T = M.t, B = H - M.b;
+    const lg = Math.log10, xLO = 0.2, xHI = 70, yLO = 0.2, yHI = 500;
+    const X = (v) => L + (lg(Math.max(v, xLO)) - lg(xLO)) / (lg(xHI) - lg(xLO)) * (R - L);
+    const Y = (v) => B - (lg(Math.max(v, yLO)) - lg(yLO)) / (lg(yHI) - lg(yLO)) * (B - T);
+    const gAxis = mk('g', {}, svg), gLines = mk('g', {}, svg), gBub = mk('g', {}, svg), gLab = mk('g', {}, svg);
+
+    // dotted grid and tick labels
+    [[0.25, '$0.25'], [0.5, '$0.50'], [2, '$2'], [10, '$10'], [100, '$100']].forEach(([v, lab]) => {
+      mk('line', { x1: L, x2: R, y1: Y(v), y2: Y(v), stroke: '#ece7dc', 'stroke-dasharray': '2 3' }, gAxis);
+      say(gAxis, L - 6, Y(v) + 3.5, lab, { 'text-anchor': 'end', 'font-size': fs, fill: '#8a8578' });
+    });
+    (narrow ? [[1, '1yr'], [2, '2yrs'], [20, '20yrs'], [60, '60yrs']] : [[0.5, '6 mths'], [1, '1yr'], [2, '2yrs'], [5, '5yrs'], [20, '20yrs'], [40, '40yrs'], [60, '60yrs']]).forEach(([v, lab]) => {
+      mk('line', { x1: X(v), x2: X(v), y1: T, y2: B, stroke: '#ece7dc', 'stroke-dasharray': '2 3' }, gAxis);
+      say(gAxis, X(v), B + 15, lab, { 'text-anchor': 'middle', 'font-size': fs, fill: '#8a8578' });
+    });
+    say(gAxis, (L + R) / 2, H - 4, 'Years held (log scale) →', { 'text-anchor': 'middle', 'font-size': fs, fill: '#3d3d3d', 'font-weight': 600 });
+    if (!narrow) {
+      const yl = say(gAxis, 12, (T + B) / 2, 'What each $1 became (log scale) →', { 'text-anchor': 'middle', 'font-size': fs, fill: '#3d3d3d', 'font-weight': 600 });
+      yl.setAttribute('transform', `rotate(-90 12 ${(T + B) / 2})`);
+    }
+    const q = narrow
+      ? [['Quick wins', L + 6, T + 12, 'start'], ['Quick mistakes', L + 6, B - 6, 'start']]
+      : [['Forever winners', X(8) + 8, T + 14, 'start'], ['Quick wins', L + 8, T + 14, 'start'], ['Held and regretted', R - 6, B - 8, 'end'], ['Quick mistakes', L + 8, B - 8, 'start']];
+    const qds = q.map(([t, x, y, a]) => say(gAxis, x, y, t, { class: 'qd', 'text-anchor': a, 'font-size': narrow ? 9 : 11 }));
+
+    // dividing lines: break-even ($1) and eight years, dashed with bold value labels
+    const y1 = Y(1), x8 = X(8);
+    mk('line', { x1: x8, x2: x8, y1: T, y2: B, stroke: '#555', 'stroke-dasharray': '5 4', 'stroke-width': 1.2 }, gLines);
+    mk('line', { x1: L, x2: R, y1: y1, y2: y1, stroke: '#555', 'stroke-dasharray': '5 4', 'stroke-width': 1.2 }, gLines);
+    say(gLines, L - 6, y1 + 3.5, '$1', { 'text-anchor': 'end', 'font-size': fs, 'font-weight': 700, fill: '#333' });
+    say(gLines, x8, B + 15, '8 yrs', { 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 700, fill: '#333' });
+
+    // positions from the data; off-chart bubbles pinned to an edge; light de-overlap that keeps y honest
+    const rmax = Math.sqrt(Math.max(...BF_BUBBLES.map((d) => d.cost)));
+    const rad = (c) => (narrow ? 3.5 : 5) + Math.sqrt(c) / rmax * (narrow ? 22 : Math.min(34, W / 30));
+    const P = BF_BUBBLES.map((d) => {
+      const r = rad(d.cost), x = X(d.held);
+      const y = d.off ? (d.mult > 1 ? T + r + 2 : B - r - 2) : Y(d.mult);
+      return { d, x0: x, y0: y, x, y, r };
+    });
+    for (let it = 0; it < 200; it++) {
+      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+        const a = P[i], b = P[j], dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || 0.01, min = a.r + b.r + 2;
+        if (dist < min) { const p = (min - dist) / 2, ux = dx / dist, uy = dy / dist; a.x -= ux * p; a.y -= uy * p; b.x += ux * p; b.y += uy * p; }
+      }
+      for (const p of P) {
+        p.x += (p.x0 - p.x) * 0.04; p.y += (p.y0 - p.y) * 0.11;
+        p.x = Math.max(L + p.r, Math.min(R - p.r, p.x)); p.y = Math.max(T + p.r, Math.min(B - p.r, p.y));
+      }
+    }
+
+    // bubbles, biggest behind; each is a focusable button with a larger invisible hit area
+    nodes = [...P].sort((a, b) => b.r - a.r);
+    nodes.forEach((n) => {
+      const d = n.d, on = !hi || d.sector === hi;
+      const g = mk('g', { class: 'b' + (on ? '' : ' dim'), tabindex: 0, role: 'button',
+        'aria-label': `${d.name}: bought ${d.buy}, held ${heldLab(d.held)}, cost ${fmtCost(d.cost)}, each $1 became ${fmtMult(d.mult)}` }, gBub);
+      mk('circle', { cx: n.x, cy: n.y, r: Math.max(n.r, 9), fill: 'transparent' }, g);
+      const c = mk('circle', { class: 'dot', cx: n.x, cy: n.y, r: n.r, fill: col(d), 'fill-opacity': d.kind === 'loss' ? 0.4 : 0.8 }, g);
+      if (d.off) { c.setAttribute('stroke', '#333'); c.setAttribute('stroke-dasharray', '3 2'); c.setAttribute('stroke-width', 1.4); }
+      else { c.setAttribute('stroke', d.kind === 'loss' ? col(d) : '#fff'); c.setAttribute('stroke-width', d.kind === 'loss' ? 1.4 : 1); }
+      g.addEventListener('mouseenter', () => showTip(n)); g.addEventListener('mouseleave', hideTip);
+      g.addEventListener('focus', () => showTip(n)); g.addEventListener('blur', hideTip);
+      g.addEventListener('click', () => showTip(n));
+    });
+
+    // labels: biggest first, beside the bubble (right, left, above, below), skipping any that would collide
+    qds.forEach((t) => gLab.appendChild(t));
+    const placed = qds.map((t) => { const b = t.getBBox(); return { x: b.x - 2, y: b.y - 2, w: b.width + 4, h: b.height + 4 }; });
+    const dots = nodes.map((n) => ({ n, x: n.x - n.r - 1, y: n.y - n.r - 1, w: 2 * n.r + 2, h: 2 * n.r + 2 }));
+    const over = (b, p) => b.x < p.x + p.w && b.x + b.w > p.x && b.y < p.y + p.h && b.y + b.h > p.y;
+    const inside = (b) => !(b.x < L || b.x + b.w > R + 2 || b.y < 0 || b.y + b.h > B);
+    const lfs = narrow ? 10 : 11, limit = narrow ? 8 : 18;
+    let count = 0;
+    const rank = (n) => { const i = KEY_ORDER.indexOf(n.d.name); return i < 0 ? 99 : i; };
+    const order = [...nodes].sort((a, b) => (rank(a) - rank(b)) || (b.r - a.r));
+    for (const n of order) {
+      if (count >= limit) break;
+      if (hi && n.d.sector !== hi) continue;
+      const txt = LABEL_SHORT[n.d.name] || n.d.name;
+      const probe = say(gLab, 0, 0, txt, { class: 'lbl', 'font-size': lfs }), w = probe.getComputedTextLength() + 2; probe.remove();
+      const opts = [
+        [n.x + n.r + 3, n.y + lfs * 0.35, 'start', n.x + n.r + 3], [n.x - n.r - 3, n.y + lfs * 0.35, 'end', n.x - n.r - 3 - w],
+        [n.x, n.y - n.r - 4, 'middle', n.x - w / 2], [n.x, n.y + n.r + lfs + 1, 'middle', n.x - w / 2],
+        // right-aligned above or below: for bubbles pinned in a corner (Berkshire, off the top)
+        [n.x + n.r, n.y - n.r - 4, 'end', n.x + n.r - w], [n.x + n.r, n.y + n.r + lfs + 1, 'end', n.x + n.r - w]
+      ].map(([tx, ty, anchor, bx]) => ({ tx, ty, anchor, box: { x: bx, y: ty - lfs + 1, w, h: lfs + 2 } })).filter((o) => inside(o.box));
+      const pick = opts.find((o) => !placed.some((p) => over(o.box, p)) && !dots.some((p) => p.n !== n && over(o.box, p)));
+      if (!pick) continue;
+      placed.push(pick.box); count++;
+      say(gLab, pick.tx, pick.ty, txt, { class: 'lbl', 'text-anchor': pick.anchor, 'font-size': lfs });
+    }
+    legendDraw();
+  }
+  draw();
+  let lw = stage.clientWidth;
+  addEventListener('resize', () => { if (Math.abs(stage.clientWidth - lw) > 4) { lw = stage.clientWidth; draw(); } });
+})();

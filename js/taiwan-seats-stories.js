@@ -1,4 +1,4 @@
-/* 臺灣選區誌: the two seats told in full, and the sources every data file cites.
+/* 臺灣選區誌: the three seats told in full, and the sources every data file cites.
    Vote counts come from js/taiwan-seats-results.js; this file holds the events around them.
    Step: id (used in share links), date, type, title, blocks, vote (key in TS_RESULTS.seats[seat]) or manual (votes the
    Commission’s database does not hold), scene (what the map shows), nums (how the votes moved: never a cause).
@@ -114,7 +114,58 @@ window.TS_SOURCES = {
   'r-tv-tt': ['TVBS新聞，臺東縣，2023年11月', 'https://news.tvbs.com.tw/politics/2315551'],
   'r-tv-yl': ['TVBS新聞，雲林與南投，2024年1月', 'https://news.tvbs.com.tw/politics/2366659'],
   'r-ltn-pt': ['自由時報，屏東縣，2024年1月13日', 'https://news.ltn.com.tw/news/politics/breakingnews/4551190'],
-  'r-cna-ml': ['中央社，苗栗縣，2024年1月13日', 'https://www.cna.com.tw/news/aipl/202401130301.aspx']
+  'r-cna-ml': ['中央社，苗栗縣，2024年1月13日', 'https://www.cna.com.tw/news/aipl/202401130301.aspx'],
+  // Taipei mayor story
+  'tp-zh94': ['維基百科，1994年臺北市市長選舉', 'https://zh.wikipedia.org/zh-tw/1994%E5%B9%B4%E8%87%BA%E5%8C%97%E5%B8%82%E5%B8%82%E9%95%B7%E9%81%B8%E8%88%89'],
+  'tp-tc98': ['Taiwan Communiqué第84期，1998年12月', 'https://taiwandc.org/twcom/84-no1.htm'],
+  'tp-bt98': ['今周刊，1998年12月10日', 'https://www.businesstoday.com.tw/article/category/183027/post/199812100008/'],
+  'tp-chen': ['維基百科，陳水扁', 'https://en.wikipedia.org/wiki/Chen_Shui-bian'],
+  'tp-tt-nari': ['台北時報，2001年10月7日', 'https://www.taipeitimes.com/News/editorials/archives/2001/10/07/0000106095'],
+  'tp-tt-sars': ['台北時報，2003年5月26日', 'https://taipeitimes.com/News/taiwan/archives/2003/05/26/2003052700'],
+  'tp-tt-soong': ['台北時報，2006年10月18日', 'https://www.taipeitimes.com/News/front/archives/2006/10/18/2003332217'],
+  'tp-tt-fund': ['台北時報，2006年11月15日', 'https://www.taipeitimes.com/News/front/archives/2006/11/15/2003336391'],
+  'tp-ap06': ['美聯社，2006年12月9日', 'https://taiwandc.org/ap-2006-02.htm'],
+  'tp-tt-expo': ['台北時報，2010年8月30日', 'https://www.taipeitimes.com/News/front/archives/2010/08/30/2003481653'],
+  'tp-tt-expo2': ['台北時報，2010年9月18日', 'https://www.taipeitimes.com/News/taiwan/archives/2010/09/18/2003483192'],
+  'tp-zh-shot': ['維基百科，連勝文槍擊案', 'https://zh.wikipedia.org/zh-tw/%E9%80%A3%E5%8B%9D%E6%96%87%E6%A7%8D%E6%93%8A%E6%A1%88'],
+  'tp-tt-10': ['台北時報，2010年11月28日', 'https://www.taipeitimes.com/News/front/archives/2010/11/28/2003489613'],
+  'tp-tt-liu': ['台北時報，劉世忠評論，2010年11月30日', 'https://www.taipeitimes.com/News/editorials/archives/2010/11/30/2003489757/2'],
+  'tp-tpp': ['維基百科，台灣民眾黨', 'https://zh.wikipedia.org/wiki/%E5%8F%B0%E7%81%A3%E6%B0%91%E7%9C%BE%E9%BB%A8'],
+  'tp-zh14': ['維基百科，2014年臺北市長選舉爭議事件', 'https://zh.wikipedia.org/wiki/2014%E5%B9%B4%E8%87%BA%E5%8C%97%E5%B8%82%E9%95%B7%E9%81%B8%E8%88%89%E7%88%AD%E8%AD%B0%E4%BA%8B%E4%BB%B6'],
+  'tp-tt-lien': ['台北時報，2014年11月17日', 'https://www.taipeitimes.com/News/front/archives/2014/11/17/2003604616'],
+  'tp-tt-chang': ['台北時報，張旭成評論，2014年12月1日', 'https://www.taipeitimes.com/News/editorials/archives/2014/12/01/2003605684'],
+  'tp-tt-fam': ['台北時報，2015年8月19日', 'https://www.taipeitimes.com/News/front/archives/2015/08/19/2003625685'],
+  'tp-tt-908': ['台北時報，2015年8月22日', 'https://www.taipeitimes.com/News/taiwan/archives/2015/08/22/2003625922'],
+  'tp-zh18': ['維基百科，2018年臺北市市長選舉', 'https://zh.wikipedia.org/zh-tw/2018%E5%B9%B4%E8%87%BA%E5%8C%97%E5%B8%82%E5%B8%82%E9%95%B7%E9%81%B8%E8%88%89'],
+  'tp-nb18': ['New Bloom雜誌，2018年11月25日', 'https://newbloommag.net/2018/11/25/ko-election-victory/'],
+  'tp-zh22': ['維基百科，2022年臺北市市長選舉（民調一覽）', 'https://zh.wikipedia.org/zh-tw/2022%E5%B9%B4%E8%87%BA%E5%8C%97%E5%B8%82%E5%B8%82%E9%95%B7%E9%81%B8%E8%88%89'],
+  'tp-zh-chen': ['維基百科，陳時中', 'https://zh.wikipedia.org/wiki/%E9%99%B3%E6%99%82%E4%B8%AD'],
+  'tp-zh-ccw': ['維基百科，蔣萬安', 'https://zh.wikipedia.org/wiki/%E8%94%A3%E8%90%AC%E5%AE%89'],
+  'tp-tt-22': ['台北時報，2022年11月27日', 'https://www.taipeitimes.com/News/taiwan/archives/2022/11/27/2003789688'],
+  'tp-ccw': ['維基百科，蔣萬安', 'https://en.wikipedia.org/wiki/Chiang_Wan-an'],
+  'tp-wiki': ['維基百科，2026年臺北市地方選舉（民調一覽）', 'https://en.wikipedia.org/wiki/2026_Taipei_City_local_election'],
+  'tp-zhwiki': ['維基百科，2026年臺北市市長選舉', 'https://zh.wikipedia.org/zh-tw/2026%E5%B9%B4%E8%87%BA%E5%8C%97%E5%B8%82%E5%B8%82%E9%95%B7%E9%81%B8%E8%88%89'],
+  'tp-gti-r': ['Global Taiwan Institute，2025年8月5日', 'https://globaltaiwan.org/2025/08/results-of-the-july-26-recall-elections/'],
+  'tp-gti': ['Global Taiwan Institute，2026年10月30日', 'https://globaltaiwan.org/2026/10/introduction-to-2026-taipei-mayor-election/'],
+  'tp-wj-cq': ['世界新聞網，2025年10月28日', 'https://www.worldjournal.com/wj/amp/story/121475/9103218'],
+  'tp-cna-atk': ['中央社，2025年12月20日', 'https://www.cna.com.tw/news/asoc/202512200156.aspx'],
+  'tp-cna-mrt': ['中央社，2025年12月22日', 'https://www.cna.com.tw/news/asoc/202512220104.aspx'],
+  'tp-tvbs-sec': ['TVBS新聞，2025年12月20日', 'https://news.tvbs.com.tw/politics/3077887'],
+  'tp-cna-forum': ['中央社，2025年12月28日', 'https://www.cna.com.tw/news/acn/202512280102.aspx'],
+  'tp-tvbs-drill': ['TVBS新聞，2025年12月29日', 'https://news.tvbs.com.tw/politics/3085399'],
+  'tp-udn-face': ['聯合新聞網，2025年12月30日', 'https://udn.com/news/story/6656/9234938'],
+  'tp-pts-nv': ['公視新聞網，2026年9月23日', 'https://news.pts.org.tw/article/828259'],
+  'tp-tvbs-0422': ['TVBS新聞，2026年4月22日', 'https://news.tvbs.com.tw/politics/3184009'],
+  'tp-udn-nom': ['聯合新聞網，2026年5月13日', 'https://udn.com/news/story/124652/9500285'],
+  'tp-udn-yang': ['聯合新聞網，2026年5月14日', 'https://udn.com/news/story/124652/9502234'],
+  'tp-tvbs-0527': ['TVBS新聞，2026年5月27日', 'https://news.tvbs.com.tw/politics/3214850'],
+  'tp-ltn-0814': ['自由時報，2026年8月14日', 'https://news.ltn.com.tw/news/politics/breakingnews/5539708'],
+  'tp-cna-son': ['中央社，2026年9月5日', 'https://cna.com.tw/news/aloc/202609050066.aspx'],
+  'tp-tvbs-1008': ['TVBS新聞，2026年10月8日', 'https://news.tvbs.com.tw/politics/4033527'],
+  'tp-rep-deb': ['報導者，2026年10月31日', 'https://www.twreporter.org/a/2026-local-elections-taipei-mayoral-televised-debate'],
+  'tp-udn-ko': ['聯合新聞網，2026年11月23日', 'https://udn.com/news/story/6656/9895789'],
+  'tp-storm': ['風傳媒，2026年11月29日', 'https://www.storm.mg/article/11186074'],
+  'tp-hkfp': ['香港自由新聞（法新社），2026年11月29日', 'https://hongkongfp.com/2026/11/29/taipei-mayor-chiang-wan-an-re-elected-in-tight-race-as-he-fends-off-dpp-challenger-puma-shen/']
 };
 window.TS_STORIES = {
   'ly/taichung-city-2': {
@@ -290,6 +341,220 @@ window.TS_STORIES = {
           ['fact', '賴瑞隆擊敗二度參選的柯志恩。', ['@vote', 'focus-2026']],
           ['fact', '賴瑞隆主張延續陳其邁的政策：亞洲新灣區、半導體廊帶與捷運擴建。他2016年起任立委，此前曾任市府局長。', ['focus-lai']]], nums: [
           ['calc', '差距比2022年縮小：柯志恩多得141,121票，賴瑞隆只比陳其邁多8,735票，領先幅度由17.94降至7.11個百分點。', ['@2022', '@vote']]] }
+    ]
+  },
+  'head/taipei-city': {
+    seat: 'taipei-mayor', county: '臺北市', title: '臺北市長',
+    dek: '1994年首次民選以來的歷屆市長選舉結果，以及每次選舉之間影響現任者與挑戰者聲勢的事件。每件事都附上來源對其影響的評估，並標明證據強弱；沒有來源評估的，就直說沒有。',
+    impact: true,
+    // Head-to-head polls, May to November 2026: [pollster, last fieldwork day, 蔣萬安 %, 沈伯洋 %, source]
+    polls: [
+      ['新台灣國策智庫', '2026-05-05', 52.9, 29.7, 'tp-wiki'], ['TVBS', '2026-05-26', 58, 30, 'tp-tvbs-0527'],
+      ['震傳媒', '2026-06-22', 55.2, 27.5, 'tp-wiki'], ['TPOC台灣議題研究中心', '2026-08-07', 48.4, 33.0, 'tp-ltn-0814'],
+      ['信民協會', '2026-09-18', 41.7, 40.5, 'tp-wiki'], ['TVBS', '2026-10-07', 49, 41, 'tp-tvbs-1008'],
+      ['信民協會', '2026-10-16', 33.3, 50.3, 'tp-wiki'], ['震傳媒', '2026-10-19', 39.0, 42.8, 'tp-wiki'],
+      ['聯合報', '2026-10-25', 41, 45, 'tp-wiki'], ['ETtoday', '2026-10-25', 48.6, 41.1, 'tp-wiki'],
+      ['TVBS', '2026-10-31', 46, 42, 'tp-wiki'], ['台灣韜略策進學會', '2026-11-01', 35.3, 52.6, 'tp-wiki'],
+      ['ETtoday', '2026-11-01', 52.0, 40.7, 'tp-wiki'], ['ETtoday', '2026-11-03', 50.7, 41.9, 'tp-wiki'],
+      ['鋒燦', '2026-11-09', 43, 44.7, 'tp-wiki'], ['新台灣國策智庫', '2026-11-12', 42.2, 46.3, 'tp-wiki'],
+      ['台灣勵志協會', '2026-11-13', 42.7, 47.7, 'tp-wiki'], ['信民協會', '2026-11-13', 33.8, 48.6, 'tp-wiki'],
+      ['ETtoday', '2026-11-15', 48.1, 42.0, 'tp-wiki'], ['艾普羅', '2026-11-15', 44.1, 37.1, 'tp-wiki'],
+      ['TVBS', '2026-11-15', 46, 44, 'tp-wiki']],
+    steps: [
+      { id: 'dpp-primary-1994', date: '1994-07-18', type: 'party', scene: { outline: true },
+        title: '謝長廷退出初選', blocks: [
+          ['fact', '民進黨初選分兩階段。謝長廷在7月17日的第一階段黨員投票落後，隔天宣布退出；陳水扁獲得提名，並請謝長廷擔任競選總部主委。', ['tp-zh94']],
+          ['fact', '國民黨內一度考慮其他人選，最後由李登輝決定提名官派市長黃大洲。新黨推出趙少康。', ['tp-zh94']]], impact: [] },
+      { id: 'election-1994', date: '1994-12-03', type: 'election', vote: '1994', scene: { vote: '1994' },
+        title: '首次民選，陳水扁當選', blocks: [
+          ['fact', '臺北改制直轄市後首次民選市長。民進黨陳水扁當選，新黨趙少康居次，國民黨黃大洲第三。', ['tp-zh94', '@vote']],
+          ['fact', '趙少康以「中華民國保衛戰」為訴求，抨擊李登輝的台獨傾向；陳陣營打出「快樂、希望」的形象。', ['tp-zh94']]], nums: [
+          ['calc', '趙少康與黃大洲合計789,523票，比陳水扁多174,433票。', ['@vote']]] },
+      { id: 'election-1998', date: '1998-12-05', type: 'election', vote: '1998', scene: { vote: '1998' },
+        title: '馬英九擊敗陳水扁', blocks: [
+          ['fact', '國民黨馬英九擊敗尋求連任的陳水扁。選戰期間，李登輝總統提出「新台灣人」一詞，把外省籍的馬英九也包括在內。', ['@vote', 'tp-tc98']]], nums: [
+          ['calc', '陳水扁的得票與得票率都比1994年高，多得72,982票；但新黨從30%跌至3%，馬英九拿下過半選票。', ['@1994', '@vote']]] },
+      { id: 'nari-2001', date: '2001-09-17', type: 'event', scene: { outline: true },
+        title: '納莉颱風淹沒臺北', blocks: [
+          ['fact', '納莉颱風帶來豪雨，臺北市大淹水。專欄作者批評市府反應遲緩、協調不足。', ['tp-tt-nari']]],
+        impact: [
+          ['馬英九', 'KMT', 'down', 'view', '台北時報專欄作者嚴震生', '颱風三週後的評論', '馬英九一向被稱為「鐵氟龍市長」，批評沾不上身；但颱風之後，市民對他變得更挑剔。', ['tp-tt-nari']]] },
+      { id: 'election-2002', date: '2002-12-07', type: 'election', vote: '2002', scene: { vote: '2002' },
+        title: '馬英九連任', blocks: [['fact', '馬英九擊敗民進黨李應元，在12個區全數領先。', ['@vote']]], nums: [
+          ['calc', '馬英九比1998年多得106,725票，得票率由51%升至64%。', ['@1998', '@vote']]] },
+      { id: 'sars-2003', date: '2003-05-25', type: 'event', scene: { outline: true },
+        title: 'SARS與衛生局長下台', blocks: [
+          ['fact', 'SARS疫情期間，臺北市衛生局長邱淑媞5月8日首度請辭，馬英九慰留；在議會壓力升高下，馬英九於5月25日宣布接受她辭職。', ['tp-tt-sars']]], impact: [] },
+      { id: 'soong-2006', date: '2006-10-17', type: 'party', scene: { outline: true },
+        title: '宋楚瑜宣布參選', blocks: [
+          ['fact', '親民黨主席宋楚瑜宣布以無黨籍參選臺北市長，與國民黨郝龍斌、民進黨謝長廷競爭。', ['tp-tt-soong']]],
+        impact: [
+          ['郝龍斌', 'KMT', 'down', 'self', '國民黨主席馬英九；郝龍斌', '宋楚瑜宣布參選當天的回應', '馬英九深切憂慮三名泛藍候選人會分裂票源；郝龍斌呼籲泛藍選民團結。', ['tp-tt-soong']]] },
+      { id: 'fund-2006', date: '2006-11-14', type: 'court', scene: { outline: true },
+        title: '馬英九特別費案', blocks: [
+          ['fact', '選前不到一個月，檢方就市長特別費的使用訊問馬英九四小時。馬英九說，每月34萬元的特別費有一半依規定匯入個人帳戶。', ['tp-tt-fund']]], impact: [] },
+      { id: 'election-2006', date: '2006-12-09', type: 'election', vote: '2006', scene: { vote: '2006' },
+        title: '郝龍斌當選', blocks: [
+          ['fact', '國民黨郝龍斌擊敗民進黨謝長廷；宋楚瑜得票約4%。美聯社指出，選前民調顯示郝龍斌大幅領先。', ['@vote', 'tp-ap06']]], nums: [
+          ['calc', '郝龍斌比馬英九2002年少181,017票。謝長廷比李應元多37,058票，得票率由36%升至41%。', ['@2002', '@vote']]] },
+      { id: 'expo-2010', date: '2010-08-29', type: 'event', scene: { outline: true },
+        title: '花博與新生高架橋弊案', blocks: [
+          ['fact', '媒體揭露花博的花卉採購與新生高架橋工程價格偏高。9月13日，郝龍斌批准副市長李永萍辭職。', ['tp-tt-expo', 'tp-tt-expo2']]],
+        impact: [
+          ['郝龍斌', 'KMT', 'down', 'data', '蘋果日報民調', '8月底調查770名市民', '蘇貞昌45%、郝龍斌43.12%；超過64%的受訪者認為此事會讓郝龍斌失票。同期TVBS民調則是郝龍斌51%、蘇貞昌49%。', ['tp-tt-expo']],
+          ['郝龍斌', 'KMT', 'down', 'data', '中國時報民調', '9月中調查', '蘇貞昌支持度41%，領先郝龍斌2個百分點。蘇貞昌自己說，差距仍在誤差範圍內。', ['tp-tt-expo2']],
+          ['郝龍斌', 'KMT', 'down', 'self', '郝龍斌', '受訪', '他承認採購問題打擊了他的聲望，「毫無疑問是一場危機」。', ['tp-tt-expo']]] },
+      { id: 'shooting-2010', date: '2010-11-26', type: 'event', scene: { outline: true },
+        title: '選前一晚，連勝文中槍', blocks: [
+          ['fact', '投票前一晚，連戰之子連勝文在永和為新北市議員候選人陳鴻源站台時中槍受傷，一名民眾中彈身亡。槍手原本要射殺的是陳鴻源。', ['tp-zh-shot']],
+          ['fact', '民進黨的蘇貞昌事後提起選舉無效之訴，2011年6月30日被臺北地院駁回。', ['tp-zh-shot']]],
+        impact: [
+          ['郝龍斌', 'KMT', 'up', 'view', '台灣智庫研究員劉世忠', '選後評論', '槍擊案吸引媒體焦點，鼓勵更多泛藍支持者出來投票，尤其在北部。他引述選後一份媒體民調：3%的選民從蘇貞昌轉投郝龍斌。', ['tp-tt-liu']],
+          ['郝龍斌', 'KMT', 'up', 'self', '國民黨主席吳伯雄；郝龍斌陣營', '選後談話', '吳伯雄說影響「說沒有不是事實，一定有」；郝營說選前評估只贏五萬票，最後贏了十七萬票。', ['tp-zh-shot']],
+          ['蘇貞昌', 'DPP', 'unclear', 'self', '民進黨秘書長吳乃仁', '開票當晚', '現在判斷槍擊案是否影響得票還太早。', ['tp-tt-10']]] },
+      { id: 'election-2010', date: '2010-11-27', type: 'election', vote: '2010', scene: { vote: '2010' },
+        title: '郝龍斌連任', blocks: [['fact', '郝龍斌擊敗民進黨蘇貞昌。', ['@vote']]], nums: [
+          ['calc', '郝龍斌比2006年多得105,780票；蘇貞昌比謝長廷多102,260票。', ['@2006', '@vote']]] },
+      { id: 'ko-dpp-2014', date: '2014-06', type: 'party', scene: { outline: true },
+        title: '民進黨禮讓柯文哲', blocks: [
+          ['fact', '台大醫師柯文哲以無黨籍參選。民進黨比對民調後決定不提名，改為支持他。', ['tp-tpp']],
+          ['fact', '國民黨方面，連戰之子連勝文2月宣布參選，以「台北雙核心」為主軸，並贏得黨內初選。', ['tp-zh14']]], impact: [] },
+      { id: 'lien-ads-2014', date: '2014-09-19', type: 'poll', scene: { outline: true },
+        title: '連勝文的年輕票流失', blocks: [
+          ['fact', '9月10日，連勝文推出第一支電視廣告〈如果我很有錢〉，在網路上招致批評。', ['tp-zh14']]],
+        impact: [
+          ['連勝文', 'KMT', 'down', 'data', 'TVBS民調（經維基百科轉引）', '8月與9月兩次調查', '連勝文在年輕選民中的支持度從41%降至19%。', ['tp-zh14']]] },
+      { id: 'lien-chan-2014', date: '2014-11-16', type: 'event', scene: { outline: true },
+        title: '連戰罵柯文哲「混蛋」', blocks: [
+          ['fact', '連戰在造勢場合罵柯文哲是「混蛋」，又說柯的祖父曾改日本姓。柯文哲回應，自己的父親只是小學老師。', ['tp-tt-lien']]],
+        impact: [
+          ['連勝文', 'KMT', 'down', 'view', '賓州州立大學榮譽教授張旭成', '選後評論', '連戰與郝柏村對柯文哲的攻擊，引發選民憤怒與強烈反彈。', ['tp-tt-chang']],
+          ['連勝文', 'KMT', 'down', 'self', '民進黨發言人黃帝穎', '當天回應', '這番話不太可能幫到他兒子的選情。', ['tp-tt-lien']]] },
+      { id: 'election-2014', date: '2014-11-29', type: 'election', vote: '2014', scene: { vote: '2014' },
+        title: '柯文哲當選', blocks: [['fact', '無黨籍的柯文哲擊敗國民黨連勝文，民進黨未提名候選人。', ['@vote', 'tp-tpp']]], nums: [
+          ['calc', '柯文哲的853,983票，在1994年以來的臺北市長當選人中，僅次於2002年的馬英九。', ['@vote', '@2002']]] },
+      { id: 'one-family-2015', date: '2015-08-18', type: 'china', scene: { outline: true },
+        title: '柯文哲說「兩岸一家親」', blocks: [
+          ['fact', '柯文哲在上海雙城論壇致詞，提到兩岸「一家親」。他說不期待所有政黨接受，但至少可以容忍。', ['tp-tt-fam']]],
+        impact: [
+          ['柯文哲', 'IND', 'down', 'self', '獨派團體908台灣國運動', '論壇後的記者會', '要求柯文哲道歉：「台灣和中國是敵國，怎麼會是一家？」', ['tp-tt-908']],
+          ['柯文哲', 'IND', 'down', 'view', '維基百科條目', '整理2018年選前報導', '2016年民進黨執政後，柯文哲屢屢批評中央政策並提出「兩岸一家親」，引起民進黨不滿，最終決定自推候選人。', ['tp-zh18']]] },
+      { id: 'yao-2018', date: '2018-05-30', type: 'party', scene: { outline: true },
+        title: '民進黨推出姚文智', blocks: [
+          ['fact', '民進黨提名立委姚文智，不再支持柯文哲。國民黨則以初選民調提名丁守中，這是他第五度爭取臺北市長提名。', ['tp-zh18']]], impact: [] },
+      { id: 'election-2018', date: '2018-11-24', type: 'election', vote: '2018', scene: { vote: '2018' },
+        title: '柯文哲以3,567票連任', blocks: [
+          ['calc', '柯文哲以3,567票險勝國民黨丁守中，差距0.25個百分點；姚文智得票17%。', ['@vote']],
+          ['fact', '當天同時舉行十項公投，開票一直到隔天凌晨2時36分才結束。丁守中聲請重新計票並提起選舉無效之訴，驗票後差距反而擴大；2019年12月高等法院判他敗訴確定。', ['tp-zh18']]], nums: [
+          ['calc', '柯文哲比2014年少273,320票。姚文智的244,342票，是丁柯差距的68倍。', ['@2014', '@vote']]] },
+      { id: 'tpp-2019', date: '2019-08-06', type: 'party', scene: { outline: true },
+        title: '柯文哲創立民眾黨', blocks: [
+          ['fact', '柯文哲成立台灣民眾黨並擔任主席。', ['tp-tpp']]], impact: [] },
+      { id: 'covid-2020', date: '2020-01-24', type: 'event', scene: { outline: true },
+        title: '陳時中指揮防疫', blocks: [
+          ['fact', '衛福部長陳時中出任中央流行疫情指揮中心指揮官，每天主持疫情記者會。', ['tp-zh-chen']]],
+        impact: [
+          ['陳時中', 'DPP', 'mixed', 'data', 'TVBS民調（假設性對決）', '2020年4月、2020年9月與2022年6月三次調查', '2020年4月陳時中49%、蔣萬安35%；同年9月蔣萬安50%、陳時中37%；2022年6月三人競爭時，陳時中只剩18%，落後黃珊珊的24%與蔣萬安的39%。', ['tp-zh22']]] },
+      { id: 'nominations-2022', date: '2022-07-10', type: 'party', scene: { outline: true },
+        title: '三強對決成形', blocks: [
+          ['fact', '國民黨5月提名立委蔣萬安；民進黨7月10日提名陳時中，他7天後辭去衛福部長。8月28日，副市長黃珊珊以無黨籍參選，獲民眾黨支持。', ['tp-zh22', 'tp-zh-chen']]], impact: [] },
+      { id: 'pride-2022', date: '2022-10-29', type: 'event', scene: { outline: true },
+        title: '同志遊行缺席', blocks: [
+          ['fact', '陳時中與黃珊珊出席臺灣同志遊行，蔣萬安沒有出席，被批評「假挺同」。他回應行程早已排定，立場沒有改變。', ['tp-zh-ccw']]], impact: [] },
+      { id: 'election-2022', date: '2022-11-26', type: 'election', vote: '2022', scene: { vote: '2022' },
+        title: '蔣萬安當選', blocks: [
+          ['fact', '國民黨蔣萬安在12名候選人中勝出，擊敗民進黨陳時中，以及民眾黨支持、以無黨籍參選的黃珊珊。', ['@vote', 'tp-ccw']],
+          ['fact', '他在12月25日就任，時年43歲，是臺北最年輕的市長。', ['tp-ccw']]], nums: [
+          ['calc', '蔣萬安得票未過半。陳時中與黃珊珊合計776,699票，比蔣萬安多201,109票。', ['@vote']]] },
+      { id: 'recall-2025', date: '2025-07-26', type: 'recall', national: true, scene: { outline: true },
+        title: '大罷免全數未通過', blocks: [
+          ['fact', '全臺24名國民黨立委面臨罷免投票，無一通過，其中包括臺北市的立委。8月23日的第二波罷免也全數未過。', ['tp-gti-r', 'reporter-823']],
+          ['fact', '沈伯洋當時是民進黨不分區立委，公開力挺大罷免。', ['tp-tvbs-0422']]],
+        impact: [
+          ['民進黨', 'DPP', 'down', 'view', 'Global Taiwan Institute的Ben Levine', '投票後分析，引用台灣民意基金會5至7月的民調', '「反共護台」的訴求沒有打動選民；支持罷免的民意只有約四成。結果顯示民眾希望賴總統與在野黨主導的立法院合作。', ['tp-gti-r']],
+          ['國民黨', 'KMT', 'up', 'view', 'Global Taiwan Institute的Abby Fu與Karyn Kao', '一年後的選前分析', '罷免失敗重挫民進黨士氣，連帶提升了國民黨的聲勢。', ['tp-gti']],
+          ['沈伯洋', 'DPP', 'down', 'view', 'TVBS記者引述民進黨內人士', '2026年4月報導', '黨內擔心他力挺大罷免的鮮明形象，負面效應會外溢到新北市等地的選情。', ['tp-tvbs-0422']]] },
+      { id: 'china-case-2025', date: '2025-10-28', type: 'china', scene: { outline: true },
+        title: '重慶公安對沈伯洋立案', blocks: [
+          ['fact', '重慶市公安局以涉嫌「分裂國家」為由，對沈伯洋立案偵查，指他透過黑熊學院從事分裂活動。國台辦早在2024年10月已將他列入「台獨頑固分子」清單。', ['tp-wj-cq']],
+          ['fact', '沈伯洋回應：「台灣人沒在怕。」', ['tp-wj-cq']],
+          ['note', '這時他還沒有表態參選臺北市長。', ['tp-tvbs-0422']]], impact: [] },
+      { id: 'attack-2025', date: '2025-12-19', type: 'event', scene: { towns: ['中正', '中山'], label: '橘色：台北車站所在的中正區，及中山站所在的中山區。' },
+        title: '北車與中山站隨機攻擊', blocks: [
+          ['fact', '27歲的張文在台北車站與中山站一帶隨機攻擊路人，包括他本人在內共4人死亡、15人送醫。', ['tp-cna-atk']],
+          ['fact', '蔣萬安宣布加強台北車站、中山站、西門與信義商圈的臨檢，演唱會必要時設置安檢門。', ['tp-tvbs-sec']],
+          ['fact', '事發後第一個上班日，北捷的乘車數沒有減少，車站可見更多巡邏警力。', ['tp-cna-mrt']]], impact: [] },
+      { id: 'forum-2025', date: '2025-12-28', type: 'china', scene: { outline: true },
+        title: '雙城論壇，隔天軍演', blocks: [
+          ['fact', '蔣萬安赴上海出席雙城論壇，致詞希望台海「和平繁榮」，兩市簽署兩項合作備忘錄，他當天即返臺。', ['tp-cna-forum']],
+          ['fact', '論壇結束隔天，解放軍宣布「正義使命-2025」軍演。陸委會批評北京一面交流、一面威嚇，是「兩手策略」。蔣萬安也表示譴責。', ['tp-tvbs-drill', 'tp-udn-face']]],
+        impact: [
+          ['蔣萬安', 'KMT', 'mixed', 'self', '民進黨立委；民進黨立委王世堅', '軍演後的公開發言', '多位民進黨立委嘲諷蔣萬安「被打臉」；同黨的王世堅則認為他這次「做的剛剛好」。', ['tp-udn-face']],
+          ['蔣萬安', 'KMT', 'down', 'self', '沈伯洋', '2026年10月電視辯論', '沈伯洋在辯論中舉出論壇隔天就有軍演，質疑蔣萬安的善意沒有換到回報。', ['tp-rep-deb']]] },
+      { id: 'nvidia-2026', date: '2026-02', type: 'policy', scene: { towns: ['北投', '士林'], label: '橘色：北投士林科技園區所在的兩區。' },
+        title: '輝達落腳北士科', blocks: [
+          ['fact', '市府與輝達簽約，在北投士林科技園區設立臺灣總部：地上權50年，權利金122億元，預計投資逾400億元。', ['tp-ccw']],
+          ['fact', '同年1月，市府宣布公私立國中小學生全面免費營養午餐，8月開學起實施。', ['tp-ccw']]],
+        impact: [
+          ['蔣萬安', 'KMT', 'up', 'self', '蔣萬安', '電視辯論', '他在辯論中以輝達總部進駐作為主要政績。', ['tp-rep-deb']],
+          ['蔣萬安', 'KMT', 'mixed', 'self', '沈伯洋；在地居民代表', '2026年9月的公民討論會', '居民擔心交通回堵；沈伯洋說北士科周邊的基礎設施與人才培育都要提前布局。蔣萬安回應公車接駁與捷運規劃都在進行。', ['tp-pts-nv']]] },
+      { id: 'emerge-2026', date: '2026-04-22', type: 'party', scene: { outline: true },
+        title: '民進黨找人', blocks: [
+          ['fact', '民進黨勸不動行政院副院長鄭麗君參選，沈伯洋浮上檯面。', ['tp-tvbs-0422']]],
+        impact: [
+          ['沈伯洋', 'DPP', 'mixed', 'view', 'TVBS記者引述民進黨人士', '選前分析', '黨內有人擔心他「仇恨值高」，拖累其他縣市；地方人士則認為推出他能「牽制」蔣萬安，讓蔣無法全力為他人輔選。', ['tp-tvbs-0422']]] },
+      { id: 'nominated-2026', date: '2026-05-13', type: 'party', scene: { outline: true },
+        title: '民進黨徵召沈伯洋', blocks: [
+          ['fact', '民進黨正式徵召沈伯洋參選。兼任黨主席的賴清德總統稱他是臺北市長的「不二人選」。', ['tp-udn-nom']]],
+        impact: [
+          ['沈伯洋', 'DPP', 'down', 'data', 'TVBS民調', '5月21至26日調查', '蔣萬安58%、沈伯洋30%。20多歲選民有六成支持蔣萬安，中立選民57%比14%；沈伯洋只在中山大同一個立委選區領先。', ['tp-tvbs-0527']],
+          ['沈伯洋', 'DPP', 'down', 'view', 'Global Taiwan Institute', '選前分析', '他參選時，外界普遍視為「沒有勝算的一戰」。', ['tp-gti']],
+          ['沈伯洋', 'DPP', 'down', 'self', '前國民黨發言人楊智伃', '臉書發文', '她列舉沈伯洋推動大罷免等爭議，認為他可能拿不到民進黨在臺北約35%的基本盤。', ['tp-udn-yang']]] },
+      { id: 'unknown-2026', date: '2026-08-14', type: 'poll', scene: { outline: true },
+        title: '近半數不知他參選', blocks: [
+          ['fact', '國民黨7月22日正式提名蔣萬安競選連任。', ['tp-ccw']]],
+        impact: [
+          ['沈伯洋', 'DPP', 'down', 'data', 'TPOC台灣議題研究中心民調', '8月5至7日調查', '46.6%的受訪者不知道沈伯洋要參選；蔣萬安48.4%、沈伯洋33.0%。沈陣營說會勤走拜票，提高能見度。', ['tp-ltn-0814']]] },
+      { id: 'son-2026', date: '2026-09-04', type: 'event', scene: { outline: true },
+        title: '蔣萬安長子赴美爭議', blocks: [
+          ['fact', '媒體報導國教署曾向臺北市教育局詢問蔣萬安長子赴美交換的身分問題，教育部否認曾展開調查。蔣萬安以「圍蔣救賴」回應。', ['tp-cna-son']],
+          ['fact', '沈伯洋說，外界關注的是程序與利益衝突，不是針對小孩。', ['tp-cna-son']]], impact: [] },
+      { id: 'tsai-2026', date: '2026-10-04', type: 'china', scene: { outline: true },
+        title: '蔡康永現身沈伯洋競總', blocks: [
+          ['fact', '主持人蔡康永出席沈伯洋競選總部成立活動，隨即遭中國網友圍攻；與他合作的中國車廠零跑與《時尚芭莎》中國版撤下相關內容，國台辦也發言批評。10月26日，蔡康永發表聲明，表示不支持台獨。', ['tp-gti']]],
+        impact: [
+          ['沈伯洋', 'DPP', 'unclear', 'view', 'Global Taiwan Institute', '選前分析', '此事讓許多選民想起2016年的周子瑜事件，當時許多人相信那件事改變了部分選民的投票行為；但這次是否影響選票「仍有待觀察」。', ['tp-gti']]] },
+      { id: 'swing-2026', date: '2026-10-08', type: 'poll', scene: { outline: true },
+        title: '差距從28點縮到8點', blocks: [
+          ['fact', '蔣萬安提出遷移松山機場、改建為AI科技園區的構想，沈伯洋批評。', ['tp-ccw']],
+          ['fact', '10月19日，蔣萬安宣布由臺中市長盧秀燕擔任競選總部主委。', ['tp-ccw']],
+          ['note', '「洋流」原是藍營揶揄沈伯洋支持者的說法，後來成為沈陣營自己的口號。', ['tp-zhwiki']]],
+        impact: [
+          ['沈伯洋', 'DPP', 'up', 'data', 'TVBS民調', '10月3日至7日調查，與同一家5月的調查相比', '蔣萬安49%、沈伯洋41%，差距由5月的28個百分點縮小為8個百分點。', ['tp-tvbs-1008']],
+          ['沈伯洋', 'DPP', 'up', 'data', '信民協會、震傳媒、聯合報民調', '10月中下旬調查', '三家民調首度出現沈伯洋領先，幅度約4到17個百分點；同期TVBS與ETtoday則仍是蔣萬安領先。各家差異很大，見上方民調圖。', ['tp-wiki']]] },
+      { id: 'debate-2026', date: '2026-10-31', type: 'debate', scene: { outline: true },
+        title: '唯一一場電視辯論', blocks: [
+          ['fact', '兩人互批對方「對市政不熟」、「雙重標準」。蔣萬安以輝達、大巨蛋與都更成果為主軸；沈伯洋質疑松山機場遷移，並提出三項百日承諾。', ['tp-rep-deb']],
+          ['fact', '辯論當晚TVBS民調：蔣萬安46%、沈伯洋42%。', ['tp-wiki']]],
+        impact: [
+          ['蔣萬安', 'KMT', 'up', 'view', '台北大學教授劉嘉薇', '辯論後評論', '蔣萬安表現較好，有現任者的架勢；沈伯洋的「暖男」形象略受損。', ['tp-rep-deb']],
+          ['蔣萬安', 'KMT', 'down', 'view', '中正大學教授蔡榮祥', '辯論後評論', '蔣萬安攻勢強但照稿念，結尾又向中間選民喊話，與攻擊策略矛盾，算是「相對失敗」；沈伯洋顯得緊張，但「你來當立委，我來當市長」一句奏效。', ['tp-rep-deb']]] },
+      { id: 'final-polls-2026', date: '2026-11-16', type: 'poll', scene: { outline: true },
+        title: '封關民調南轅北轍', blocks: [
+          ['fact', '法定民調發布期限前，各家結果差距極大：信民協會沈伯洋領先14.8個百分點，ETtoday則是蔣萬安領先6.1個百分點，TVBS蔣萬安領先2個百分點。', ['tp-wiki']],
+          ['note', '同一週的民調相差超過20個百分點，遠大於各家公布的抽樣誤差，差異應來自調查與加權方法的不同。', ['tp-wiki']]], impact: [] },
+      { id: 'ko-2026', date: '2026-11-21', type: 'party', scene: { outline: true },
+        title: '柯文哲與蔣萬安同台', blocks: [
+          ['fact', '民眾黨在市府前廣場造勢，蔣萬安上台致詞，與前市長柯文哲同台。民眾黨沒有推出市長候選人。', ['tp-ccw', 'tp-udn-ko', '@2026']],
+          ['fact', '柯文哲事後說，同台是順其自然，並反問：「難道真的要讓民進黨立委沈伯洋擔任台北市長嗎？」', ['tp-udn-ko']]],
+        impact: [
+          ['蔣萬安', 'KMT', 'up', 'view', '台北大學教授劉嘉薇', '10月底辯論後評論', '民眾黨選民當時還沒有明顯轉向國民黨，所以蔣萬安在辯論結尾特別感謝柯文哲，爭取這群人。', ['tp-rep-deb']]] },
+      { id: 'election-2026', date: '2026-11-28', type: 'election', vote: '2026', scene: { vote: '2026' },
+        title: '蔣萬安連任', blocks: [
+          ['fact', '蔣萬安得票過半，在12個區中的10區領先；沈伯洋只贏大同與士林。沈伯洋在投票結束後不到四小時即承認落敗。', ['@vote', 'tp-hkfp']],
+          ['calc', '沈伯洋得票率45.69%，在民進黨歷屆臺北市長候選人中僅次於1998年的陳水扁。', ['@vote', '@1998']],
+          ['calc', '多數封關前民調顯示沈伯洋領先或差距在4點內，實際結果是蔣萬安勝8.05個百分點。', ['tp-wiki', '@vote']]], nums: [
+          ['calc', '投票率由67.7%升至72.14%。蔣萬安比2022年多206,075票；沈伯洋比陳時中多230,028票，但少於陳時中與黃珊珊2022年的合計。', ['@2022', '@vote']]] }
     ]
   }
 };

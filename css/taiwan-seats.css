@@ -180,3 +180,17 @@
 }
 @keyframes ts-rise{from{transform:translateY(60px);opacity:0}}
 @media(prefers-reduced-motion:reduce){#ts *{transition:none!important;animation:none!important}}
+/* Taipei story: what each event did to each side, and the 2026 polls */
+#ts .impact .dir{color:var(--c)}
+#ts .impact .dir i{font-style:normal;display:inline-block;width:1.2em;font-size:.85em}
+#ts .impact .dir.unclear,#ts .impact .dir.mixed{color:var(--ink2)}
+#ts svg.polls{display:block;width:100%;height:auto;margin-top:8px;font:500 10px var(--sans);fill:var(--muted)}
+#ts svg.polls line.gl{stroke:#ece7dc;stroke-dasharray:2 3}
+#ts svg.polls line.zero{stroke:var(--ink);stroke-width:1}
+#ts svg.polls line.ev{stroke:#cfcbc1;stroke-width:1.2;stroke-dasharray:4 3}
+#ts svg.polls polyline.tvbs{fill:none;stroke:#2b59b0;stroke-opacity:.45;stroke-width:1.5}
+#ts svg.polls .tvl{fill:#2b59b0;font-weight:600}
+#ts svg.polls circle{stroke:#fff;stroke-width:1}
+#ts svg.polls .res{fill:var(--ink)}
+#ts svg.polls .resl{fill:var(--ink);font-weight:700}
+#ts svg.polls .side{font-weight:600;fill:var(--ink2)}

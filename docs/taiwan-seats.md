@@ -9,7 +9,7 @@ Page: `html/explainers/taiwan-seats.html`. Chinese only. The site listing is in 
 | `js/taiwan-seats.js`, `css/taiwan-seats.css` | The page itself. Map styles are scoped under `#ts` | Hand |
 | `js/taiwan-seats-results.js`, `js/taiwan-seats-geo.js` | Results and boundaries | `node scripts/build-taiwan-seats.mjs` (needs a network connection) |
 | `js/taiwan-seats-reasons.js` | Sourced causes, by contest | Hand |
-| `js/taiwan-seats-stories.js` | The two full stories (Taichung 2, Kaohsiung mayor) and the sources | Hand |
+| `js/taiwan-seats-stories.js` | The three full stories (Taichung 2, Kaohsiung mayor, Taipei mayor) and the sources | Hand |
 | `js/taiwan-seats-platforms.js`, `js/taiwan-seats-towns.js` | What winners proposed. Not evidence of why they won | Taiwan Policy Atlas and official bulletins |
 | `data/taiwan-seats/` | Boundary files the build script reads | taiwan-atlas |
 
@@ -38,6 +38,8 @@ The first version, with its English text, is in `drafts/taiwan-seats-original/` 
 - If no source explains a result, add nothing. The page then says so.
 
 ## Known gaps
+
+- Taipei mayor story: events between elections carry an "effect on each side" list (`impact` in `js/taiwan-seats-stories.js`): `[who, party, up|down|mixed|unclear, grade, who says so, basis, text, [sources]]`, graded like causes. An empty list prints that no source assessed the event. The 2026 poll chart reads `polls`; most figures come from Wikipedia's poll table, and the May, August and October TVBS and TPOC numbers were checked against the original reports. Events run from the 1994 DPP primary onward; several 1994–2006 steps rest on Wikipedia, and some sources were unreachable (Taiwan Review 1999, SCMP, The Diplomat), so their claims are left out.
 
 - Presidential county causes exist only for 2024, in Hsinchu County, Taipei, Hualien and Taitung (Kinmen has background only). Hualien and Taitung rest on a 2023 article about indigenous villages in general.
 - Most legislative and township results have no researched cause. Councils have none.
