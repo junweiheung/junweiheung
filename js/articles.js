@@ -1060,7 +1060,7 @@ window.BOTTLENECK = {
       category: "History",
       date: "2026-12-03",
       readMins: 5,
-      dek: "This page is in Chinese. A map of every district legislator, mayor, presidential vote, council and township head in Taiwan. Open a seat to see who won each time, what the winner stood for, and whether any source explains the result. Each explanation is graded: tested with data, an analyst's or reporter's view, or the politicians' own account.",
+      dek: "This page is in Chinese. A map of every district legislator, mayor, presidential vote, council and township head in Taiwan, plus the 31 recall votes of 2025. Open a seat to see who won each time, what the winner stood for, and whether any source explains the result. Each explanation is graded: tested with data, an analyst's or reporter's view, or the politicians' own account.",
       summary: "An interactive map in Chinese: every result, and how good the evidence is for why each side won or lost",
       thumb: "../images/thumbs/taiwan-seats.svg",
       stats: [
@@ -1071,10 +1071,79 @@ window.BOTTLENECK = {
       ],
       // A history explainer about Taiwan's elections. It profiles no company.
       chain: []
+    },
+    {
+      id: "western-jin",
+      href: "explainers/western-jin.html",
+      title: "Western Jin: How China Was United and Lost Again, 265–318",
+      short: "Western Jin",
+      kicker: "Explainer",
+      topic: "Western Jin",
+      category: "History",
+      date: "2026-12-08",
+      readMins: 25,
+      dek: "In 280 the Sima family reunited China. Thirty-six years later their dynasty had lost the north. A scrolling map of the War of the Eight Princes and the rise of the northern peoples, with fourteen lives to follow through it, all eight princes among them.",
+      summary: "A scrolling map of Jin from the conquest of Wu to the fall of Chang'an, with fourteen lives to follow through it, the eight princes among them",
+      thumb: "../images/thumbs/western-jin.svg",
+      stats: [
+        { big: "280", text: "Jin conquers Wu, and China has one ruler for the first time since the Yellow Turbans." },
+        { big: "8", text: "Princes of the Sima family who fought each other for the emperor between 291 and 306. None survived it for long." },
+        { big: "311", text: "Liu Yuan's Han state takes Luoyang and captures the emperor; Chang'an follows in 316." },
+        { big: "589", text: "When China was next reunited, after almost three centuries of north and south." }
+      ],
+      // A history explainer about China, the companion to three-kingdoms. It profiles no company.
+      chain: []
+    },
+    {
+      id: "card-abroad",
+      href: "explainers/card-abroad.html",
+      title: "Swiping Abroad: What a Singapore Card Really Costs in the US",
+      short: "Swiping abroad",
+      kicker: "Explainer",
+      topic: "Personal finance",
+      category: "Personal finance",
+      date: "2026-12-08",
+      readMins: 10,
+      dek: "Buy something in America with a Singapore card and somebody has to turn your Singapore dollars into US dollars. Who does it decides what you pay: about 3.25% on most bank cards, often far more if you press \u201CPay in SGD\u201D, and close to nothing on a no-fee card or a currency wallet.",
+      summary: "Where the money goes when you spend US dollars on a Singapore card: bank fees, the pay-in-SGD trap, Trust, YouTrip and bank currency wallets, cash, and a calculator",
+      thumb: "../images/thumbs/card-abroad.svg",
+      stats: [
+        { big: "3.25%", text: "What most Singapore bank cards add to a foreign-currency purchase: 1% from Visa or Mastercard, 2.25% for the bank." },
+        { big: "7.6%", text: "Average markup for paying in your home currency, in one study of 1,500 card transactions." },
+        { big: "0%", text: "The foreign-transaction fee on Trust cards, YouTrip and DBS or UOB currency wallets." },
+        { big: "2.95%", text: "Net cost of US spending on the DBS Live Fresh Student Card: a 3.25% fee, 0.3% back." }
+      ],
+      // A consumer-payments explainer for Singapore card holders. It compares card products but
+      // profiles no company, so nothing is added to the company map.
+      chain: []
+    },
+    {
+      id: "china-capacity",
+      href: "explainers/china-capacity.html",
+      title: "The Machine That Built Too Much: China's Economy, Event by Event",
+      short: "China's overcapacity",
+      kicker: "Explainer",
+      topic: "China's economy",
+      category: "Economic history",
+      date: "2026-12-08",
+      readMins: 24,
+      dek: "For thirty years the same system turned China from one of the world's poorest countries into its biggest manufacturer. Since 2008 it has kept building, and now it builds more than its own people buy. China's economy from 1978 to 2026, one event at a time, with a toy island of car factories as a guide.",
+      summary: "A scrollytelling timeline of China's economy from reform and opening to the 2020s price wars, with an island model of why the growth machine now overbuilds",
+      thumb: "../images/thumbs/china-capacity.svg",
+      stats: [
+        { big: "2.8%\u21920.7%", text: "China's yearly productivity growth in the decade before 2008 and from 2009 to 2018, by one World Bank estimate." },
+        { big: "46%", text: "Investment's share of China's GDP in 2010\u201311, its highest on record. Households got about 35%." },
+        { big: "\u221221.6%", text: "Fall in property development investment in January\u2013October 2026." },
+        { big: "66.2%", text: "How much of its capacity China's car industry used in the third quarter of 2026." }
+      ],
+      // A history of China's economy and the research on its overcapacity. Profiles no company.
+      chain: []
     }
   ],
 
   related: [
+    ["china-capacity", "seigniorage", "What happens to prices when new money goes to producers rather than to buyers"],
+    ["card-abroad", "forex", "The exchange rate a traveller pays is the forex market's price plus whoever converts the money"],
     ["indonesia-rupiah", "seigniorage", "Sukarno paid for his deficits by printing money until prices rose 1,136% a year"],
     ["indonesia-rupiah", "forex", "How a floating rupiah is priced against the dollar"],
     ["indonesia-rupiah", "index-weights", "MSCI has proposed dropping Indonesia from the emerging-market indexes that index funds copy"],

@@ -1,0 +1,51 @@
+/* Page-specific styles for the card-abroad explainer. Shared: bottleneck.css + article.css. */
+:root{--up:#1f7a45;--dn:#c2412d}
+
+/* ---------- Note box ---------- */
+.note{border-left:3px solid var(--blue);background:#fff;padding:18px 22px;margin:30px 0;font-family:var(--sans);font-size:15px;line-height:1.6;color:var(--ink2)}
+.note b.h{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.fig figcaption a,.note a{color:inherit;text-decoration-color:var(--gold)}
+
+/* ---------- Segmented buttons ---------- */
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:6px;overflow:hidden;width:max-content;max-width:100%}
+.seg button{font-family:var(--sans);font-size:12.5px;font-weight:700;background:#f3efe6;color:var(--ink2);border:0;padding:7px 11px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* ---------- Part 1: who converts; Part 4: options ---------- */
+.flow,.opt{display:grid;gap:12px;font-family:var(--sans)}
+.flow{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opt{grid-template-columns:minmax(0,1fr);margin:30px 0;gap:14px}
+.flow-c,.opt-c{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--c);padding:14px 14px 16px;min-width:0}
+.flow-k,.opt-k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
+.flow-c h3,.opt-c h3{font-size:16px;margin:0 0 6px;color:var(--ink)}
+.flow-c p,.opt-c p{font-size:13.5px;line-height:1.5;color:var(--ink2);margin:0}
+.opt-c p{font-size:14.5px;line-height:1.55}
+@media (max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.flow{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Bars (Part 6 and the calculator) ---------- */
+.net,.calc{font-family:var(--sans);font-size:13.5px}
+.bar-r{display:grid;grid-template-columns:190px minmax(0,1fr) 96px;gap:12px;align-items:center;padding:7px 0}
+.bar-n{color:var(--ink2);font-weight:600;line-height:1.3}
+.bar-n small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.bar-t{height:16px;background:#f0ede6;border-radius:3px;overflow:hidden}
+.bar-t i{display:block;height:100%;width:0;background:var(--grey);border-radius:3px;transition:width .6s ease}
+.bar-r.bad .bar-t i{background:var(--dn)}
+.bar-r.mid .bar-t i{background:var(--gold)}
+.bar-r.good .bar-t i{background:var(--up)}
+#netFig.in-view .bar-t i,.calc .bar-t i{width:var(--v)}
+.bar-v{font-weight:700;text-align:right;color:var(--ink)}
+.bar-v small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.calc-say{font-size:14px;line-height:1.55;color:var(--ink2);margin:0 0 10px;border-top:1px solid #eee;padding-top:14px}
+@media (max-width:560px){.bar-r{grid-template-columns:minmax(0,1fr) 84px}.bar-t{grid-column:1/-1;grid-row:2}}
+@media (prefers-reduced-motion:reduce){.bar-t i{transition:none}}
+
+/* ---------- Calculator controls ---------- */
+.px-ctl{display:flex;flex-direction:column;gap:10px;font-family:var(--sans);margin-bottom:16px}
+.px-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;min-width:0}
+.px-l{font-size:12.5px;font-weight:600;color:var(--muted)}
+.px-l b{color:var(--ink)}
+.px-slide{grid-template-columns:minmax(0,1fr)}
+.px-slide input{width:100%;accent-color:var(--blue)}
+@media (max-width:560px){.px-row{grid-template-columns:minmax(0,1fr)}}

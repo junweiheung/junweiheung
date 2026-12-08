@@ -19,7 +19,7 @@
       items: [['Stocks', 'index-weights'], ['Bonds', 'govt-bonds'], ['Bond maths', 'bond-pricing'], ['Currencies', 'forex'], ['Crypto', 'stablecoins'], ['Derivatives', 'derivatives'], ['Short selling', 'short-selling']] },
     { id: 'savers', x: 60, y: 450, w: 300, title: 'Savers and investors',
       note: 'People with money to lend or invest, and the choices in front of them.',
-      items: [['Where to save', 'risk-ladder'], ['Valuing a stock', 'valuation'], ['Reading a chart', 'chart-reading'], ['Odd ETFs', 'strange-etfs'], ['Which degree pays', 'degree-pay']] },
+      items: [['Where to save', 'risk-ladder'], ['Valuing a stock', 'valuation'], ['Reading a chart', 'chart-reading'], ['Odd ETFs', 'strange-etfs'], ['Which degree pays', 'degree-pay'], ['Spending abroad', 'card-abroad']] },
     { id: 'gov', x: 690, y: 40, w: 340, title: 'Governments and central banks',
       note: 'Who issues the money, borrows the most, and sets the price of borrowing.',
       items: [['Money', 'seigniorage'], ['Interest rates', 'bond-market']] },
@@ -28,7 +28,7 @@
       items: [['Settlement', 'cls'], ['Benchmarks', 'oil-window'], ['Insurance', 'pi-clubs']] },
     { id: 'crises', x: 1300, y: 80, w: 320, title: 'When it breaks',
       note: 'Bubbles, runs and currency crises, and what they left behind.',
-      items: [['Germany', 'schacht'], ['Japan', 'japan-bubble'], ['Asia', 'asian-crisis'], ['Indonesia', 'indonesia-rupiah'], ['Greece', 'greece-crisis'], ['War economy', 'ukraine-war-economy'], ['Bank runs', 'bank-run'], ['The pound', 'george-soros']] },
+      items: [['Germany', 'schacht'], ['Japan', 'japan-bubble'], ['Asia', 'asian-crisis'], ['Indonesia', 'indonesia-rupiah'], ['Greece', 'greece-crisis'], ['War economy', 'ukraine-war-economy'], ['Bank runs', 'bank-run'], ['The pound', 'george-soros'], ['China', 'china-capacity']] },
     { id: 'companies', x: 1300, y: 470, w: 330, title: 'Companies',
       note: 'How companies raise money from markets, and hand it back.',
       items: [['Raising', 'anthropic-ipo'], ['Returning', 'buybacks'], ['Comeback', 'amd'], ['Rivals', 'chip-share'], ['Collapse', 'enron'], ['Compounder', 'warren-buffett']] },
@@ -40,7 +40,7 @@
       items: [['Glass cloth', 'glass-cloth'], ['Iodine', 'iodine']] },
     { id: 'beyond', x: 60, y: 920, w: 320, title: 'Beyond finance',
       note: 'Stories off the money map.',
-      items: [['Neurotech', 'implants'], ['AD 184–280', 'three-kingdoms'], ['210–180 BC', 'chu-han'], ['Halal food', 'halal'], ['Taiwan', 'taiwan-seats']] }
+      items: [['Neurotech', 'implants'], ['AD 184–280', 'three-kingdoms'], ['AD 265–318', 'western-jin'], ['210–180 BC', 'chu-han'], ['Halal food', 'halal'], ['Taiwan', 'taiwan-seats']] }
   ];
   const ARROWS = [
     ['savers', 'hub', 'invest in'],

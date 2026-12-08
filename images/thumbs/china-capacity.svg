@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <style>
+    text{font-family:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+    .st{opacity:0;animation:in .45s ease-out forwards}
+    .s1{animation-delay:.2s}.s2{animation-delay:.5s}.s3{animation-delay:.8s}
+    .bar{transform-origin:left;transform:scaleX(0);animation:grow .9s ease-out forwards}
+    .b1{animation-delay:.3s}.b2{animation-delay:.5s}
+    .ln{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.6s ease-out .2s forwards}
+    @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    @keyframes grow{to{transform:scaleX(1)}}
+    @keyframes draw{to{stroke-dashoffset:0}}
+    @media (prefers-reduced-motion:reduce){.st{animation:none;opacity:1}.bar{animation:none;transform:none}.ln{animation:none;stroke-dashoffset:0}}
+  </style>
+  <rect width="1600" height="900" fill="#0d0d0f"/>
+  <text x="120" y="130" fill="#fff" font-size="56" font-weight="700">The machine that built too much</text>
+  <text x="120" y="184" fill="#8d8a84" font-size="28">China’s economy, 1978–2026, event by event</text>
+
+  <!-- investment vs household spending, % of GDP -->
+  <g transform="translate(120,250)">
+    <text x="0" y="0" fill="#8d8a84" font-size="22" font-weight="600">Share of GDP</text>
+    <line x1="0" y1="330" x2="820" y2="330" stroke="#2e2e34" stroke-width="2"/>
+    <polyline class="ln" fill="none" stroke="#e8a33b" stroke-width="6" stroke-linejoin="round" points="0,198 140,214 280,226 400,178 520,96 600,90 700,152 820,170"/>
+    <polyline class="ln" fill="none" stroke="#6f9cf0" stroke-width="6" stroke-linejoin="round" points="0,108 140,60 280,92 400,140 520,252 600,240 700,190 820,180"/>
+    <text class="st s2" x="530" y="80" fill="#f0b85a" font-size="24" font-weight="700">Investment 46%</text>
+    <text class="st s2" x="430" y="290" fill="#8fb4f5" font-size="24" font-weight="700">Households 35%</text>
+    <text x="0" y="370" fill="#8d8a84" font-size="20">1978</text><text x="820" y="370" fill="#8d8a84" font-size="20" text-anchor="end">2024</text>
+  </g>
+
+  <!-- island bars -->
+  <g transform="translate(1040,300)" class="st s1">
+    <rect x="0" y="-50" width="440" height="330" rx="16" fill="#151a16"/>
+    <text x="28" y="0" fill="#7fc79a" font-size="22" font-weight="800" letter-spacing="3">ON THE ISLAND</text>
+    <text x="28" y="66" fill="#cfcbc3" font-size="24" font-weight="600">Factories</text>
+    <rect x="28" y="84" width="384" height="22" rx="11" fill="#1f1f24"/>
+    <rect class="bar b1" x="28" y="84" width="384" height="22" rx="11" fill="#d0563c"/>
+    <text x="28" y="160" fill="#cfcbc3" font-size="24" font-weight="600">Housing</text>
+    <rect x="28" y="178" width="384" height="22" rx="11" fill="#1f1f24"/>
+    <rect class="bar b2" x="28" y="178" width="295" height="22" rx="11" fill="#4fa06e"/>
+    <line x1="323" y1="70" x2="323" y2="214" stroke="#e9e6df" stroke-width="3"/>
+    <text x="323" y="248" fill="#e9e6df" font-size="20" text-anchor="middle">target</text>
+  </g>
+  <text class="st s3" x="1480" y="820" fill="#b8892b" font-size="22" font-weight="700" text-anchor="end">Capacity in cars, Q3 2026: 66%</text>
+</svg>

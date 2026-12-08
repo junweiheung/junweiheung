@@ -38,7 +38,8 @@ window.BOTTLENECK_COUNTRIES = {
       articles: [
         { title: "Lending to governments: US Treasuries vs Singapore's bonds", href: "explainers/govt-bonds.html" },
         { title: "The saver's ladder: from fixed deposits to stocks", href: "explainers/risk-ladder.html" },
-        { title: "What a degree pays: NUS, NTU and SMU", href: "explainers/degree-pay.html" }
+        { title: "What a degree pays: NUS, NTU and SMU", href: "explainers/degree-pay.html" },
+        { title: "Swiping abroad: what a Singapore card costs in the US", href: "explainers/card-abroad.html" }
       ]
     },
     "Germany": {
@@ -55,7 +56,9 @@ window.BOTTLENECK_COUNTRIES = {
     "China": {
       articles: [
         { title: "Three Kingdoms: how the Han empire broke apart", href: "explainers/three-kingdoms.html" },
-        { title: "Chu and Han: from the First Emperor's death to Empress Lü's", href: "explainers/chu-han.html" }
+        { title: "Western Jin: China united and lost again", href: "explainers/western-jin.html" },
+        { title: "Chu and Han: from the First Emperor's death to Empress Lü's", href: "explainers/chu-han.html" },
+        { title: "The machine that built too much: China's economy, 1978–2026", href: "explainers/china-capacity.html" }
       ]
     },
     "Thailand": {

@@ -645,3 +645,34 @@ applyStatic();
   build();
   langHooks.push(build);
 })();
+
+/* ================= THE CLANS: an ARIA tablist, one side at a time ================= */
+(function () {
+  const box = document.getElementById('clanTabs'); if (!box) return;
+  const tabs = [...box.querySelectorAll('[role=tab]')], ind = box.querySelector('.tk-clanind');
+  function select(i, focus) {
+    tabs.forEach((t, j) => {
+      const on = i === j;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    const t = tabs[i];
+    ind.style.transform = `translateX(${t.offsetLeft}px)`; ind.style.width = t.offsetWidth + 'px';
+    ind.style.background = t.style.getPropertyValue('--fc');
+    if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: t.offsetLeft - 24, behavior: reduced ? 'auto' : 'smooth' });
+    if (focus) t.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(i));
+    t.addEventListener('keydown', (e) => {
+      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (n === undefined) return;
+      e.preventDefault(); select((n + tabs.length) % tabs.length, true);
+    });
+  });
+  const cur = () => Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
+  addEventListener('resize', () => select(cur()));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => select(cur()));
+  langHooks.push(() => select(cur()));   // tab labels change width with the language
+  select(0);
+})();

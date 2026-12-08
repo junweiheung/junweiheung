@@ -2,11 +2,11 @@
    Share links: #/<level>/<year>[/<seat>[/<event>]]   e.g. #/ly/2024/taichung-city-2/recall-2021 */
 (function () {
   'use strict';
-  var R = window.TS_RESULTS, G = window.TS_GEO, STORIES = window.TS_STORIES, SRC = window.TS_SOURCES, REASONS = window.TS_REASONS, PLANS = window.TS_PLATFORMS;
+  var R = window.TS_RESULTS, RC = (window.TS_RESULTS.recall = window.TS_RECALL), G = window.TS_GEO, STORIES = window.TS_STORIES, SRC = window.TS_SOURCES, REASONS = window.TS_REASONS, PLANS = window.TS_PLATFORMS;
   var $ = function (id) { return document.getElementById(id); };
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var small = matchMedia('(max-width:900px)');
-  var COL = { KMT: '#2b59b0', DPP: '#4da673', IND: '#8d8980', OTH: '#c7701c' };
+  var COL = { KMT: '#2b59b0', DPP: '#4da673', IND: '#8d8980', OTH: '#c7701c' }, TIE = '#d9cfb8';
   var NONE = '#e8e5dd';
 
   // The official files write a few rare characters as codes, such as @2F97F@
@@ -17,7 +17,7 @@
   // ---------- Words ----------
   var TITLE = '臺灣選區誌';
   var SIDES = { W: '勝因', L: '敗因', X: '其他候選人' };
-  var LEVELS = { ly: '立法委員', head: '縣市長', pres: '總統', council: '縣市議會', town: '鄉鎮市長' };
+  var LEVELS = { ly: '立法委員', recall: '罷免', head: '縣市長', pres: '總統', council: '縣市議會', town: '鄉鎮市長' };
   var PARTY = { KMT: '國民黨', DPP: '民進黨', TPP: '民眾黨', PFP: '親民黨', NP: '新黨', TSU: '台聯', NPP: '時代力量', TSP: '台灣基進', NPSU: '無黨團結聯盟', IND: '無黨籍' };
   var T = {
     hatch: '選區已重劃，無法對照', nov: '無此項選舉', prov: '法院正在重新計票，結果可能變動。中選會已於2026年12月4日依原計票結果公告當選人。', cec: '中央選舉委員會',
@@ -80,6 +80,14 @@
     f.r = { id: slug(p.COUNTYENG + ' ' + n), key: e[0], county: c, name: c + '第' + n + '選舉區' };
     return f;
   });
+  // The legislature opens on counties, coloured by who won most of their seats; a county opens on its districts
+  // Township heads work the same way: counties coloured by the party holding most township heads, then the townships
+  var AGG = { ly: true, town: true };
+  var CTY = COUNTIES.map(function (f) { return { type: 'Feature', properties: {}, geometry: f.geometry, r: { id: f.r.id, key: f.r.key, county: f.r.key, name: f.r.key, agg: true } }; });
+  function aggCounty(id) { return CTY.find(function (f) { return f.r.id === id; }); }
+  function inCounty(level, key) { // the seats a county opens on; for township heads only places that elect one
+    return (level === 'ly' ? LYS : TOWNS).filter(function (f) { return f.r.county === key && (level === 'ly' || years('town').some(function (y) { return townIndex[y][f.r.key]; })); });
+  }
 
   // ---------- Projection: Taiwan and Penghu together, Kinmen and Lienchiang in boxes ----------
   var ISLES = { '金門縣': [0, 150, 120, 110], '連江縣': [0, 0, 120, 110] };
@@ -99,19 +107,28 @@
 
   // ---------- Results ----------
   function years(level) { return Object.keys(R[level]).sort(); }
-  function shapes(level, y) { return level === 'ly' ? LYS : level === 'town' ? TOWNS : R[level][y].old ? OLDCOUNTIES : COUNTIES; }
+  function shapes(level, y) { return level === 'ly' || level === 'recall' ? LYS : level === 'town' ? TOWNS : R[level][y].old ? OLDCOUNTIES : COUNTIES; }
   var townIndex = {};
-  Object.keys(R.town).forEach(function (y) { var o = townIndex[y] = {}; Object.keys(R.town[y].areas).forEach(function (k) { o[k.slice(0, 3) + base(k.slice(3))] = R.town[y].areas[k]; }); });
+  var townSeats = {}; // township heads won, by party, by county
+  Object.keys(R.town).forEach(function (y) {
+    var o = townIndex[y] = {}, t = townSeats[y] = {};
+    Object.keys(R.town[y].areas).forEach(function (k) {
+      var a = R.town[y].areas[k], w = a.c.find(function (c) { return c[4]; }) || a.c[0], c = t[k.slice(0, 3)] = t[k.slice(0, 3)] || {};
+      o[k.slice(0, 3) + base(k.slice(3))] = a;
+      if (w) c[w[1]] = (c[w[1]] || 0) + 1;
+    });
+  });
   function result(level, y, r) {
     if (!R[level][y]) return null;
+    if (r.agg) { var t = level === 'ly' ? R.ly[y].seats : townSeats[y]; return t ? t[r.key] || null : null; }
     var a = level === 'town' ? townIndex[y][r.key] : R[level][y].areas[r.key];
     return a || null;
   }
   function lead(level, a) { // {p: party, close: bool} for colouring
-    if (!a) return null;
-    if (level === 'council') {
+    if (!a || level === 'recall') return null;
+    if (level === 'council' || !a.c) {
       var e = Object.entries(a).sort(function (x, y) { return y[1] - x[1]; }), sum = d3.sum(e, function (x) { return x[1]; });
-      return { p: e[0][0], close: e[0][1] * 2 <= sum, seats: e, sum: sum };
+      return { p: e[0][0], close: e[0][1] * 2 <= sum, tie: !!e[1] && e[1][1] === e[0][1], seats: e, sum: sum };
     }
     var c = a.c[0], d = a.c[1];
     return { p: c[1], close: !!d && c[3] - d[3] < 5 };
@@ -123,6 +140,54 @@
     if (level === 'council') return R.council[y].src[/^(臺北|新北|桃園|臺中|臺南|高雄)市/.test(r.key) ? 'T1' : 'T2'];
     if (level === 'town') return R.town[y].src[/^(臺北|新北|桃園|臺中|臺南|高雄)市/.test(r.key) ? 'D1' : 'D2'];
     return R[level][y].src;
+  }
+
+  // ---------- The 2025 recall votes ----------
+  Object.values(RC['2025'].areas).forEach(function (a) { if (a.mayor) a.mayor.isMayor = true; });
+  function passed(x) { return x.ag > x.dis && x.ag * 4 >= x.e; } // more for than against, and for reaches a quarter of electors
+  function share(v, x) { return (100 * v / (x.ag + x.dis)).toFixed(1); }
+  var BANDS = [[65, 1, '65%以上'], [60, 0.75, '60%–65%'], [55, 0.52, '55%–60%'], [50, 0.32, '50%–55%']];
+  function recallFill(a) {
+    if (passed(a)) return COL.OTH;
+    var d = 100 * a.dis / (a.ag + a.dis), b = BANDS.find(function (x) { return d >= x[0]; }) || BANDS[3];
+    return d3.interpolateRgb('#fff', COL[a.p] || COL.IND)(b[1]);
+  }
+  function recallKey() {
+    var as = RC['2025'].areas, ks = Object.keys(as), xs = ks.map(function (k) { return as[k]; }), fs = LYS.filter(function (f) { return as[f.r.key]; });
+    var over = xs.filter(function (x) { return !passed(x) && x.ag * 4 >= x.e; });
+    var li = function (c, s) { return '<li><span class="sw" style="background:' + c + '"></span>' + s + '</li>'; };
+    var h = '<h2>2025年罷免投票</h2><p class="long">2025年7月26日與8月23日，' + xs.length + '名國民黨區域立委面臨罷免投票，' + (xs.some(passed) ? '' : '全部未通過') + '。新竹市長高虹安的罷免案7月26日同日投票，也未通過。</p>';
+    h += '<p class="long">罷免要通過，同意票須多於不同意票，且達選舉人總數四分之一。顏色越深，不同意罷免的比例越高。</p><ul>';
+    BANDS.forEach(function (b) { h += li(d3.interpolateRgb('#fff', COL.KMT)(b[1]), '不同意罷免' + b[2]); });
+    h += li(NONE, '沒有罷免投票') + '</ul>';
+    h += '<p class="long">合計同意罷免' + num(d3.sum(xs, function (x) { return x.ag; })) + '票，不同意' + num(d3.sum(xs, function (x) { return x.dis; })) + '票。' + (over.length ? '同意票過了四分之一門檻、但不同意票較多：' + over.map(function (x) { return x.n; }).join('、') + '。' : '') + '</p>';
+    h += '<select id="find" aria-label="尋找選區"><option value="">尋找罷免選區</option>' + fs.sort(function (a, b) { return a.r.name.localeCompare(b.r.name, 'zh-Hant', { numeric: true }); })
+      .map(function (f) { return '<option value="' + f.r.id + '">' + esc(f.r.name + '（' + as[f.r.key].n + '）') + '</option>'; }).join('') + '</select>';
+    var S = RC['2025'].src;
+    h += '<p class="long credit">資料來源：中央選舉委員會公告（' + link(S['2025-07-26'], '7月26日') + '、' + link(S['2025-08-23'], '8月23日') + '、' + link(S.mayor, '新竹市長') + '）；界線：' + link('https://github.com/dkaoster/taiwan-atlas', '內政部，taiwan-atlas') + '。</p>';
+    $('keybox').innerHTML = h;
+  }
+  SRC['cec-726'] = ['中央選舉委員會，2025年7月26日罷免投票結果', RC['2025'].src['2025-07-26']];
+  SRC['cec-hc'] = ['中央選舉委員會，新竹市長罷免投票結果', RC['2025'].src.mayor];
+  SRC['cec-ly2024'] = ['中央選舉委員會，2024年立委選舉', cecLink(R.ly['2024'].src)];
+  // One recall vote as a timeline step, the way the Kaohsiung story shows Han Kuo-yu's recall. The Commission has no
+  // township figures for 2025, so the map shades the whole seat (as the Taichung 2 story does).
+  function recallStep(x, key, inSeat) {
+    var won = R.ly['2024'].areas[key], c = !x.isMayor && won && won.c.find(function (c) { return c[0].replace(/\s/g, '') === x.n; });
+    var cec = [x.isMayor ? 'cec-hc' : x.d === '2025-07-26' ? 'cec-726' : 'cec-823'], bl = [], nums = [];
+    if (inSeat) bl.push(['fact', x.n + (passed(x) ? '遭罷免。' : '保住席次。') + '2025年7月與8月，全臺共31名國民黨立委面臨罷免投票，無一通過。', cec.concat('reporter-823')]);
+    bl.push(['calc', x.ag * 4 >= x.e ? '同意票已達選舉人總數四分之一的門檻，但不同意票較多，因此' + (passed(x) ? '通過' : '否決') + '。'
+      : '同意票未達選舉人總數四分之一的門檻（' + num(Math.ceil(x.e / 4)) + '票）' + (x.ag > x.dis ? '' : '，不同意票也較多') + '，因此否決。', cec]);
+    if (c) nums.push(['calc', x.n + '在2024年當選時得' + num(c[2]) + '票；這次不同意罷免' + num(x.dis) + '票，' + (x.dis >= c[2] ? '多於' : '少於') + '當年得票；同意罷免' + num(x.ag) + '票。', cec.concat('cec-ly2024')]);
+    return { id: (x.isMayor ? 'mayor-' : '') + 'recall-2025', y: '2025', date: x.d, type: 'recall', national: true, skip: true, isRecall: true, recall: SRC[cec[0]][1],
+      title: inSeat ? '罷免案' + (passed(x) ? '通過' : '未通過') : (x.isMayor ? '新竹市長' : '立委') + x.n + '（' + pname(x.p) + '）罷免案' + (passed(x) ? '通過' : '未通過'),
+      auto: { agree: x.ag, against: x.dis, e: x.e, t: (100 * x.tot / x.e).toFixed(2) }, blocks: bl, nums: nums };
+  }
+  function recallStory(f) {
+    var a = RC['2025'].areas[f.r.key], xs = a ? [a].concat(a.mayor || []) : [];
+    return { auto: true, recall: true, title: f.r.name, region: f,
+      dek: (a ? '' : '此選區2025年沒有罷免投票。') + '<a href="#/ly/2024/' + f.r.id + '">看此選區的完整選舉歷史 →</a>',
+      steps: xs.map(function (x) { return recallStep(x, f.r.key, false); }) };
   }
 
   // ---------- Map drawing ----------
@@ -167,28 +232,30 @@
   function drawInsets() {
     gIn.selectAll('rect').data(Object.keys(ISLES)).join('rect').attr('class', 'inset').attr('vector-effect', 'non-scaling-stroke')
       .attr('x', function (k) { return ISLES[k][0]; }).attr('y', function (k) { return ISLES[k][1]; }).attr('width', 120).attr('height', 110)
-      .on('click', function (e, k) { var f = shapes(state.level, state.year).find(function (x) { return x.r.county === k; }); if (f && state.level !== 'town') go({ seat: f.r.id, step: null }); });
+      .on('click', function (e, k) { var f = view(state.level, state.year).find(function (x) { return x.r.county === k; }); if (f && state.level !== 'town') open(f); });
     gIn.selectAll('text').data(Object.keys(ISLES)).join('text').attr('x', function (k) { return ISLES[k][0] + 7; }).attr('y', function (k) { return ISLES[k][1] + 102; }).attr('font-size', 14)
       .text(function (k) { return k; });
   }
   function drawLevel(level, y, o) { // o: {sel: region id, blank: true, flip: true}
     o = o || {};
     var prev = years(level)[years(level).indexOf(y) - 1], flips = 0;
-    var fs = shapes(level, y).slice();
+    var fs = view(level, y).slice(), ck = AGG[level] && state.county && !o.sel && aggCounty(state.county).r.key;
+    var sf = o.sel && fs.find(function (f) { return f.r.id === o.sel; }), sc = AGG[level] && sf && sf.r.county; // a seat's own county stays in view, in full colour
     var sel = gMap.selectAll('path').data(fs, function (f) { return level + f.r.id; });
     sel.exit().remove();
     sel.enter().append('path').attr('d', draw).attr('fill', NONE)
       .on('pointermove', function (e, f) { if (e.pointerType === 'mouse') tip(e, f); }).on('pointerleave', hideTip)
-      .on('click', function (e, f) { hideTip(); if (!e.defaultPrevented) go({ seat: f.r.id, step: null }); })
+      .on('click', function (e, f) { hideTip(); if (!e.defaultPrevented) open(f); })
       .merge(sel).each(function (f) {
         var a = result(level, y, f.r), l = lead(level, a), b = prev && result(level, prev, f.r), flip = false;
         if (o.flip && l && b && !redrawn(level, a) && !redrawn(level, b)) flip = lead(level, b).p !== l.p;
         if (flip) flips++;
-        d3.select(this).attr('class', 'rg' + (flip ? ' flip' : '') + (o.sel === f.r.id ? ' sel' : o.sel ? ' dim' : ''))
-          .attr('fill', o.blank ? NONE : redrawn(level, a) || (level === 'ly' && !a) ? 'url(#hatch)' : l ? colour(l.p, l.close) : NONE);
+        var dark = sc && o.sel !== f.r.id && f.r.county === sc, fill = o.blank ? NONE : level === 'recall' ? (a ? recallFill(a) : NONE) : redrawn(level, a) || (level === 'ly' && !a) ? 'url(#hatch)' : l ? (l.tie ? TIE : colour(l.p, l.close)) : NONE;
+        d3.select(this).attr('class', 'rg' + (flip ? ' flip' : '') + (o.sel === f.r.id ? ' sel' : dark ? ' dark' : o.sel || (ck && f.r.county !== ck) ? ' dim' : ''))
+          .attr('fill', fill);
       });
     gMap.selectAll('path.flip,path.sel').raise();
-    gMesh.selectAll('path').data(level === 'ly' || level === 'town' ? [meshCounty] : []).join('path').attr('class', 'mesh').attr('d', main);
+    gMesh.selectAll('path').data(level === 'ly' || level === 'town' || level === 'recall' ? [meshCounty] : []).join('path').attr('class', 'mesh').attr('d', main);
     return flips;
   }
   function pins() {
@@ -255,9 +322,10 @@
   // ---------- Tooltip ----------
   function headline(level, y, r) {
     var a = result(level, y, r), l = lead(level, a);
+    if (level === 'recall') return a ? [a].concat(a.mayor || []).map(function (x) { return (x.isMayor ? '市長' : '') + x.n + '：不同意' + share(x.dis, x) + '%，' + (passed(x) ? '通過' : '否決'); }).join('；') : '2025年沒有罷免投票';
     if (!a) return T.nov;
     if (redrawn(level, a)) return T.hatch;
-    if (level === 'council') return l.seats.slice(0, 4).map(function (e) { return pname(e[0]) + ' ' + e[1]; }).join('、') + '（共' + l.sum + '席）';
+    if (level === 'council' || !a.c) return l.seats.slice(0, 4).map(function (e) { return pname(e[0]) + ' ' + e[1]; }).join('、') + '（共' + l.sum + '席）';
     return a.c[0][0] + '（' + pname(l.p) + '）' + a.c[0][3] + '%';
   }
   function tip(e, f) {
@@ -273,7 +341,7 @@
   // ---------- Stories ----------
   function storyFor(level, id) { return STORIES[level + '/' + id.replace('-pre2010', '')]; }
   function regionOf(level, id) { // look in both the current and the pre-2010 shapes
-    var pools = level === 'ly' ? [LYS] : level === 'town' ? [TOWNS] : [shapes(level, state.year), COUNTIES, OLDCOUNTIES];
+    var pools = level === 'ly' || level === 'recall' ? [LYS] : level === 'town' ? [TOWNS] : [shapes(level, state.year), COUNTIES, OLDCOUNTIES];
     for (var i = 0; i < pools.length; i++) { var f = pools[i].find(function (x) { return x.r.id === id; }); if (f) return f; }
     return null;
   }
@@ -420,6 +488,8 @@
       var a = result(level, y, f.r);
       return Object.assign(explain(level, f.r, ys, i), { id: y.replace('–', '-'), y: y, date: a.d || R[level][y].date || y, type: 'election', auto: a, provisional: y === '2026' && level === 'head' && /^(雲林縣|花蓮縣)$/.test(f.r.name), title: headlineTitle(level, a) });
     });
+    var rc = level === 'ly' && RC['2025'].areas[f.r.key];
+    if (rc) steps.push(recallStep(rc, f.r.key, true)); // the 2025 recall vote takes its place in the seat's timeline
     return { auto: true, title: f.r.name + (level === 'ly' || level === 'town' ? '' : '：' + { head: '縣市長', pres: '總統選舉', council: '議會' }[level]), steps: steps, region: f };
   }
   function headlineTitle(level, a) {
@@ -471,7 +541,7 @@
       v.c.slice(0, 4).forEach(function (c) { h += row(c[0], pname(c[1]), num(c[2]) + (c[3] == null ? '' : ' · ' + c[3] + '%'), c[3] == null ? 60 * c[2] / top : c[3], colour(c[1]), c[4]); });
     }
     h += '</div>';
-    src = step.auto ? link(cecLink(sourceOf(level, step.y, v, st.region.r)), T.cec) : step.manual ? step.manual.src.map(srcLink(st, step)).join('；') : link(cecLink(v.src), T.cec);
+    src = step.recall ? link(step.recall, '中央選舉委員會公告') : step.auto ? link(cecLink(sourceOf(level, step.y, v, st.region.r)), T.cec) : step.manual ? step.manual.src.map(srcLink(st, step)).join('；') : link(cecLink(v.src), T.cec);
     h += '<div class="blk"><small>' + (v.t ? '<b>投票率</b> ' + v.t + '%' + (v.e ? '，選舉人' + num(v.e) + '人' : '') + '。' : '') + '資料來源：' + src + '</small></div>';
     if ((g = level === 'council' && step.auto ? null : gap(v))) {
       h += '<div class="blk calc"><p>差距' + num(g[0]) + '票' + (v.noShare ? '' : '（' + g[1].toFixed(2) + '個百分點）') + (v.agree != null && v.e ? '。同意票占選舉人' + (100 * v.agree / v.e).toFixed(2) + '%' : '') + '。</p><small><b>' + T.calc + '</b></small></div>';
@@ -550,13 +620,13 @@
   }
 
   function panelHTML(st) {
-    var h = '<div class="ptop"><button type="button" data-act="back">← 臺灣地圖</button><button type="button" data-act="copy">複製連結</button></div>';
+    var h = '<div class="ptop"><button type="button" data-act="back">← ' + (backTo() ? esc(backTo().r.name) : '臺灣地圖') + '</button><button type="button" data-act="copy">複製連結</button></div>';
     h += '<div class="intro"><h2>' + esc(st.title) + '</h2>' + (st.dek ? '<p class="dek">' + st.dek + '</p>' : !st.steps.length ? '<p class="warn">此處無此項選舉。六都的區長為官派，僅六個山地原住民區長由民選產生。</p>'
       : OLD[st.region.r.county] && state.level !== 'ly' && state.level !== 'town' && state.level !== 'council' ? '<p class="warn">2010年12月25日縣市合併。合併前後的結果分開呈現，並保留當時名稱。來源：' + link(SRC['cna-merger'][1], SRC['cna-merger'][0]) + '</p>' : '');
     if (st.eras) h += '<h3 class="sec">選區範圍沿革</h3><ul class="eras">' + st.eras.map(function (e) {
       return '<li><b>' + e[0] + '</b><span>' + e[1] + '<br><small>' + srcs(st, {}, e[2]) + '</small></span></li>'; }).join('') + '</ul>';
     var votes = st.steps.map(function (s, i) { return [s, voteOf(st, s), i]; }).filter(function (x) { return x[1]; });
-    if (votes.length > 1 && state.level !== 'council') {
+    if (votes.length > 1 && state.level !== 'council' && !st.recall) {
       var gs = votes.map(function (x) { return (gap(x[1]) || [0, 100])[1]; }), mx = d3.max(gs), bars = '', labs = '';
       votes.forEach(function (x, j) {
         var v = x[1], c = redrawn(state.level, v) && x[0].auto ? '#c9c5bb' : v.agree != null ? (v.agree > v.against ? COL.OTH : COL.IND) : colour(v.c[0][1]);
@@ -580,7 +650,7 @@
       h += '</article>';
     });
     h += '<div class="end">';
-    if (votes.length && state.level !== 'council') {
+    if (votes.length && state.level !== 'council' && !st.recall) {
       h += '<h3 class="sec">歷次投票比較</h3><div class="tblwrap" tabindex="0"><table><thead><tr><th>日期</th><th>勝方</th><th class="n">得票率</th><th class="n">票差</th><th class="n">投票率</th></tr></thead><tbody>' + votes.map(function (x) {
         var v = x[1], g = gap(v), re = v.agree != null;
         var w = re ? '罷免：' + (v.e && v.agree > v.against && v.agree >= v.e / 4 ? '通過' : '未通過') : esc(v.c[0][0]) + '<br><em>' + esc(pname(v.c[0][1])) + '</em>';
@@ -592,9 +662,16 @@
   }
 
   // ---------- State and routing ----------
-  var state = { level: 'ly', year: '2024', seat: null, step: null, flip: false }, story = null, active = -1, jump = false;
+  var state = { level: 'ly', year: '2024', seat: null, step: null, flip: false, county: null }, story = null, active = -1, jump = false;
   function hash() {
-    return '#/' + state.level + '/' + state.year.replace('–', '-') + (state.seat ? '/' + state.seat + (state.step ? '/' + state.step : '') : '');
+    return '#/' + state.level + '/' + state.year.replace('–', '-') + (state.seat ? '/' + state.seat + (state.step ? '/' + state.step : '') : state.county ? '/' + state.county : '');
+  }
+  function view(level, y) { return AGG[level] && !state.county && !state.seat ? CTY : shapes(level, y); } // what the map draws
+  function countyOf(f) { return CTY.find(function (c) { return c.r.key === f.r.county; }).r.id; }
+  function open(f) { // a county opens on its districts, unless it has only one
+    if (!f.r.agg) return go({ seat: f.r.id, step: null, county: AGG[state.level] ? countyOf(f) : null });
+    var ds = inCounty(state.level, f.r.key);
+    go(ds.length === 1 ? { seat: ds[0].r.id, step: null, county: f.r.id } : { county: f.r.id });
   }
   function mine() { return !location.hash || location.hash.indexOf('#/') === 0; } // other hashes are not map links
   function read() {
@@ -604,11 +681,12 @@
     state.year = ys.indexOf(y) >= 0 ? y : ys[ys.length - 1];
     state.seat = a[2] && regionOf(state.level, a[2]) ? a[2] : null;
     state.step = state.seat && a[3] || null;
+    state.county = !AGG[state.level] ? null : state.seat ? countyOf(regionOf(state.level, state.seat)) : a[2] && aggCounty(a[2]) ? a[2] : null;
   }
   function go(o) {
-    var opening = o.seat && !state.seat;
+    var opening = (o.seat && !state.seat) || (o.county && !state.county && !state.seat);
     Object.assign(state, o);
-    history[opening || o.seat === null ? 'pushState' : 'replaceState'](null, '', hash());
+    history[opening || o.seat === null || o.county === null ? 'pushState' : 'replaceState'](null, '', hash());
     render();
     if (opening) $('ts').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); // bring the whole map and story into view
   }
@@ -617,8 +695,12 @@
   // ---------- Screen ----------
   function render(quick) {
     $('ts').classList.toggle('story', !!state.seat);
-    $('levels').innerHTML = Object.keys(LEVELS).map(function (k) { return '<button type="button" role="tab" aria-controls="mapwrap" data-k="' + k + '" aria-selected="' + (k === state.level) + '" tabindex="' + (k === state.level ? 0 : -1) + '">' + LEVELS[k] + '</button>'; }).join('');
-    $('years').innerHTML = years(state.level).map(function (y) { return '<button type="button" role="radio" data-y="' + y + '" aria-checked="' + (y === state.year) + '" tabindex="' + (y === state.year ? 0 : -1) + '">' + y + '</button>'; }).join('');
+    var tab = state.level === 'recall' ? 'ly' : state.level; // the recall lives inside the legislature tab, as one more button beside its years
+    $('levels').innerHTML = Object.keys(LEVELS).filter(function (k) { return k !== 'recall'; }).map(function (k) { return '<button type="button" role="tab" aria-controls="mapwrap" data-k="' + k + '" aria-selected="' + (k === tab) + '" tabindex="' + (k === tab ? 0 : -1) + '">' + LEVELS[k] + '</button>'; }).join('');
+    var yb = years(tab).map(function (y) { return [y, y, tab === state.level && y === state.year]; });
+    if (tab === 'ly') years('recall').forEach(function (y) { yb.push(['recall:' + y, y + '罷免', state.level === 'recall']); });
+    yb.sort(function (a, b) { return a[1].localeCompare(b[1]); });
+    $('years').innerHTML = yb.map(function (b) { return '<button type="button" role="radio" data-y="' + b[0] + '"' + (b[0].indexOf('recall') === 0 ? ' class="rcl"' : '') + ' aria-checked="' + b[2] + '" tabindex="' + (b[2] ? 0 : -1) + '">' + b[1] + '</button>'; }).join('');
     var on = $('years').querySelector('[aria-checked=true]'); if (on) $('years').scrollLeft = on.offsetLeft - 120;
     svg.attr('aria-label', TITLE + '，' + LEVELS[state.level] + '，' + state.year);
     hideTip(); drawInsets();
@@ -628,32 +710,43 @@
     story = null; active = -1; $('panel').hidden = true; $('panel').innerHTML = '';
     clearDetail(); looking = '';
     var flips = drawLevel(state.level, state.year, { flip: state.flip });
-    pins(); keybox(flips); fit(WORLD, quick);
+    pins(); keybox(flips);
+    if (AGG[state.level] && state.county) look(box(aggCounty(state.county)), 0.06, quick); else fit(WORLD, quick);
   }
   function keybox(flips) {
-    var lv = state.level, n = {}, hatched = 0, empty = 0, fs = shapes(lv, state.year);
+    var lv = state.level, n = {}, hatched = 0, empty = 0, ties = 0, cty = AGG[lv] && state.county && aggCounty(state.county), top = AGG[lv] && !cty;
+    if (lv === 'recall') return recallKey();
+    var fs = cty ? inCounty(lv, cty.r.key) : view(lv, state.year), seats = {}, unit = lv === 'town' ? '個鄉鎮市' : '個選區', what = lv === 'town' ? '鄉鎮市' : '選區';
     fs.forEach(function (f) {
       var a = result(lv, state.year, f.r), l = lead(lv, a);
       if (!a) { empty++; return; }
+      if (top) l.seats.forEach(function (e) { var k = COL[e[0]] ? e[0] : e[0] === 'NPSU' ? 'IND' : 'OTH'; seats[k] = (seats[k] || 0) + e[1]; });
       if (redrawn(lv, a)) { hatched++; return; }
+      if (l.tie) { ties++; return; }
       var k = COL[l.p] ? l.p : l.p === 'NPSU' ? 'IND' : 'OTH'; n[k] = (n[k] || 0) + 1;
     });
+    if (top) n = seats;
+    var tc = lv === 'ly' && cty && result(lv, state.year, cty.r), then = tc ? d3.sum(Object.values(tc)) : 0;
+
     var li = function (c, s, cls) { return '<li><span class="sw ' + (cls || '') + '"' + (c ? ' style="background:' + c + '"' : '') + '></span>' + s + '</li>'; };
-    var h = '<h2>' + LEVELS[lv] + '，' + state.year + '</h2><p class="long">點選選區，看它的選舉歷史。' + (lv === 'council' ? '顏色代表各議會最大黨。' : '') + '</p><ul>';
-    ['DPP', 'KMT', 'OTH', 'IND'].forEach(function (k) { if (n[k]) h += li(COL[k], (k === 'OTH' ? '其他政黨' : pname(k)) + ' ' + n[k]); });
+    var h = cty ? '<button type="button" class="up" data-act="up">← 返回全國縣市</button><h2>' + esc(cty.r.name) + LEVELS[lv] + '，' + state.year + '</h2><p class="long">' + (then && then !== fs.length ? '當年有' + then + '席，選區範圍與今日不同；地圖以今日的' + fs.length + '個選區對照。' : '共' + fs.length + unit + '。') + '點選' + what + '，看它的選舉歷史。</p><ul>'
+      : '<h2>' + LEVELS[lv] + '，' + state.year + '</h2><p class="long">' + (top ? (lv === 'town' ? '顏色代表各縣市多數鄉鎮市長所屬的政黨。點選縣市，看它的各個鄉鎮市。' : '顏色代表各縣市多數席次所屬的政黨。點選縣市，看它的各個選區。') : '點選選區，看它的選舉歷史。' + (lv === 'council' ? '顏色代表各議會最大黨。' : '')) + '</p><ul>';
+    ['DPP', 'KMT', 'OTH', 'IND'].forEach(function (k) { if (n[k]) h += li(COL[k], (k === 'OTH' ? '其他政黨' : pname(k)) + ' ' + n[k] + (top ? '席' : '')); });
+    if (ties) h += li(TIE, '席次相同的縣市：' + ties + '個');
     if (hatched || (lv === 'ly' && empty)) h += li('', T.hatch, 'hatch');
     else if (empty) h += li(NONE, T.nov);
-    h += '</ul><p class="long">' + (lv === 'council' ? '淺色：沒有政黨過半' : '淺色：差距小於5個百分點') + '</p>';
+    h += '</ul><p class="long">' + (lv === 'council' || top ? '淺色：沒有政黨過半' : '淺色：差距小於5個百分點') + (top ? (lv === 'town' ? '。鄉鎮市長共' + d3.sum(Object.values(n)) + '席，含直轄市的山地原住民區長；六都其他區長為官派。' : '。區域立委共' + d3.sum(Object.values(n)) + '席，不含不分區與原住民立委。') : '') + '</p>';
     if (state.year === '2026') h += '<p class="long">' + (lv === 'town' ? '鄉鎮市長由各縣選舉委員會公告，本頁未逐一核對。' : link('https://www.cna.com.tw/news/aipl/202612040238.aspx', '中選會已於2026年12月4日審定公告當選人') + '。' + (lv === 'head' ? '<span class="prov">雲林、花蓮縣長選舉正由法院重新計票。</span>' : '')) + '</p>';
-    if (years(lv).indexOf(state.year) > 0) h += '<label><input type="checkbox" id="flip"' + (state.flip ? ' checked' : '') + '>' + '標示政黨輪替的選區' + (state.flip ? '：' + flips : '') + '</label>';
-    h += '<select id="find" aria-label="尋找選區"><option value="">尋找選區</option>' + fs.slice().sort(function (a, b) { return a.r.name.localeCompare(b.r.name, 'zh-Hant', { numeric: true }); })
+    if (years(lv).indexOf(state.year) > 0) h += '<label><input type="checkbox" id="flip"' + (state.flip ? ' checked' : '') + '>' + (top ? '標示多數政黨改變的縣市' : '標示政黨輪替的選區') + (state.flip ? '：' + flips : '') + '</label>';
+    var list = top ? shapes(lv, state.year) : fs;
+    h += '<select id="find" aria-label="尋找選區"><option value="">尋找選區</option>' + list.slice().sort(function (a, b) { return a.r.name.localeCompare(b.r.name, 'zh-Hant', { numeric: true }); })
       .map(function (f) { return '<option value="' + f.r.id + '">' + esc(f.r.name) + '</option>'; }).join('') + '</select>';
     var R0 = R[lv][state.year], first = Object.values(R0.areas)[0], one = typeof R0.src === 'string' ? R0.src : R0.src ? R0.src.T1 || R0.src.D2 : first.src;
     h += '<p class="long credit">資料來源：' + link(cecLink(one), T.cec) + '；界線：' + link('https://github.com/dkaoster/taiwan-atlas', '內政部，taiwan-atlas') + '。</p>';
     $('keybox').innerHTML = h;
   }
   function openStory(quick) {
-    var f = regionOf(state.level, state.seat), st = storyFor(state.level, state.seat) || autoStory(state.level, f);
+    var f = regionOf(state.level, state.seat), st = storyFor(state.level, state.seat) || (state.level === 'recall' ? recallStory(f) : autoStory(state.level, f));
     story = st; active = -1;
     var p = $('panel'); p.hidden = false; p.innerHTML = panelHTML(st); p.setAttribute('aria-label', st.title);
     drawLevel(state.level, state.year, { sel: f.r.id });
@@ -661,7 +754,7 @@
     var i = st.steps.findIndex(function (s) { return s.id === state.step; });
     if (i < 0 && st.auto) i = st.steps.findIndex(function (s) { return s.y === state.year; });
     looking = '';
-    if (st.auto) look(box(f), 0.9, quick);
+    if (st.auto) look(state.county ? box(aggCounty(state.county)) : box(f), state.county ? 0.06 : 0.9, quick);
     if (state.step && i >= 0) scrollToStep(i, true); else { p.scrollTop = 0; setStep(st.auto && i >= 0 ? i : 0, true); }
     if (!quick) p.focus({ preventScroll: true });
   }
@@ -675,7 +768,8 @@
     active = i;
     var s = story.steps[i], msg = '';
     document.querySelectorAll('.step').forEach(function (e) { e.classList.toggle('on', +e.dataset.i === i); });
-    if (story.auto) { drawLevel(state.level, s.y, { sel: regionFor(s.y) }); clearDetail(); gTxt.selectAll('*').remove(); } else msg = drawScene(story, s);
+    if (s.isRecall) { drawLevel('recall', '2025', { sel: state.seat }); clearDetail(); gTxt.selectAll('*').remove(); msg = '官方資料庫未收錄各鄉鎮市區的罷免結果，故整個選區以單一顏色顯示：顏色越深，不同意罷免的比例越高。'; }
+    else if (story.auto) { drawLevel(state.level, s.y, { sel: regionFor(s.y) }); clearDetail(); gTxt.selectAll('*').remove(); } else msg = drawScene(story, s);
     $('sceneCap').innerHTML = '<b>' + esc(story.title) + '</b>' + esc(day(s.date)) + (msg ? '。' + msg : '');
     if (!still) { state.step = s.id; history.replaceState(null, '', hash()); }
   }
@@ -685,14 +779,19 @@
   }
   function locator(f) {
     var b = box(f), x = (b[0][0] + b[1][0]) / 2, y = (b[0][1] + b[1][1]) / 2, r = Math.max(b[1][0] - b[0][0], b[1][1] - b[0][1], 90) / 2 + 12;
-    $('locator').innerHTML = '<svg viewBox="' + [WORLD[0][0] - 20, -20, WORLD[1][0] - WORLD[0][0] + 40, WORLD[1][1] + 40].join(' ') + '" aria-hidden="true"><path d="' + COUNTIES.map(draw).join('') + '" fill="#c9c5bb"/><rect x="' + (x - r) + '" y="' + (y - r) + '" width="' + 2 * r + '" height="' + 2 * r + '" fill="none" stroke="#111" stroke-width="22"/></svg><span>返回臺灣地圖</span>';
+    $('locator').innerHTML = '<svg viewBox="' + [WORLD[0][0] - 20, -20, WORLD[1][0] - WORLD[0][0] + 40, WORLD[1][1] + 40].join(' ') + '" aria-hidden="true"><path d="' + COUNTIES.map(draw).join('') + '" fill="#c9c5bb"/><rect x="' + (x - r) + '" y="' + (y - r) + '" width="' + 2 * r + '" height="' + 2 * r + '" fill="none" stroke="#111" stroke-width="22"/></svg><span>返回' + (backTo() ? esc(backTo().r.name) : '臺灣地圖') + '</span>';
   }
 
   // ---------- Events ----------
-  function setLevel(k) { var ys = years(k); go({ level: k, year: ys.indexOf(state.year) >= 0 ? state.year : ys[ys.length - 1], seat: null, step: null }); }
+  function setLevel(k) { var ys = years(k); go({ level: k, year: ys.indexOf(state.year) >= 0 ? state.year : ys[ys.length - 1], seat: null, step: null, county: null }); }
   $('levels').onclick = function (e) { var b = e.target.closest('button'); if (b) setLevel(b.dataset.k); };
-  $('years').onclick = function (e) { var b = e.target.closest('button'); if (b) go({ year: b.dataset.y }); };
-  [['levels', 'k', setLevel], ['years', 'y', function (y) { go({ year: y }); }]].forEach(function (c) {
+  function setYear(y) { // a recall button switches to the recall map; a year button there goes back to the legislature
+    if (y.indexOf('recall:') === 0) go({ level: 'recall', year: y.slice(7), seat: null, step: null, county: null });
+    else if (state.level === 'recall') go({ level: 'ly', year: y, seat: null, step: null, county: null });
+    else go({ year: y });
+  }
+  $('years').onclick = function (e) { var b = e.target.closest('button'); if (b) setYear(b.dataset.y); };
+  [['levels', 'k', setLevel], ['years', 'y', setYear]].forEach(function (c) {
     $(c[0]).onkeydown = function (e) {
       var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
       var bs = Array.from(this.querySelectorAll('button')), n = bs[(bs.indexOf(document.activeElement) + d + bs.length) % bs.length];
@@ -702,12 +801,17 @@
   });
   $('keybox').onchange = function (e) {
     if (e.target.id === 'flip') { state.flip = e.target.checked; keybox(drawLevel(state.level, state.year, { flip: state.flip })); $('flip').focus(); }
-    if (e.target.id === 'find' && e.target.value) go({ seat: e.target.value, step: null });
+    if (e.target.id === 'find' && e.target.value) open(regionOf(state.level, e.target.value));
   };
+  $('keybox').onclick = function (e) { var b = e.target.closest('[data-act=up]'); if (b) go({ county: null }); };
   $('zoomBtns').onclick = function (e) { var b = e.target.closest('button'); if (b) svg.transition().duration(calm.matches ? 0 : 250).call(zoom.scaleBy, +b.dataset.z); };
-  function home() { go({ seat: null, step: null }); $('find').focus({ preventScroll: true }); }
+  function backTo() { var c = state.county && aggCounty(state.county); return c && inCounty(state.level, c.r.key).length > 1 ? c : null; } // a one-seat county goes straight back to Taiwan
+  function home() { go({ seat: null, step: null, county: backTo() ? state.county : null }); $('find').focus({ preventScroll: true }); }
   $('locator').onclick = home;
-  addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.seat && !document.querySelector('.menu[open]')) home(); });
+  addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || document.querySelector('.menu[open]')) return;
+    if (state.seat) home(); else if (state.county) go({ county: null });
+  });
   $('panel').onclick = function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.act === 'back') home();

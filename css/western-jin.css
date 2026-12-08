@@ -1,0 +1,34 @@
+/* Page-specific styles for the Western Jin explainer. The map, cast chart and timeline reuse
+   css/three-kingdoms.css (same engine, same class names); this file only adds what is new here. */
+
+/* ---------- Part 4: the eight princes ---------- */
+table.wj-princes td:first-child{width:200px}
+table.wj-princes td:first-child span{display:block;font-family:var(--serif);font-weight:600;color:var(--muted);font-size:13px;margin-top:2px}
+table.wj-princes td:last-child{color:#8a2a1c}
+@media(max-width:640px){
+  table.wj-princes{min-width:0}
+  table.wj-princes thead{display:none}
+  table.wj-princes tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule)}
+  table.wj-princes td{display:block;border:0;padding:3px 0;width:auto}
+  table.wj-princes td:first-child{width:auto;font-size:15px}
+}
+
+/* ---------- The eight princes, under the map during the war (shown on phones too) ---------- */
+.wj-strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-family:var(--sans);font-size:11.5px;color:var(--ink2);margin-top:8px;padding-top:6px;border-top:1px solid var(--rule)}
+.wj-strip[hidden]{display:none}
+.wj-strip b{white-space:nowrap;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.wj-strip button{font:700 11.5px var(--sans);white-space:nowrap;color:var(--pc);background:none;border:0;border-radius:10px;padding:2px 6px;cursor:pointer}
+.wj-strip button:hover,.wj-strip button:focus-visible{background:#f1ede3;outline:none}
+.wj-strip button.me{background:var(--pc);color:#fff}
+.wj-strip button.me i{background:#fff}
+.wj-strip button i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pc);margin-right:4px;vertical-align:0}
+.wj-strip button.wait{opacity:.4}
+.wj-strip button.dead{color:var(--muted);font-weight:500;text-decoration:line-through;text-decoration-color:rgba(0,0,0,.3)}
+.wj-strip button.dead i{background:none;border:1.5px solid var(--muted)}
+.wj-strip em{font-style:normal;color:var(--muted);font-size:11px;margin-left:auto}
+@media(max-width:900px){
+  .wj-strip{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px;margin-top:4px;padding-top:4px;font-size:11px}
+  .wj-strip button{font-size:12px;padding:6px 7px}
+  .wj-strip::-webkit-scrollbar{display:none}
+  .wj-strip em{display:none}
+}

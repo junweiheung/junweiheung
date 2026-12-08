@@ -51,6 +51,8 @@
 #ts .sw{width:13px;height:13px;flex:none;border-radius:2px}
 #ts .sw.hatch{background:repeating-linear-gradient(45deg,#c9c5bb 0 2px,#efece5 2px 5px)}
 #ts .keybox label{display:flex;gap:8px;align-items:center;cursor:pointer;margin-bottom:8px}
+#ts .keybox .up{font:600 13px/1 var(--sans);background:var(--card);border:1px solid var(--ink);padding:9px 12px;margin-bottom:10px;color:var(--ink);cursor:pointer}
+#ts .keybox .up:hover{background:var(--ink);color:var(--card)}
 #ts .keybox select{width:100%;padding:8px;border:1px solid var(--rule);background:var(--card);border-radius:0}
 #ts .prov{color:#8a3b1c}
 #ts .keybox .credit{font-size:11.5px;color:var(--muted);margin:10px 0 0}
@@ -60,6 +62,8 @@
 #ts .years button{border:0;background:none;padding:10px 14px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink2);cursor:pointer;white-space:nowrap}
 #ts .years button:hover{background:#ebe7dd}
 #ts .years button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+#ts .years button.rcl{margin-left:8px;border:1px solid var(--rule)}
+#ts .years button.rcl[aria-checked=true]{border-color:var(--ink)}
 #ts .zoom{position:absolute;right:20px;bottom:84px;display:grid;gap:4px}
 #ts .zoom button{width:36px;height:36px;border:1px solid var(--rule);background:var(--card);font-size:18px;cursor:pointer}
 #ts .locator{position:absolute;left:20px;top:18px;width:86px;padding:6px 6px 5px;background:var(--card);border:1px solid var(--rule);cursor:pointer;font-size:11px;line-height:1.25;display:none}
@@ -150,12 +154,13 @@
   #ts{--bar:46px}
   #ts .bar{padding:0}
     #ts .levels{width:100%;padding:0 6px;overflow-x:auto;scrollbar-width:none}
-  #ts .levels button{padding:0 10px;flex:none}
+  #ts .levels button{padding:0 8px;flex:none}
   #ts .keybox{left:14px;bottom:auto;top:12px;max-width:none;right:14px;font-size:12px;pointer-events:none}
   #ts .keybox h2{font-size:19px;margin-bottom:2px}
   #ts .keybox p.long{display:none}
   #ts .keybox ul{width:max-content}
   #ts .keybox li{padding:1px 0}
+  #ts .keybox .up{pointer-events:auto;min-height:44px;padding:0 12px;margin:0 0 6px}
   #ts .keybox select,#ts .keybox label{pointer-events:auto;position:absolute;right:0;width:40vw;margin:0}
   #ts .keybox select{top:30px;height:44px}
   #ts .keybox label{top:78px;min-height:44px}

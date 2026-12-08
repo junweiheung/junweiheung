@@ -179,7 +179,9 @@ for (const [y, d] of Object.entries(ly)) {
     const id = idNow(now);
     if (!areas[id] || areas[id].match < match) areas[id] = { ...d.seats[s].res, was: s, match };
   }
-  out.ly[y] = { date: d.date, src: d.src, areas };
+  const seats = {}; // every seat's winner, counted by today's county: the areas above keep only seats that map onto a current one
+  for (const x of Object.values(d.seats)) { const w = (x.res.c.find(c => c[4]) || x.res.c[0])[1], o = (seats[x.county] ||= {}); o[w] = (o[w] || 0) + 1; }
+  out.ly[y] = { date: d.date, src: d.src, areas, seats };
   console.log('LY', y, Object.keys(d.seats).length, 'seats;', Object.values(areas).filter(a => a.match > 0.995).length, 'unchanged;',
     Object.values(areas).filter(a => a.match <= 0.995 && a.match >= 0.9).length, 'nearly;', Object.values(areas).filter(a => a.match < 0.9).length, 'redrawn;', 'unplaced electors', (100 * lost / all).toFixed(2) + '%');
 }

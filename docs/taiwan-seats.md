@@ -9,6 +9,7 @@ Page: `html/explainers/taiwan-seats.html`. Chinese only. The site listing is in 
 | `js/taiwan-seats.js`, `css/taiwan-seats.css` | The page itself. Map styles are scoped under `#ts` | Hand |
 | `js/taiwan-seats-results.js`, `js/taiwan-seats-geo.js` | Results and boundaries | `node scripts/build-taiwan-seats.mjs` (needs a network connection) |
 | `js/taiwan-seats-reasons.js` | Sourced causes, by contest | Hand |
+| `js/taiwan-seats-recall.js` | The 2025 recall votes (31 legislators, plus Hsinchu City's mayor in that district's entry) | Hand. The Commission's database lists these votes but has no figures; every number was checked against its notices, linked in the file |
 | `js/taiwan-seats-stories.js` | The three full stories (Taichung 2, Kaohsiung mayor, Taipei mayor) and the sources | Hand |
 | `js/taiwan-seats-platforms.js`, `js/taiwan-seats-towns.js` | What winners proposed. Not evidence of why they won | Taiwan Policy Atlas and official bulletins |
 | `data/taiwan-seats/` | Boundary files the build script reads | taiwan-atlas |
@@ -17,7 +18,13 @@ The first version, with its English text, is in `drafts/taiwan-seats-original/` 
 
 ## Links
 
-`#/<level>/<year>/<seat>/<event>`; the last two parts are optional. Levels: `ly`, `head`, `pres`, `council`, `town`.
+`#/<level>/<year>/<seat>/<event>`; the last two parts are optional. Levels: `ly`, `recall`, `head`, `pres`, `council`, `town`.
+
+Township heads (`town`) work the same way: the county map is coloured by the party holding most township heads, and a county opens on the townships that elect one. A county with only one (Taichung: Heping) goes straight to it. Six-city districts other than the mountain indigenous ones are appointed and stay grey.
+
+The recall map (`recall`) has no tab of its own: it is the "2025罷免" button at the end of the legislature's year buttons, and any year button there goes back to the legislature. Each of the 31 recalled seats also carries the vote as a step in its own timeline (`recallStep` in `js/taiwan-seats.js`), as the Kaohsiung story does for Han Kuo-yu. The Commission has no township figures for 2025, so that step shades the whole seat; if township results turn up, colour by township the way `drawScene` does for 2020. The recall map shows today's legislative districts, shaded by the share voting against the recall. A district opens on its vote(s), with a link to that seat's legislative history. The Taichung 2 and Taipei mayor stories already carry the 2025 recall as a step.
+
+The legislature (`ly`) opens on a county map, coloured by the party that won most of each county's district seats (`seats` in each `ly` year of the results, counted from every seat, so older years with different boundaries still add up). `#/ly/<year>/<county>` opens one county on its districts; a one-seat county goes straight to its seat.
 
 ## Rules for causes
 

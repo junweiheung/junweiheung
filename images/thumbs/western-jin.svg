@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <style>
+    text{font-family:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+    .r{opacity:0;animation:in .6s ease forwards}
+    .r1{animation-delay:.2s}.r2{animation-delay:.7s}.r3{animation-delay:1.2s}
+    @keyframes in{to{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.r{animation:none;opacity:1}}
+  </style>
+  <rect width="1600" height="900" fill="#0d0d0f"/>
+  <text x="120" y="118" fill="#fff" font-size="48" font-weight="700">Western Jin</text>
+  <text x="120" y="166" fill="#8d8a84" font-size="26">China united and lost again, 265–318</text>
+
+  <!-- 280: one realm -->
+  <g class="r r1">
+    <path fill="#6b4f8f" stroke="#0d0d0f" stroke-width="6" stroke-linejoin="round" d="M200,300 L520,280 L600,380 L580,560 L460,700 L260,690 L160,560 L150,400 Z"/>
+    <text x="375" y="500" fill="#fff" font-size="34" font-weight="800" letter-spacing="3" text-anchor="middle">JIN</text>
+    <text x="375" y="770" fill="#8d8a84" font-size="28" text-anchor="middle">280</text>
+  </g>
+  <!-- arrow -->
+  <path class="r r2" d="M650,490 L760,490 M735,465 L760,490 L735,515" stroke="#8d8a84" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- 316: split -->
+  <g class="r r3" stroke="#0d0d0f" stroke-width="6" stroke-linejoin="round">
+    <path fill="#2f6b57" d="M860,300 L1080,285 L1090,430 L900,450 L820,400 Z"/>
+    <path fill="#8a4b2f" d="M1080,285 L1260,300 L1270,420 L1090,430 Z"/>
+    <path fill="#c49a2c" d="M820,400 L900,450 L930,560 L840,600 L810,520 Z"/>
+    <path fill="#3f8fb0" d="M900,450 L1090,430 L1270,420 L1250,560 L1120,700 L920,690 L840,600 L930,560 Z"/>
+  </g>
+  <g class="r r3" fill="#fff" font-weight="800" font-size="26" letter-spacing="2" text-anchor="middle">
+    <text x="955" y="380">HAN</text>
+    <text x="1175" y="370">SHI LE</text>
+    <text x="1080" y="585">EASTERN JIN</text>
+  </g>
+  <text class="r r3" x="1060" y="770" fill="#8d8a84" font-size="28" text-anchor="middle">316</text>
+  <text class="r r3" x="1440" y="520" fill="#6b4f8f" font-size="72" font-weight="700" text-anchor="middle">晉</text>
+</svg>

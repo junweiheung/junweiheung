@@ -94,3 +94,36 @@
   #gsTrack .ev,#gsTrack .fill,#gsChart .clipr,#gsChart .cur{transition:none}
   .gs-method .lz{transition:none}
 }
+
+/* ---------- Part 3: definition box, note box and the payoff figure ---------- */
+.def{font-family:var(--sans);border:1px solid var(--rule);border-left:3px solid #4f8a62;padding:16px 20px;margin:26px 0;font-size:15px;line-height:1.6;color:var(--ink2)}
+.def>b:first-child{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.note{border-left:3px solid #4f8a62;background:#fff;padding:18px 22px;margin:30px 0;font-family:var(--sans);font-size:15px;line-height:1.6;color:var(--ink2)}
+.note b.h{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+
+.gs-pay{font-family:var(--sans);margin:18px 0 4px}
+.gs-pay-axis,.gs-pay-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center}
+.gs-pay-axis{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.gs-pay-axis span{grid-row:1}
+.gs-pay-axis span:nth-child(1){grid-column:2;justify-self:start}
+.gs-pay-axis span:nth-child(2){grid-column:2;justify-self:center;grid-row:1}
+.gs-pay-axis span:nth-child(3){grid-column:2;justify-self:end;grid-row:1}
+.gs-pay-row{padding:14px 0;border-top:1px solid var(--rule)}
+.gs-pay-row.brk{border-bottom:1px solid var(--rule)}
+.gs-pay-lab,.gs-pay-res{font-size:13.5px;line-height:1.45;color:var(--ink2)}
+.gs-pay-lab b,.gs-pay-res b{display:block;font-size:15px;color:var(--ink);margin-bottom:2px}
+.gs-pay-bar{position:relative;height:26px}
+.gs-pay-bar::before{content:"";position:absolute;left:50%;top:-8px;bottom:-8px;border-left:1px solid var(--ink)}
+.gs-pay-bar i{position:absolute;top:0;bottom:0;border-radius:2px}
+.hold .gs-pay-bar i{right:50%;width:7%;background:#c2412d}
+.brk .gs-pay-bar i{left:50%;width:48%;background:#4f8a62}
+.hold .gs-pay-res b{color:#a3361f}
+.brk .gs-pay-res b{color:#2f6a46}
+.gs-pay-note{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:640px){
+  .gs-pay-axis{grid-template-columns:minmax(0,1fr);gap:0}
+  .gs-pay-axis span:nth-child(n){grid-column:1}
+  .gs-pay-axis{display:none}
+  .gs-pay-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px}
+  .gs-pay-bar{grid-column:1/-1;grid-row:2;height:20px}
+}

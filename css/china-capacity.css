@@ -1,0 +1,97 @@
+/* Page-specific styles for the China overcapacity explainer. Shared: bottleneck.css + article.css.
+   Layout follows warren-buffett.css: a pinned dark graphic beside event cards. */
+
+/* ---------- The pinned graphic ---------- */
+.cn-scrolly{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px}
+.cn-box{padding:14px 16px 12px}
+.cn-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-family:var(--sans)}
+.cn-date{font-size:22px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.cn-act{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e8a33b;border:1px solid #4a3a1c;border-radius:20px;padding:3px 10px}
+#cnTrack{width:100%;height:auto;display:block;margin:8px 0 2px}
+#cnTrack .ev{transition:r .3s ease,fill .3s ease}
+#cnTrack .fill{transition:width .5s ease}
+.cn-vals{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--sans);font-size:12.5px;color:#b9b5ad;min-height:20px;align-items:baseline;margin:4px 0 0}
+.cn-vals b{font-size:16px;font-variant-numeric:tabular-nums;color:#fff}
+.cn-vals .vi b{color:#f0b85a}
+.cn-vals .vc b{color:#8fb4f5}
+#cnGrowth,#cnShares{width:100%;height:auto;display:block}
+#cnGrowth rect{transition:fill .3s ease,opacity .3s ease}
+#cnShares .clipr{transition:width .5s ease}
+.cn-key{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--sans);font-size:11.5px;color:#b9b5ad;margin-top:2px;align-items:center}
+.cn-key i{display:inline-block;width:16px;height:3px;margin-right:6px;vertical-align:middle}
+
+/* ---------- The island panel ---------- */
+.cn-isle{margin-top:10px;padding-top:8px;border-top:1px solid #2a2a30;font-family:var(--sans)}
+.ci-t{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7fc79a;margin-bottom:6px}
+.ci-t span{font-weight:600;letter-spacing:0;text-transform:none;color:#6e6b65;margin-left:6px}
+.ci-row{display:grid;grid-template-columns:130px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:12px;color:#b9b5ad;margin:4px 0}
+.ci-row b{color:#fff;text-align:right;font-variant-numeric:tabular-nums;font-size:12.5px}
+.ci-bar{position:relative;height:10px;background:#1f1f24;border-radius:5px}
+.ci-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#4fa06e;transition:width .5s ease,background .3s ease;max-width:100%}
+.ci-bar i.over{background:#d0563c}
+.ci-bar em{position:absolute;top:-3px;bottom:-3px;left:76.9%;width:2px;background:#e9e6df}
+.ci-eff i{background:#6f9cf0}
+.ci-mech{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.ci-mech .mz-count{flex-basis:100%;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8d8a84;margin-bottom:2px}
+.ci-mech .mz{font-size:10.5px;line-height:1;padding:4px 7px;border-radius:10px;border:1px solid #33333a;color:#5c5a56;transition:background .3s ease,color .3s ease,border-color .3s ease}
+.ci-mech .mz.seen{color:#d6d2ca;border-color:#2f5a3e}
+.ci-mech .mz.now{background:#4fa06e;border-color:#4fa06e;color:#0b1a10;font-weight:700}
+
+/* ---------- Event cards ---------- */
+.cn-scrolly .step{min-height:64vh;padding:48px 0;box-sizing:border-box}
+.cn-scrolly .step .card{font-size:17px;line-height:1.6;width:100%;box-sizing:border-box}
+.cn-scrolly .step .card h3{font-family:var(--serif);font-size:24px;line-height:1.2;margin:2px 0 10px}
+.cn-scrolly .step .card p{margin:0 0 12px}
+.cn-scrolly .step .card p:last-child{margin-bottom:0}
+.cn-scrolly .step.isle .card{background:#f1f8f3;border-color:#bcd9c6}
+.cn-scrolly .step.isle.on .card{border-color:#2f7a4b}
+.cn-scrolly .step.isle .card .lab{color:#2f7a4b}
+.cn-scrolly .step .card .cn-res{margin:14px 0 0;padding:10px 12px;border-left:3px solid #c9861a;background:#fbf5e8;font-family:var(--sans);font-size:14px;line-height:1.55;color:#3a362e}
+.cn-scrolly .step .card .cn-res + .cn-res{margin-top:10px}
+.cn-res .cn-why{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a5a0c;margin-bottom:3px}
+
+/* ---------- Part 3 table ---------- */
+.mach{font-family:var(--sans);font-size:13.5px;line-height:1.5}
+.mach-h,.mach-r{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid #eee}
+.mach-h{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink)}
+.mach-r b{color:var(--ink)}
+.mach-r span{color:var(--ink2)}
+.mach-r span:last-child{color:#8a2f1d}
+@media(max-width:640px){
+  .mach-h{display:none}
+  .mach-r{grid-template-columns:minmax(0,1fr);gap:4px}
+  .mach-r span::before{display:block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .mach-r span:nth-child(2)::before{content:"Capital scarce"}
+  .mach-r span:nth-child(3)::before{content:"Capital plentiful"}
+}
+
+/* ---------- Narrow screens: compact pinned bar ---------- */
+@media(max-width:900px){
+  .cn-scrolly{grid-template-columns:minmax(0,1fr);gap:0}
+  .cn-scrolly .sticky{z-index:7}
+  .cn-box{padding:8px 10px 8px}
+  .cn-date{font-size:17px}
+  .cn-act{font-size:10px;padding:2px 8px}
+  #cnTrack{margin:4px 0 0}
+  .cn-vals{font-size:11.5px;gap:10px;min-height:16px}
+  .cn-vals b{font-size:13.5px}
+  #cnGrowth{max-height:11vh}
+  #cnShares,.cn-key{display:none}
+  .cn-isle{margin-top:6px;padding-top:6px}
+  .ci-t{margin-bottom:3px}
+  .ci-row{grid-template-columns:92px minmax(0,1fr) 38px;gap:8px;font-size:11px;margin:2px 0}
+  .ci-mech{gap:3px;margin-top:5px}
+  .ci-mech .mz{font-size:0;padding:0;width:9px;height:9px;border-radius:50%}
+  .ci-mech .mz.seen{background:#2f5a3e}
+  .ci-mech .mz.now{background:#7fc79a}
+  .ci-mech .mz-count{flex-basis:auto;margin:0 6px 0 0;font-size:10px}
+  .ci-mech .mz-now{font-size:10px;color:#7fc79a;margin-left:6px;font-weight:700}
+  .cn-scrolly .step{min-height:62vh;align-items:flex-end;padding:32px 0}
+  .cn-scrolly .step .card{padding:18px 16px;font-size:16px}
+  .cn-scrolly .step .card h3{font-size:21px}
+  .cn-scrolly .step .card .cn-res{font-size:13.5px;padding:9px 10px}
+}
+@media(min-width:901px){.ci-mech .mz-now{display:none}}
+@media(prefers-reduced-motion:reduce){
+  #cnTrack .ev,#cnTrack .fill,#cnGrowth rect,#cnShares .clipr,.ci-bar i,.ci-mech .mz{transition:none}
+}

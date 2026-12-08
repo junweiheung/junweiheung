@@ -36,7 +36,7 @@
 </div>
 
 <div class="byline">
-  <div data-i18n="date">November 23, 2026 · 30 min read</div>
+  <div data-i18n="date">November 23, 2026 · Updated December 8, 2026 · 33 min read</div>
   <div class="share"><button type="button" id="langBtn" lang="zh" aria-label="切换到中文">中文</button><button data-i18n="copy" id="copyLink">Copy link</button><button data-i18n="src" onclick="document.getElementById('sources').scrollIntoView({behavior:'smooth'})">Sources</button></div>
 </div>
 
@@ -50,6 +50,8 @@
     <a data-i18n="toc5" href="#s5">5. What it cost</a>
     <a data-i18n="tocSrc" href="#sources">Sources</a>
   </aside>
+
+  <p data-i18n="pair" class="pairnote"><b>One of a pair.</b> This page ends with the Sima family’s Jin dynasty reuniting China in 280. For what happened next, read <a href="western-jin.html">Western Jin: How China Was United and Lost Again</a>.</p>
 
   <p data-i18n="disc" class="disc">This follows the history, not the novel. Before 184, when Cao Cao’s own record is almost silent, the timeline follows the court through the annals of Emperors Huan and Ling in Fan Ye’s <i>Book of the Later Han</i>. From 184 to 220 it goes year by year through the <i>Annals of Emperor Wu</i>, Cao Cao's own chapter in Chen Shou's <i>Records of the Three Kingdoms</i> (written in the 280s); after 220 it follows the other annals and biographies, with the <i>Book of Jin</i> for Jin’s side. Each step quotes the original text and says where it comes from. Stories that appear only in Pei Songzhi's fifth-century notes, or in later histories such as the <i>Book of the Later Han</i> and the <i>Book of Jin</i>, are labelled as such, and where the sources disagree, as over the death of Xun Yu, both versions are given. Borders are simplified to the Han provinces. Years are Western; months are the Chinese lunar months, so the twelfth month of a year often falls early in the next Western year.</p>
 
@@ -75,6 +77,94 @@
     <div data-i18n="castFs" class="fs">Lifespans against the events that framed them. Click a name to follow that person below</div>
     <svg id="castSvg" viewBox="0 0 680 320" role="img" aria-label="Lifespan chart. Cao Cao, 155 to 220. Liu Bei, 161 to 223. Sun Quan, 182 to 252. Zhuge Liang, 181 to 234. Guan Yu, birth year unknown, died 220. Sima Yi, 179 to 251. Marked events: the Yellow Turbans in 184, Red Cliffs in 208, the end of Han in 220, the fall of Shu in 263 and Jin's reunification in 280."></svg>
     <figcaption data-i18n="castCap">Colours show which side each person served. Guan Yu's birth year is not recorded; the dashed bar shows that. Source: Chen Shou, <i>Records of the Three Kingdoms</i>.</figcaption>
+  </figure>
+
+  <p data-i18n="p2c" class="t">None of them rose alone. In a collapsing empire, the great families supplied what a warlord needed: money, armed followers, trained officials and marriage ties. Some made a warlord, one ruined him, and one took his throne. Below are the clans that mattered most to each side.</p>
+
+  <figure class="fig rv" id="clanFig">
+    <div data-i18n="clanFt" class="ft">The families behind the warlords</div>
+    <div data-i18n="clanFs" class="fs">Eleven clans, what each gave, and what became of the tie. Pick a side</div>
+    <div class="tk-clantabs" role="tablist" aria-label="Choose a side" id="clanTabs">
+      <button type="button" role="tab" id="clanT0" aria-controls="clanP0" aria-selected="true" tabindex="0" style="--fc:#3e6aa8" data-i18n="clColcao">Wei · Cao Cao</button>
+      <button type="button" role="tab" id="clanT1" aria-controls="clanP1" aria-selected="false" tabindex="-1" style="--fc:#4f8a55" data-i18n="clColliubei">Shu · Liu Bei</button>
+      <button type="button" role="tab" id="clanT2" aria-controls="clanP2" aria-selected="false" tabindex="-1" style="--fc:#c2412d" data-i18n="clColsun">Wu · Sun Quan</button>
+      <button type="button" role="tab" id="clanT3" aria-controls="clanP3" aria-selected="false" tabindex="-1" style="--fc:#5a5446" data-i18n="clColZhuge">One family, three sides</button>
+      <span class="tk-clanind" aria-hidden="true"></span>
+    </div>
+    <div class="tk-clanpanel" role="tabpanel" id="clanP0" aria-labelledby="clanT0" style="--fc:#3e6aa8">
+        <div class="tk-clan">
+          <div class="tk-clanh" data-i18n="cl1h"><b lang="zh">夏侯氏</b>The Xiahou <span>of Qiao, in Pei</span></div>
+          <div class="tk-clantags" data-i18n="cl1t"><i>Kin</i><i>Marriage</i></div>
+          <p data-i18n="cl1p">Neighbours from Cao Cao's home county, and his first commanders: Xiahou Dun and Xiahou Yuan followed him from his first rising in 189. The two families intermarried, and two early accounts quoted by Pei Songzhi say Cao Cao's father was born a Xiahou. With Cao cousins such as Cao Ren and Cao Hong, they held the commands Cao Cao would not give to outsiders.</p>
+          <p class="tk-clanend" data-i18n="cl1e"><b>What happened:</b> Xiahou Yuan was killed at Dingjun Mountain in 219; the family stayed at the top of Wei's army.</p>
+        </div>
+        <div class="tk-clan">
+          <div class="tk-clanh" data-i18n="cl2h"><b lang="zh">荀氏</b>The Xun <span>of Yingchuan</span></div>
+          <div class="tk-clantags" data-i18n="cl2t"><i>Advisers</i></div>
+          <p data-i18n="cl2p">Xun Yu left Yuan Shao for Cao Cao in 191 and became his chief planner. Through him came a network of Yingchuan scholars: his nephew Xun You, Zhong Yao, Guo Jia, and Chen Qun, who married his daughter. They ran Cao Cao's government while he was on campaign.</p>
+          <p class="tk-clanend" data-i18n="cl2e"><b>What happened:</b> Xun Yu opposed Cao Cao's rise to Duke of Wei and died in 212; the sources disagree on whether he was driven to suicide.</p>
+        </div>
+        <div class="tk-clan">
+          <div class="tk-clanh" data-i18n="cl3h"><b lang="zh">司马氏</b>The Sima <span>of Henei</span></div>
+          <div class="tk-clantags" data-i18n="cl3t"><i>Advisers</i><i>Took the throne</i></div>
+          <p data-i18n="cl3p">An old family of Han officials: Sima Yi's father served the court, and his eight sons were known as the “eight Da” after the shared character in their courtesy names. Sima Yi entered Cao Cao's service in 208 and rose under his son and grandson to become regent of Wei.</p>
+          <p class="tk-clanend" data-i18n="cl3e"><b>What happened:</b> Seized power in a coup in 249. His grandson Sima Yan ended Wei in 266 and reunited China in 280.</p>
+        </div>
+        <div class="tk-clan">
+          <div class="tk-clanh" data-i18n="cl4h"><b lang="zh">袁氏</b>The Yuan <span>of Runan</span></div>
+          <div class="tk-clantags" data-i18n="cl4t"><i>Rival</i></div>
+          <p data-i18n="cl4p">The grandest family of the age: for four generations its men held one of the three highest offices of the Han, and former officials who owed it favours were everywhere. That is why Yuan Shao could lead the coalition against Dong Zhuo in 190, and his kinsman Yuan Shu could declare himself emperor in 197.</p>
+          <p class="tk-clanend" data-i18n="cl4e"><b>What happened:</b> Cao Cao broke Yuan Shao at Guandu in 200, and the last Yuan sons were killed in 207.</p>
+        </div>
+    </div>
+    <div class="tk-clanpanel" role="tabpanel" id="clanP1" aria-labelledby="clanT1" style="--fc:#4f8a55" hidden>
+        <div class="tk-clan">
+          <div class="tk-clanh" data-i18n="cl5h"><b lang="zh">麋氏</b>The Mi <span>of Donghai</span></div>
+          <div class="tk-clantags" data-i18n="cl5t"><i>Money and men</i><i>Marriage</i><i>Changed sides</i></div>
+          <p data-i18n="cl5p">Merchants with ten thousand servants and retainers. In 196, after Lü Bu had taken Xiapi and Liu Bei's family with it, Mi Zhu gave Liu Bei his sister as a wife, 2,000 servants and retainers, and gold and silver for the army. The history says Liu Bei, at his lowest point, recovered thanks to this.</p>
+          <p class="tk-clanend" data-i18n="cl5e"><b>What happened:</b> In 219 Mi Zhu's brother Mi Fang, holding Jiangling, surrendered it to Sun Quan. Guan Yu was cut off and killed.</p>
+        </div>
+        <div class="tk-clan">
+          <div class="tk-clanh" data-i18n="cl6h"><b lang="zh">马氏</b>The Ma <span>of Yicheng, in Jing province</span></div>
+          <div class="tk-clantags" data-i18n="cl6t"><i>Advisers</i></div>
+          <p data-i18n="cl6p">Five brothers of the Jing province gentry, all known for their talent; the local saying was that “White Eyebrows”, Ma Liang, was the best of them. They joined Liu Bei while he held Jing, and became part of his government.</p>
+          <p class="tk-clanend" data-i18n="cl6e"><b>What happened:</b> Ma Liang died in the Yiling campaign in 222. Ma Su lost Jieting in 228 against Zhuge Liang's orders and was put to death.</p>
+        </div>
+        <div class="tk-clan">
+          <div class="tk-clanh" data-i18n="cl7h"><b lang="zh">吴氏</b>The Wu <span>of Chenliu</span></div>
+          <div class="tk-clantags" data-i18n="cl7t"><i>Marriage</i></div>
+          <p data-i18n="cl7p">Wu Yi's family came into Yi province with its governor Liu Yan, and belonged to the northern incomers who ran the province. After Liu Bei took Yi in 214 he married Wu Yi's widowed sister, tying himself to the men he had just conquered.</p>
+          <p class="tk-clanend" data-i18n="cl7e"><b>What happened:</b> She became empress in 221, and Wu Yi rose to be one of Shu's senior generals.</p>
+        </div>
+    </div>
+    <div class="tk-clanpanel" role="tabpanel" id="clanP2" aria-labelledby="clanT2" style="--fc:#c2412d" hidden>
+        <div class="tk-clan">
+          <div class="tk-clanh" data-i18n="cl8h"><b lang="zh">周氏</b>The Zhou <span>of Lujiang</span></div>
+          <div class="tk-clantags" data-i18n="cl8t"><i>Money and men</i><i>Advisers</i></div>
+          <p data-i18n="cl8p">Two men of the family had been Grand Commandant, the Han's top military office. Zhou Yu, the same age as Sun Ce, gave the Sun family a large house to live in, and in 195 brought troops to meet Sun Ce when he crossed the Yangzi to conquer the south.</p>
+          <p class="tk-clanend" data-i18n="cl8e"><b>What happened:</b> Zhou Yu commanded at Red Cliffs in 208 and died in 210.</p>
+        </div>
+        <div class="tk-clan">
+          <div class="tk-clanh" data-i18n="cl9h"><b lang="zh">陆氏</b>The Lu <span>of Wu commandery</span></div>
+          <div class="tk-clantags" data-i18n="cl9t"><i>Rival</i><i>Marriage</i></div>
+          <p data-i18n="cl9p">One of the four great families of Wu commandery, with the Gu, Zhu and Zhang. In 194 Sun Ce besieged the clan head, Lu Kang, for Yuan Shu, and nearly half of the hundred-odd clan died. Sun Quan won the family over anyway: Lu Xun entered his service in 203 and married Sun Ce's daughter.</p>
+          <p class="tk-clanend" data-i18n="cl9e"><b>What happened:</b> Lu Xun beat Liu Bei at Yiling in 222 and became chancellor. He died in 245, after Sun Quan turned on him over the succession.</p>
+        </div>
+        <div class="tk-clan">
+          <div class="tk-clanh" data-i18n="cl10h"><b lang="zh">顾氏</b>The Gu <span>of Wu commandery</span></div>
+          <div class="tk-clantags" data-i18n="cl10t"><i>Advisers</i></div>
+          <p data-i18n="cl10p">Another of the four families. Gu Yong had studied under the scholar Cai Yong, and served Sun Quan as chancellor for nineteen years, from 225 to 243. Wu rested on deals with families like these, who kept armed followers of their own.</p>
+          <p class="tk-clanend" data-i18n="cl10e"><b>What happened:</b> The four families outlasted the Sun: they stayed powerful in the south long after Wu fell in 280.</p>
+        </div>
+    </div>
+    <div class="tk-clanpanel" role="tabpanel" id="clanP3" aria-labelledby="clanT3" style="--fc:#5a5446" hidden>
+        <div class="tk-clan tk-clanspan">
+        <div class="tk-clanh" data-i18n="cl12h"><b lang="zh">诸葛氏</b>The Zhuge <span>of Langya</span></div>
+        <div class="tk-clanwho"><i style="--fc:#4f8a55" data-i18n="cl12w0">Zhuge Liang · Shu</i><i style="--fc:#c2412d" data-i18n="cl12w1">Zhuge Jin · Wu</i><i style="--fc:#3e6aa8" data-i18n="cl12w2">Zhuge Dan · Wei</i></div>
+        <p data-i18n="cl12p">One family in all three camps. Zhuge Liang served Liu Bei. His elder brother Zhuge Jin served Sun Quan, and was sent to Shu as Wu's envoy. Their kinsman Zhuge Dan served Wei, and rose against the Sima in 257. A fifth-century book of anecdotes said: Shu got the dragon, Wu the tiger and Wei the hound.</p>
+      </div>
+    </div>
+    <figcaption data-i18n="clanCap">Colours show the side each clan served. Tags show what the family gave. Sources: Chen Shou, <i>Records of the Three Kingdoms</i>, and Pei Songzhi's notes; Fan Ye, <i>Book of the Later Han</i>, for Lu Kang; Liu Yiqing, <i>A New Account of Tales of the World</i>, for the dragon, tiger and hound.</figcaption>
   </figure>
 
   <h2 data-i18n="h3s" id="s3"><span class="n">Part 3</span>The timeline</h2>
@@ -135,6 +225,7 @@
     <li data-i18n="src4">The dates of the three states, the fall of Shu in 263 and the founding of Jin: <a href="https://www.britannica.com/event/Three-Kingdoms-ancient-kingdoms-China" target="_blank" rel="noopener">Encyclopaedia Britannica, "Three Kingdoms"</a>.</li>
     <li data-i18n="src5">The registered populations of 157 and 280: the treatises on commanderies in the <i>Book of the Later Han</i> and on geography in the <i>Book of Jin</i>, as discussed in de Crespigny's work above.</li>
     <li data-i18n="src6">The novel and its relationship to the history: <a href="https://edblogs.columbia.edu/worldepics/project/three-kingdoms" target="_blank" rel="noopener">Columbia University, World Epics: <i>Three Kingdoms</i></a>.</li>
+    <li data-i18n="src8">The clans in Part 2: the biographies of Xiahou Dun, Xun Yu, Yuan Shao, Mi Zhu, Ma Liang, Empress Mu (Lady Wu), Zhou Yu, Lu Xun, Gu Yong, Zhuge Jin and Zhuge Dan in the <i>Records of the Three Kingdoms</i>, with Pei Songzhi's notes on Cao Cao's father; the biography of Lu Kang in the <i>Book of the Later Han</i>; the <i>Book of Jin</i> annals for the Sima; Liu Yiqing, <i>A New Account of Tales of the World</i>, “Grading Excellence”, for the dragon, tiger and hound. On the southern families: de Crespigny, <i>Generals of the South</i>, above.</li>
     <li data-i18n="src7">Province outlines on the map are simplified from historical atlases of the late Han and drawn by hand; they show which province each power held, not precise frontiers.</li>
   </ul>
   <p data-i18n="end" class="end">Ages are approximate: Chinese sources count age differently, and some birth years are uncertain or unknown.</p>

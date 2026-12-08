@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <style>
+    text{font-family:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+    .st{opacity:0;animation:in .45s ease-out forwards}
+    .s1{animation-delay:.1s}.s2{animation-delay:.25s}.s3{animation-delay:.4s}
+    .bar{transform-origin:left;transform:scaleX(0);animation:grow .9s ease-out forwards}
+    .b1{animation-delay:.3s}.b2{animation-delay:.45s}.b3{animation-delay:.6s}.b4{animation-delay:.75s}
+    @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    @keyframes grow{to{transform:scaleX(1)}}
+    @media (prefers-reduced-motion:reduce){.st{animation:none;opacity:1}.bar{animation:none;transform:none}}
+  </style>
+  <rect width="1600" height="900" fill="#0d0d0f"/>
+  <text x="120" y="130" fill="#fff" font-size="56" font-weight="700">Swiping abroad</text>
+  <text x="120" y="184" fill="#8d8a84" font-size="28">What a Singapore card really costs in the US</text>
+
+  <!-- the card machine prompt -->
+  <g class="st s1">
+    <rect x="1080" y="250" width="400" height="230" rx="18" fill="#1c1c21"/>
+    <text x="1280" y="310" fill="#cfcbc3" font-size="26" font-weight="600" text-anchor="middle">Pay in which currency?</text>
+    <rect x="1110" y="350" width="160" height="90" rx="10" fill="#1f7a45"/><text x="1190" y="408" fill="#fff" font-size="34" font-weight="800" text-anchor="middle">USD</text>
+    <rect x="1290" y="350" width="160" height="90" rx="10" fill="#2a1513" stroke="#c2412d" stroke-width="3"/><text x="1370" y="408" fill="#e08a6f" font-size="34" font-weight="800" text-anchor="middle">SGD</text>
+  </g>
+
+  <!-- extra cost on US$100 -->
+  <g font-size="24" font-weight="700">
+    <text x="120" y="290" fill="#8d8a84" font-size="22" font-weight="600">Extra cost on top of the exchange rate</text>
+    <text x="120" y="350" fill="#cfcbc3">Pay in SGD</text><rect class="bar b1" x="360" y="326" width="600" height="32" rx="4" fill="#c2412d"/><text x="975" y="352" fill="#fff">~8.7%</text>
+    <text x="120" y="420" fill="#cfcbc3">Bank card</text><rect class="bar b2" x="360" y="396" width="225" height="32" rx="4" fill="#b8892b"/><text x="600" y="422" fill="#fff">3.25%</text>
+    <text x="120" y="490" fill="#cfcbc3">Student card</text><rect class="bar b3" x="360" y="466" width="204" height="32" rx="4" fill="#b8892b"/><text x="579" y="492" fill="#fff">2.95%</text>
+    <text x="120" y="560" fill="#cfcbc3">No-fee card</text><rect class="bar b4" x="360" y="536" width="6" height="32" rx="2" fill="#1f7a45"/><text x="381" y="562" fill="#fff">0%</text>
+  </g>
+  <text class="st s3" x="1480" y="820" fill="#b8892b" font-size="22" font-weight="700" text-anchor="end">Always pay in the local currency</text>
+</svg>
