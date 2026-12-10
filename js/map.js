@@ -34,7 +34,7 @@
       items: [['Raising', 'anthropic-ipo'], ['Returning', 'buybacks'], ['Comeback', 'amd'], ['Rivals', 'chip-share'], ['Collapse', 'enron'], ['Compounder', 'warren-buffett']] },
     { id: 'chips', x: 1300, y: 900, w: 330, title: 'Chips and AI',
       note: 'The industry the money is pouring into right now.',
-      items: [['Value chain', 'smile'], ['Compute', 'gpu-unlock'], ['Data centres', 'stargate'], ['Inference', 'inference'], ['Open vs closed', 'open-vs-closed'], ['The lab', 'anthropic-story']] },
+      items: [['Value chain', 'smile'], ['Compute', 'gpu-unlock'], ['Data centres', 'stargate'], ['Inference', 'inference'], ['Open vs closed', 'open-vs-closed'], ['Direction', 'chip-direction'], ['The lab', 'anthropic-story']] },
     { id: 'materials', x: 760, y: 940, w: 320, title: 'Raw materials',
       note: 'Single-supplier inputs the whole chain quietly depends on.',
       items: [['Glass cloth', 'glass-cloth'], ['Iodine', 'iodine']] },

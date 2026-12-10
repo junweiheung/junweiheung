@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <style>
+    text{font-family:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+    .l{opacity:0;animation:in .6s ease forwards}
+    .l2{animation-delay:.1s}.l3{animation-delay:.2s}.l4{animation-delay:.3s}.l5{animation-delay:.4s}.l6{animation-delay:.5s}.l7{animation-delay:.6s}
+    @keyframes in{to{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.l{animation:none;opacity:1}}
+  </style>
+  <rect width="1600" height="900" fill="#0d0d0f"/>
+  <text x="120" y="118" fill="#fff" font-size="48" font-weight="700">From chips to complete systems</text>
+  <text x="120" y="166" fill="#8d8a84" font-size="26">Where the semiconductor industry is heading</text>
+
+  <!-- a stack of value-chain layers; the ones gaining weight are drawn in gold -->
+  <g font-size="24" font-weight="700">
+    <rect class="l"    x="120" y="230" width="1360" height="64" fill="#1c1c20"/><text class="l"    x="150" y="271" fill="#cfcbc3">Applications and cloud</text>
+    <rect class="l l2" x="120" y="306" width="1360" height="64" fill="#1c1c20"/><text class="l l2" x="150" y="347" fill="#cfcbc3">Servers, racks and networking</text>
+    <rect class="l l3" x="120" y="382" width="1360" height="64" fill="#b8892b"/><text class="l l3" x="150" y="423" fill="#111">Advanced packaging</text>
+    <rect class="l l4" x="120" y="458" width="660"  height="64" fill="#b8892b"/><text class="l l4" x="150" y="499" fill="#111">Accelerators</text>
+    <rect class="l l4" x="800" y="458" width="680"  height="64" fill="#b8892b"/><text class="l l4" x="830" y="499" fill="#111">HBM memory</text>
+    <rect class="l l5" x="120" y="534" width="1360" height="64" fill="#1c1c20"/><text class="l l5" x="150" y="575" fill="#cfcbc3">Foundry</text>
+    <rect class="l l6" x="120" y="610" width="1360" height="64" fill="#1c1c20"/><text class="l l6" x="150" y="651" fill="#cfcbc3">Equipment, EDA and IP</text>
+    <rect class="l l7" x="120" y="686" width="1360" height="64" fill="#1c1c20"/><text class="l l7" x="150" y="727" fill="#cfcbc3">Wafers and materials</text>
+  </g>
+  <text x="120" y="820" fill="#8d8a84" font-size="22">Gold: layers turning into bottlenecks as AI moves value from single chips to whole systems</text>
+</svg>

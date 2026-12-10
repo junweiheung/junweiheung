@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <style>
+    text{font-family:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+    .st{opacity:0;animation:in .45s ease-out forwards}
+    .s1{animation-delay:.1s}.s2{animation-delay:.25s}.s3{animation-delay:.4s}.s4{animation-delay:.55s}.s5{animation-delay:.8s}
+    @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){.st{animation:none;opacity:1}}
+  </style>
+  <rect width="1600" height="900" fill="#0d0d0f"/>
+  <text x="120" y="130" fill="#fff" font-size="56" font-weight="700">Thirteen famous effects, tested</text>
+  <text x="120" y="184" fill="#8d8a84" font-size="28">How well pop psychology holds up when someone checks</text>
+
+  <g font-size="26" font-weight="700">
+    <g class="st s1"><rect x="120" y="270" width="8" height="110" fill="#1f7a45"/><text x="150" y="300" fill="#6fc08f" font-size="20" letter-spacing="2">HOLDS UP</text>
+      <text x="150" y="340" fill="#e8e4dc">Weber–Fechner · Spotlight · Barnum</text><text x="150" y="374" fill="#e8e4dc">Peter Principle</text></g>
+    <g class="st s2"><rect x="880" y="270" width="8" height="110" fill="#2463d6"/><text x="910" y="300" fill="#7fa6ee" font-size="20" letter-spacing="2">REAL BUT NARROWER</text>
+      <text x="910" y="340" fill="#e8e4dc">Milgram’s obedience</text><text x="910" y="374" fill="#e8e4dc">Westermarck</text></g>
+    <g class="st s3"><rect x="120" y="460" width="8" height="110" fill="#c2412d"/><text x="150" y="490" fill="#e08a6f" font-size="20" letter-spacing="2">CONTESTED</text>
+      <text x="150" y="530" fill="#e8e4dc">Dunning–Kruger · Zeigarnik</text><text x="150" y="564" fill="#e8e4dc">System justification</text></g>
+    <g class="st s4"><rect x="880" y="460" width="8" height="110" fill="#8a7f6c"/><text x="910" y="490" fill="#b9ad97" font-size="20" letter-spacing="2">THINLY TESTED</text>
+      <text x="910" y="530" fill="#e8e4dc">Baader–Meinhof · Ben Franklin</text><text x="910" y="564" fill="#e8e4dc">Mimetic desire · Godwin</text></g>
+  </g>
+  <g class="st s5">
+    <text x="120" y="720" fill="#fff" font-size="72" font-weight="800">36%</text>
+    <text x="300" y="700" fill="#cfcbc3" font-size="24">of 100 repeated psychology experiments</text>
+    <text x="300" y="734" fill="#cfcbc3" font-size="24">found a significant result in 2015</text>
+  </g>
+</svg>

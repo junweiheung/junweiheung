@@ -1,0 +1,43 @@
+/* Page-specific styles for the psych-effects explainer. Shared: bottleneck.css + article.css. */
+:root{--v1:#1f7a45;--v2:#2463d6;--v3:#c2412d;--v4:#8a7f6c}
+
+/* ---------- Verdict legend ---------- */
+.legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:28px 0;font-family:var(--sans)}
+.lg{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--c);padding:12px 13px}
+.lg b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-bottom:5px}
+.lg span{font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.v1{--c:var(--v1)}.v2{--c:var(--v2)}.v3{--c:var(--v3)}.v4{--c:var(--v4)}
+@media (max-width:760px){.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.legend{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Filters ---------- */
+.flt{display:flex;flex-direction:column;gap:10px;font-family:var(--sans);margin-bottom:16px}
+.flt-row{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;align-items:center;min-width:0}
+.flt-l{font-size:12.5px;font-weight:600;color:var(--muted)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:6px;overflow:hidden;width:max-content;max-width:100%}
+.seg button{font-family:var(--sans);font-size:12.5px;font-weight:700;background:#f3efe6;color:var(--ink2);border:0;padding:7px 11px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+@media (max-width:560px){.flt-row{grid-template-columns:minmax(0,1fr);gap:6px}}
+
+/* ---------- Effect grid ---------- */
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-family:var(--sans)}
+.grid li{margin:0;padding:0;min-width:0}
+.grid li[hidden]{display:none}
+.grid a{display:block;height:100%;background:#fff;border:1px solid var(--rule);border-left:4px solid var(--c);padding:11px 12px 12px;text-decoration:none;color:var(--ink);transition:transform .15s ease,box-shadow .15s ease}
+.grid a:hover,.grid a:focus-visible{transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.grid a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.g-v{display:block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-bottom:4px}
+.grid b{display:block;font-size:15px;line-height:1.3;margin-bottom:4px}
+.grid a>span:last-child{display:block;font-size:13px;line-height:1.45;color:var(--ink2)}
+.grid-none{font-family:var(--sans);font-size:14px;color:var(--muted);margin:8px 0 0}
+@media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Effect headings and verdict badges ---------- */
+h3.eff{font-family:var(--sans);font-size:21px;font-weight:700;line-height:1.3;margin:40px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;scroll-margin-top:80px}
+.vb{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--c);padding:4px 8px;border-radius:3px}
+
+@media (prefers-reduced-motion:reduce){.grid a{transition:none}.grid a:hover,.grid a:focus-visible{transform:none}}
+@media print{.flt{display:none}.grid li[hidden]{display:block}}

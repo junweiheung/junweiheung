@@ -1138,10 +1138,66 @@ window.BOTTLENECK = {
       ],
       // A history of China's economy and the research on its overcapacity. Profiles no company.
       chain: []
+    },
+    {
+      id: "chip-direction",
+      href: "explainers/chip-direction.html",
+      title: "Where the Semiconductor Industry Is Heading",
+      short: "Where chips are heading",
+      kicker: "Explainer",
+      topic: "Semiconductors",
+      category: "Chips & hardware",
+      date: "2026-12-10",
+      readMins: 30,
+      dek: "From standalone processors to AI factories, custom silicon, advanced packaging and full-stack computing platforms. How CPUs, GPUs, accelerators, memory, packaging, networking and software fit together, and where the moats and bottlenecks are forming.",
+      summary: "An interactive framework: the value chain, six chip types compared, five strategies, AMD's portfolio, CUDA vs ROCm, a battleground matrix and three scenarios",
+      thumb: "../images/thumbs/chip-direction.svg",
+      stats: [
+        { big: "$107.6bn", text: "NVIDIA's data-centre revenue in the quarter to 25 October 2026 (company-reported)." },
+        { big: "72.5%", text: "TSMC's share of top-10 foundry revenue in Q2 2026 (TrendForce)." },
+        { big: "50 / 33 / 18%", text: "HBM shares of SK hynix, Samsung and Micron in Q2 2026 (Counterpoint)." },
+        { big: "64.5%", text: "Intel's share of x86 server CPUs shipped in Q3 2026, against AMD's 35.5% (Mercury Research, units)." }
+      ],
+      chain: [
+        { step: "Wafers", companies: ["shinetsu", "sumco"] },
+        { step: "Equipment", companies: ["asml", "amat", "lam", "tel", "kla"] },
+        { step: "EDA and IP", companies: ["synopsys", "cadence", "arm"] },
+        { step: "Chip design", companies: ["nvidia", "amd", "intel", "broadcom", "qualcomm", "apple"] },
+        { step: "Foundry", companies: ["tsmc", "samsung", "intel", "globalfoundries"] },
+        { step: "Memory", companies: ["skhynix", "samsung", "micron"] },
+        { step: "Packaging and test", companies: ["tsmc", "ase", "amkor", "advantest"] },
+        { step: "Servers and networking", companies: ["supermicro", "dell", "hpe", "arista", "broadcom"] },
+        { step: "Cloud", companies: ["amazon", "microsoft", "google", "oracle", "coreweave"] }
+      ]
+    },
+    {
+      id: "psych-effects",
+      href: "explainers/psych-effects.html",
+      title: "Thirteen Famous Psychology Effects, and How Well They Hold Up",
+      short: "Famous effects, tested",
+      kicker: "Explainer",
+      topic: "Psychology",
+      category: "Psychology",
+      date: "2026-12-11",
+      readMins: 17,
+      dek: "The spotlight effect, Dunning\u2013Kruger, Milgram\u2019s shocks, the Peter Principle. Everyone has heard of them. Here is each idea, the study it came from, and how well it held up when other researchers went back and checked.",
+      summary: "Thirteen well-known psychology effects rated by the evidence: four hold up, two are narrower than their fame, three are contested and four are thinly tested, plus the MKUltra scandal and the ethics rules it helped bring about",
+      thumb: "../images/thumbs/psych-effects.svg",
+      stats: [
+        { big: "36%", text: "Share of 100 repeated psychology experiments that found a significant result in 2015, against 97% of the originals." },
+        { big: "26 of 40", text: "Volunteers who went to 450 volts in Milgram\u2019s best-known version. In others, about one in five did." },
+        { big: "4.26/5", text: "How accurate students rated a \u201Cpersonal\u201D profile that every one of them had been given." },
+        { big: "12th\u219262nd", text: "Where the weakest Dunning\u2013Kruger students scored, and where they placed themselves." }
+      ],
+      // A psychology reader's guide. It profiles no company, so nothing is added to the company map.
+      chain: []
     }
   ],
 
   related: [
+    ["psych-effects", "degree-pay", "The Peter Principle: promotions reward the job you have, not the one you get"],
+    ["psych-effects", "card-abroad", "Weber\u2013Fechner: a fee in percent is easy to miss on a large purchase"],
+    ["chip-direction", "smile", "Where value is moving in chips, and who keeps the money at each step"],
     ["china-capacity", "seigniorage", "What happens to prices when new money goes to producers rather than to buyers"],
     ["card-abroad", "forex", "The exchange rate a traveller pays is the forex market's price plus whoever converts the money"],
     ["indonesia-rupiah", "seigniorage", "Sukarno paid for his deficits by printing money until prices rose 1,136% a year"],
@@ -1260,6 +1316,18 @@ window.BOTTLENECK = {
     enron:    { name: "Enron",             hq: "US",           sector: "Energy trading" },
     andersen: { name: "Arthur Andersen",   hq: "US",           sector: "Accounting" },
     alibaba:  { name: "Alibaba",           hq: "China",        sector: "AI labs" },
-    berkshire: { name: "Berkshire Hathaway", hq: "US",          sector: "Conglomerates" }
+    berkshire: { name: "Berkshire Hathaway", hq: "US",          sector: "Conglomerates" },
+    shinetsu: { name: "Shin-Etsu",         hq: "Japan",        sector: "Silicon wafers" },
+    sumco:    { name: "SUMCO",             hq: "Japan",        sector: "Silicon wafers" },
+    arm:      { name: "Arm",               hq: "UK",           sector: "Chip IP" },
+    qualcomm: { name: "Qualcomm",          hq: "US",           sector: "Chip design" },
+    apple:    { name: "Apple",             hq: "US",           sector: "Consumer electronics" },
+    amkor:    { name: "Amkor",             hq: "US",           sector: "Packaging" },
+    advantest: { name: "Advantest",        hq: "Japan",        sector: "Test equipment" },
+    supermicro: { name: "Supermicro",      hq: "US",           sector: "Servers" },
+    dell:     { name: "Dell",              hq: "US",           sector: "Servers" },
+    hpe:      { name: "HPE",               hq: "US",           sector: "Servers" },
+    arista:   { name: "Arista",            hq: "US",           sector: "Networking" },
+    coreweave: { name: "CoreWeave",        hq: "US",           sector: "Cloud" }
   }
 };

@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the Semiconductor Industry Is Heading — Bottleneck</title>
+<meta name="description" content="From standalone processors to AI factories, custom silicon, advanced packaging and full-stack platforms: how CPUs, GPUs, accelerators, memory, packaging, networking and software fit together, and where the moats and bottlenecks are forming.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/bottleneck.css">
+<link rel="stylesheet" href="../../css/article.css">
+<link rel="stylesheet" href="../../css/chip-direction.css">
+<script>document.documentElement.className+=" js"</script>
+</head>
+<body>
+<div id="prog"></div>
+<div id="cdTip" role="tooltip" hidden></div>
+
+<header class="mast">
+  <div class="in">
+    <a class="logo" href="../explainers.html"><i></i>BOTTLENECK</a>
+    <details class="menu">
+      <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
+      <div class="sheet">
+        <a href="../explainers.html">Home</a>
+        <a href="../all.html">All explainers</a>
+        <a class="base" href="../../index.html">← Homepage</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<div class="head" id="top">
+  <div class="kicker">Explainer <span>· Global · Semiconductors</span></div>
+  <h1>Where the Semiconductor Industry Is Heading</h1>
+  <p class="dek">From standalone processors to AI factories, custom silicon, advanced packaging, and full-stack computing platforms.</p>
+  <p class="thesis"><b>The thesis</b>The industry's center of gravity is shifting from selling individual chips to delivering complete systems that combine compute, memory, networking, packaging, power efficiency, and software.</p>
+</div>
+
+<div class="byline">
+  <div>Updated December 10, 2026 · 30 min read</div>
+  <div class="share"><button id="copyLink">Copy link</button><button id="toSources">Sources</button></div>
+</div>
+
+<article class="art">
+  <aside class="toc" id="toc">
+    <p>In this story</p>
+    <a href="#s1">1. The value chain</a>
+    <a href="#s2">2. Transitions and chip types</a>
+    <a href="#s3">3. Strategies</a>
+    <a href="#s4">4. AMD's position</a>
+    <a href="#s5">5. Battlegrounds</a>
+    <a href="#s6">6. Scenarios</a>
+    <a href="#s7">7. Conclusions</a>
+    <a href="#sources">Sources</a>
+  </aside>
+
+  <p class="disc">An industry framework, not investment advice: no price predictions, no buy or sell calls. Every market-share figure carries its date and says whether it counts units, revenue or capacity. Company revenue and product claims are company-reported; products are marked as shipping or only announced as of December 2026. Where no solid number exists, I compare qualitatively instead. Underlined terms have a definition on hover, tap or keyboard focus.</p>
+
+  <div class="keys rv">
+    <h3>Key findings</h3>
+    <ul>
+      <li>AI has added a second giant market beside the CPU. NVIDIA's data-centre revenue was <b>$107.6bn</b><sup class="fn"><a href="#src-1" id="ref-1">1</a></sup> in the quarter to 25 October 2026, more than twelve times AMD's whole data-centre segment, CPUs included, at <b>$8.5bn</b><sup class="fn"><a href="#src-2" id="ref-2">2</a></sup> for July–September 2026. Both are company-reported revenue, not market share.</li>
+      <li>Manufacturing is concentrated: TSMC took <b>72.5%</b><sup class="fn"><a href="#src-3" id="ref-3">3</a></sup> of top-10 foundry revenue in Q2 2026.</li>
+      <li>Memory is now a design constraint, not a commodity: Counterpoint put Q2 2026 HBM shares at SK hynix <b>50%</b>, Samsung <b>33%</b>, Micron <b>18%</b><sup class="fn"><a href="#src-4" id="ref-4">4</a></sup>.</li>
+      <li>Intel still ships most x86 server CPUs, <b>64.5%</b> of units to AMD's <b>35.5%</b><sup class="fn"><a href="#src-5" id="ref-5">5</a></sup> in Q3 2026, while barely competing in AI accelerators. The CPU race and the accelerator race are different races.</li>
+      <li>No single future is inevitable. An integrated NVIDIA platform, an open multi-vendor market and custom cloud silicon can all hold in different segments at once.</li>
+    </ul>
+  </div>
+
+  <h2 id="s1"><span class="n">Part 1</span>The value chain, layer by layer</h2>
+  <p class="t dropcap">A finished AI system passes through about ten layers, from silicon wafers to the software people use. For most of the industry's history the money and the attention sat with the chip designers in the middle. AI has spread both outwards: to the memory makers, the packaging lines that join chips to memory, the networks that join thousands of chips, and the clouds that run them.</p>
+  <p class="t">Packaging is the clearest example. A modern AI accelerator is several dies and stacks of memory sitting on one slab of silicon, and the capacity to build that, TSMC's <button type="button" class="term" data-term="cowos">CoWoS</button>, has been short for three years. TrendForce reported estimates of 120,000–140,000 wafers a month for TSMC in 2026, with demand still running ahead of supply<sup class="fn"><a href="#src-6" id="ref-6">6</a></sup>. Pick a layer below to see what it does, why it matters, where it gets stuck and whether its weight is rising. The second view compares like with like: products against products inside one arena, never a company against a whole category.</p>
+
+  <figure class="fig cd wide rv" id="chainFig">
+    <div class="ft">The AI hardware value chain</div>
+    <div class="fs">Select a layer. Tags show strategic weight over the next few years: <span class="tg rising">rising</span> <span class="tg stable">stable</span> <span class="tg declining">declining</span></div>
+    <div class="cd-row cd-js" role="group" aria-label="Choose view">
+      <button type="button" class="cd-btn" id="view-chain" aria-pressed="true" aria-controls="vc-chain">Show value chain</button>
+      <button type="button" class="cd-btn" id="view-land" aria-pressed="false" aria-controls="vc-land">Show competitive landscape</button>
+    </div>
+    <div id="vc-chain" class="cd-view">
+      <div class="vc">
+        <div class="vc-list cd-js" role="tablist" aria-label="Value-chain layers" aria-orientation="vertical" id="vc-tabs">
+        <button type="button" role="tab" id="vc-materials-tab" aria-controls="vc-materials-panel" aria-selected="true" tabindex="0"><span><span class="k">01</span>Raw materials</span><span class="tg stable" aria-label="importance Stable">Stable</span></button>
+        <button type="button" role="tab" id="vc-equipment-tab" aria-controls="vc-equipment-panel" aria-selected="false" tabindex="-1"><span><span class="k">02</span>Equipment</span><span class="tg rising" aria-label="importance Rising">Rising</span></button>
+        <button type="button" role="tab" id="vc-eda-tab" aria-controls="vc-eda-panel" aria-selected="false" tabindex="-1"><span><span class="k">03</span>EDA and IP</span><span class="tg rising" aria-label="importance Rising">Rising</span></button>
+        <button type="button" role="tab" id="vc-design-tab" aria-controls="vc-design-panel" aria-selected="false" tabindex="-1"><span><span class="k">04</span>Chip designers</span><span class="tg rising" aria-label="importance Rising">Rising</span></button>
+        <button type="button" role="tab" id="vc-foundry-tab" aria-controls="vc-foundry-panel" aria-selected="false" tabindex="-1"><span><span class="k">05</span>Foundries</span><span class="tg rising" aria-label="importance Rising">Rising</span></button>
+        <button type="button" role="tab" id="vc-memory-tab" aria-controls="vc-memory-panel" aria-selected="false" tabindex="-1"><span><span class="k">06</span>Memory</span><span class="tg rising" aria-label="importance Rising">Rising</span></button>
+        <button type="button" role="tab" id="vc-packaging-tab" aria-controls="vc-packaging-panel" aria-selected="false" tabindex="-1"><span><span class="k">07</span>Packaging and test</span><span class="tg rising" aria-label="importance Rising">Rising</span></button>
+        <button type="button" role="tab" id="vc-systems-tab" aria-controls="vc-systems-panel" aria-selected="false" tabindex="-1"><span><span class="k">08</span>Servers and networking</span><span class="tg rising" aria-label="importance Rising">Rising</span></button>
+        <button type="button" role="tab" id="vc-cloud-tab" aria-controls="vc-cloud-panel" aria-selected="false" tabindex="-1"><span><span class="k">09</span>Cloud</span><span class="tg rising" aria-label="importance Rising">Rising</span></button>
+        <button type="button" role="tab" id="vc-apps-tab" aria-controls="vc-apps-panel" aria-selected="false" tabindex="-1"><span><span class="k">10</span>Applications</span><span class="tg rising" aria-label="importance Rising">Rising</span></button>
+        </div>
+        <div id="vc-panels">
+      <div class="vc-panel" id="vc-materials-panel" role="tabpanel" aria-labelledby="vc-materials-tab" tabindex="0">
+        <h3>Raw materials <span class="tg stable">Stable</span></h3>
+        <dl class="kv"><dt>What it does</dt><dd>Produces the ultra-pure silicon wafers that every chip starts from, plus speciality chemicals and gases.</dd><dt>Why it matters</dt><dd>Without near-perfect wafers nothing else works, and qualifying a new supplier takes years.</dd><dt>Main bottleneck</dt><dd>Concentrated supply for the most demanding 300mm wafers, and exposure to energy costs and trade controls.</dd><dt>Companies</dt><dd><ul class="chips"><li>Shin-Etsu</li><li>SUMCO</li><li>GlobalWafers</li><li>Siltronic</li></ul></dd><dt>Importance</dt><dd>Essential but largely commoditised: volumes grow with the industry, but AI does not change who captures value here much.</dd></dl>
+      </div>
+      <div class="vc-panel" id="vc-equipment-panel" role="tabpanel" aria-labelledby="vc-equipment-tab" tabindex="0" hidden>
+        <h3>Equipment <span class="tg rising">Rising</span></h3>
+        <dl class="kv"><dt>What it does</dt><dd>Builds the machines that pattern, deposit, etch, clean and inspect chips, including the <button type="button" class="term" data-term="euv">EUV</button> scanners used for leading-edge layers.</dd><dt>Why it matters</dt><dd>Each new process node and each new packaging step needs new tools; equipment makers set the pace of what is physically possible.</dd><dt>Main bottleneck</dt><dd>ASML is the only EUV supplier. Export controls limit which tools can go to China, affecting both buyers and sellers.</dd><dt>Companies</dt><dd><ul class="chips"><li>ASML</li><li>Applied Materials</li><li>Lam Research</li><li>Tokyo Electron</li><li>KLA</li></ul></dd><dt>Importance</dt><dd>Rising as HBM stacking and advanced packaging add new tool demand on top of leading-edge logic.</dd></dl>
+      </div>
+      <div class="vc-panel" id="vc-eda-panel" role="tabpanel" aria-labelledby="vc-eda-tab" tabindex="0" hidden>
+        <h3>EDA and IP <span class="tg rising">Rising</span></h3>
+        <dl class="kv"><dt>What it does</dt><dd>Supplies the design software (electronic design automation) and licensed building blocks, such as Arm CPU cores and interface IP, that chip designers use.</dd><dt>Why it matters</dt><dd>Custom silicon and <button type="button" class="term" data-term="chiplet">chiplet</button> designs multiply the number of complex chips being designed, and each one needs these tools.</dd><dt>Main bottleneck</dt><dd>A small number of suppliers; designs grow so complex that verification time and engineering talent become limits.</dd><dt>Companies</dt><dd><ul class="chips"><li>Synopsys</li><li>Cadence</li><li>Siemens EDA</li><li>Arm</li></ul></dd><dt>Importance</dt><dd>Rising as more companies, including clouds, design their own chips.</dd></dl>
+      </div>
+      <div class="vc-panel" id="vc-design-panel" role="tabpanel" aria-labelledby="vc-design-tab" tabindex="0" hidden>
+        <h3>Chip designers <span class="tg rising">Rising</span></h3>
+        <dl class="kv"><dt>What it does</dt><dd>Designs CPUs, GPUs, AI accelerators, networking chips and phone processors. Most are <button type="button" class="term" data-term="fabless">fabless</button>.</dd><dt>Why it matters</dt><dd>Architecture choices decide performance per watt; designers increasingly sell whole systems and software, not only chips.</dd><dt>Main bottleneck</dt><dd>Access to leading-edge foundry capacity, HBM and advanced packaging, all of which must be booked far ahead.</dd><dt>Companies</dt><dd><ul class="chips"><li>NVIDIA</li><li>AMD</li><li>Intel</li><li class="multi" title="Appears in more than one layer">Broadcom</li><li>Qualcomm</li><li>Apple</li></ul></dd><dt>Importance</dt><dd>Weight is moving within the layer: accelerators and custom chips rising, standalone general-purpose chips declining in relative share of value.</dd></dl>
+      </div>
+      <div class="vc-panel" id="vc-foundry-panel" role="tabpanel" aria-labelledby="vc-foundry-tab" tabindex="0" hidden>
+        <h3>Foundries <span class="tg rising">Rising</span></h3>
+        <dl class="kv"><dt>What it does</dt><dd>Manufactures chips designed by others on the most advanced processes.</dd><dt>Why it matters</dt><dd>Nearly every leading AI chip, merchant or custom, comes from the same few fabs. TSMC held 72.5% of top-10 foundry revenue in Q2 2026 (TrendForce, revenue share).</dd><dt>Main bottleneck</dt><dd>Leading-edge fabs cost tens of billions of dollars each and take years to build; capacity is concentrated in Taiwan.</dd><dt>Companies</dt><dd><ul class="chips"><li class="multi" title="Appears in more than one layer">TSMC</li><li class="multi" title="Appears in more than one layer">Samsung</li><li>Intel Foundry</li><li>GlobalFoundries</li></ul></dd><dt>Importance</dt><dd>Rising at the leading edge; mature-node foundry work is more competitive and cyclical. GlobalFoundries focuses on mature and speciality processes rather than the leading edge.</dd></dl>
+      </div>
+      <div class="vc-panel" id="vc-memory-panel" role="tabpanel" aria-labelledby="vc-memory-tab" tabindex="0" hidden>
+        <h3>Memory <span class="tg rising">Rising</span></h3>
+        <dl class="kv"><dt>What it does</dt><dd>Makes DRAM, NAND flash and, most importantly for AI, stacked <button type="button" class="term" data-term="hbm">HBM</button>.</dd><dt>Why it matters</dt><dd>AI accelerators are often limited by how fast they can read memory, not by how fast they compute.</dd><dt>Main bottleneck</dt><dd>HBM yields and qualification with each accelerator vendor. Counterpoint put Q2 2026 HBM shares at SK hynix 50%, Samsung 33%, Micron 18% (Counterpoint).</dd><dt>Companies</dt><dd><ul class="chips"><li>SK Hynix</li><li class="multi" title="Appears in more than one layer">Samsung</li><li>Micron</li></ul></dd><dt>Importance</dt><dd>Rising: memory has moved from a commodity input to a design-defining part of AI systems.</dd></dl>
+      </div>
+      <div class="vc-panel" id="vc-packaging-panel" role="tabpanel" aria-labelledby="vc-packaging-tab" tabindex="0" hidden>
+        <h3>Packaging and test <span class="tg rising">Rising</span></h3>
+        <dl class="kv"><dt>What it does</dt><dd>Joins dies and HBM into one package (for example TSMC's <button type="button" class="term" data-term="cowos">CoWoS</button>), then tests the result. <button type="button" class="term" data-term="osat">OSATs</button> do this for others; Advantest and Teradyne make the test equipment.</dd><dt>Why it matters</dt><dd>Large AI chips cannot be built without advanced packaging, so packaging capacity directly caps accelerator supply.</dd><dt>Main bottleneck</dt><dd>CoWoS-class capacity. TrendForce reported estimates of 120,000–140,000 wafers a month for TSMC in 2026, with demand still ahead of supply (TrendForce, June 2026; estimate).</dd><dt>Companies</dt><dd><ul class="chips"><li class="multi" title="Appears in more than one layer">TSMC</li><li>ASE</li><li>Amkor</li><li>Advantest</li><li>Teradyne</li></ul></dd><dt>Importance</dt><dd>Rising sharply: once a low-margin back-end step, now a strategic bottleneck.</dd></dl>
+      </div>
+      <div class="vc-panel" id="vc-systems-panel" role="tabpanel" aria-labelledby="vc-systems-tab" tabindex="0" hidden>
+        <h3>Servers and networking <span class="tg rising">Rising</span></h3>
+        <dl class="kv"><dt>What it does</dt><dd>Builds servers and racks, and the switches and network chips that link thousands of accelerators.</dd><dt>Why it matters</dt><dd>Training and serving large models depends on the network as much as the chips: <button type="button" class="term" data-term="scaleup">scale-up</button> inside a rack and <button type="button" class="term" data-term="scaleout">scale-out</button> across the data centre.</dd><dt>Main bottleneck</dt><dd>Rack integration, power and liquid cooling at high density; optics and switch silicon for very large clusters.</dd><dt>Companies</dt><dd><ul class="chips"><li>Supermicro</li><li>Dell</li><li>HPE</li><li>Arista</li><li class="multi" title="Appears in more than one layer">Broadcom</li></ul></dd><dt>Importance</dt><dd>Networking rising strongly; server assembly grows in volume but with thinner margins as chip vendors and clouds specify more of the design.</dd></dl>
+      </div>
+      <div class="vc-panel" id="vc-cloud-panel" role="tabpanel" aria-labelledby="vc-cloud-tab" tabindex="0" hidden>
+        <h3>Cloud <span class="tg rising">Rising</span></h3>
+        <dl class="kv"><dt>What it does</dt><dd>Buys and runs the hardware, then rents compute or sells AI services.</dd><dt>Why it matters</dt><dd>The largest clouds are both the biggest buyers of merchant chips and the main designers of custom chips.</dd><dt>Main bottleneck</dt><dd>Power and grid connections, building speed, and the capital cost of each new generation.</dd><dt>Companies</dt><dd><ul class="chips"><li>AWS</li><li>Azure</li><li>Google Cloud</li><li>Oracle</li><li>CoreWeave</li></ul></dd><dt>Importance</dt><dd>Rising: clouds increasingly decide system design, not only which chips to buy.</dd></dl>
+      </div>
+      <div class="vc-panel" id="vc-apps-panel" role="tabpanel" aria-labelledby="vc-apps-tab" tabindex="0" hidden>
+        <h3>Applications <span class="tg rising">Rising</span></h3>
+        <dl class="kv"><dt>What it does</dt><dd>The models and products that use the hardware: frontier labs, enterprise software and consumer AI services.</dd><dt>Why it matters</dt><dd>Demand for everything upstream ultimately depends on whether these applications earn enough to justify the spending.</dd><dt>Main bottleneck</dt><dd>Turning usage into revenue; cost per answer (<button type="button" class="term" data-term="inference">inference</button> cost) and reliability.</dd><dt>Companies</dt><dd><ul class="chips"><li>AI labs</li><li>Enterprise software</li><li>Consumer AI</li></ul></dd><dt>Importance</dt><dd>Rising in influence over hardware: workload shape (long contexts, agents, reasoning) now drives chip design choices.</dd></dl>
+      </div>
+        </div>
+      </div>
+      <p class="vc-note">Companies listed are representative, not complete, and a company in a layer does not supply every chain: Apple's chips are made by TSMC and never pass through Intel Foundry, and Google's TPUs are not sold to other clouds. Names with a gold border appear in more than one layer (Samsung makes chips for others and memory; TSMC is both foundry and packager; Broadcom designs chips and networking silicon).</p>
+    </div>
+    <div id="vc-land" class="cd-view" hidden>
+      <p class="cd-live" style="margin:0 0 10px">Status as of December 2026: <span class="tg ship">shipping</span> available or deployed · <span class="tg ann">announced</span> not yet broadly available · <span class="tg int">in-house</span> used by its maker or rented only through its cloud.</p>
+      <div class="land" id="land">
+        <div class="arena"><h4>Merchant AI accelerators</h4><p>Sold to any buyer, usually in complete boards or racks.</p><ul>
+          <li><span>NVIDIA Blackwell / Blackwell Ultra GPUs<span class="who">NVIDIA</span></span><span class="tg ship">shipping</span></li>
+          <li><span>NVIDIA Vera Rubin NVL72<span class="who">NVIDIA</span></span><span class="tg ship">shipping</span></li>
+          <li><span>AMD Instinct MI350 series<span class="who">AMD</span></span><span class="tg ship">shipping</span></li>
+          <li><span>AMD Instinct MI450 series / Helios<span class="who">AMD · ramping; volume into 2027 per AMD</span></span><span class="tg ann">announced</span></li>
+          <li><span>Intel Gaudi 3<span class="who">Intel</span></span><span class="tg ship">shipping</span></li>
+          <li><span>Intel Crescent Island (inference GPU)<span class="who">Intel · sampling 2H 2026 per Intel</span></span><span class="tg ann">announced</span></li>
+        </ul></div>
+        <div class="arena"><h4>In-house AI accelerators</h4><p>Built by a cloud for its own services, or rented only through its cloud.</p><ul>
+          <li><span>Google TPU Ironwood<span class="who">Google · generally available in Google Cloud</span></span><span class="tg int">in-house</span></li>
+          <li><span>AWS Trainium3 / Inferentia2<span class="who">AWS · Trn3 GA Dec 2025</span></span><span class="tg int">in-house</span></li>
+          <li><span>Microsoft Maia 200<span class="who">Microsoft · deployed in Azure, per Microsoft</span></span><span class="tg int">in-house</span></li>
+          <li><span>Meta MTIA<span class="who">Meta · internal use</span></span><span class="tg int">in-house</span></li>
+        </ul></div>
+        <div class="arena"><h4>Server CPUs</h4><p>The host processor in every server.</p><ul>
+          <li><span>Intel Xeon 6<span class="who">Intel</span></span><span class="tg ship">shipping</span></li>
+          <li><span>AMD EPYC<span class="who">AMD</span></span><span class="tg ship">shipping</span></li>
+          <li><span>NVIDIA Grace / Vera (Arm)<span class="who">NVIDIA · sold within NVIDIA systems</span></span><span class="tg ship">shipping</span></li>
+          <li><span>AWS Graviton (Arm)<span class="who">AWS</span></span><span class="tg int">in-house</span></li>
+          <li><span>Google Axion (Arm)<span class="who">Google</span></span><span class="tg int">in-house</span></li>
+          <li><span>Microsoft Cobalt (Arm)<span class="who">Microsoft</span></span><span class="tg int">in-house</span></li>
+        </ul></div>
+        <div class="arena"><h4>Scale-up interconnect</h4><p>Links accelerators so they act as one large device.</p><ul>
+          <li><span>NVLink / NVLink Switch<span class="who">NVIDIA</span></span><span class="tg ship">shipping</span></li>
+          <li><span>UALink (open spec 1.0, Apr 2025)<span class="who">Consortium · specification; products following</span></span><span class="tg ann">announced</span></li>
+          <li><span>Infinity Fabric<span class="who">AMD</span></span><span class="tg ship">shipping</span></li>
+          <li><span>TPU ICI<span class="who">Google</span></span><span class="tg int">in-house</span></li>
+        </ul></div>
+        <div class="arena"><h4>Scale-out networking</h4><p>Links racks and servers across a cluster.</p><ul>
+          <li><span>InfiniBand and Spectrum-X Ethernet<span class="who">NVIDIA</span></span><span class="tg ship">shipping</span></li>
+          <li><span>Tomahawk / Jericho switch chips<span class="who">Broadcom</span></span><span class="tg ship">shipping</span></li>
+          <li><span>AI data-centre switches<span class="who">Arista</span></span><span class="tg ship">shipping</span></li>
+          <li><span>Pensando Pollara AI NIC<span class="who">AMD</span></span><span class="tg ship">shipping</span></li>
+          <li><span>Ultra Ethernet (spec 1.0, Jun 2025)<span class="who">Consortium · specification</span></span><span class="tg ann">announced</span></li>
+        </ul></div>
+        <div class="arena"><h4>DPUs and SmartNICs</h4><p>Offload networking, storage and security from the host.</p><ul>
+          <li><span>BlueField<span class="who">NVIDIA</span></span><span class="tg ship">shipping</span></li>
+          <li><span>Pensando DPUs<span class="who">AMD</span></span><span class="tg ship">shipping</span></li>
+          <li><span>Infrastructure Processing Unit<span class="who">Intel</span></span><span class="tg ship">shipping</span></li>
+          <li><span>Nitro<span class="who">AWS</span></span><span class="tg int">in-house</span></li>
+        </ul></div>
+        <div class="arena"><h4>HBM</h4><p>Stacked memory for accelerators. Shares: Counterpoint, Q2 2026.</p><ul>
+          <li><span>HBM3E / HBM4 (50%)<span class="who">SK hynix</span></span><span class="tg ship">shipping</span></li>
+          <li><span>HBM3E / HBM4 (33%)<span class="who">Samsung</span></span><span class="tg ship">shipping</span></li>
+          <li><span>HBM3E / HBM4 (18%)<span class="who">Micron</span></span><span class="tg ship">shipping</span></li>
+        </ul></div>
+        <div class="arena"><h4>Leading-edge foundry processes</h4><p>Where the most advanced chips are made. TSMC: 72.5% of top-10 foundry revenue, Q2 2026 (TrendForce).</p><ul>
+          <li><span>N3 and N2 families<span class="who">TSMC</span></span><span class="tg ship">shipping</span></li>
+          <li><span>SF3 / SF2<span class="who">Samsung Foundry</span></span><span class="tg ship">shipping</span></li>
+          <li><span>Intel 18A<span class="who">Intel Foundry · mainly Intel's own products so far</span></span><span class="tg ship">shipping</span></li>
+        </ul></div>
+        <div class="arena"><h4>Advanced packaging</h4><p>Combines dies and memory into one package.</p><ul>
+          <li><span>CoWoS / SoIC<span class="who">TSMC</span></span><span class="tg ship">shipping</span></li>
+          <li><span>EMIB / Foveros<span class="who">Intel</span></span><span class="tg ship">shipping</span></li>
+          <li><span>2.5D and fan-out services<span class="who">ASE, Amkor</span></span><span class="tg ship">shipping</span></li>
+        </ul></div>
+        <div class="arena"><h4>AI software stacks</h4><p>What developers program against.</p><ul>
+          <li><span>CUDA + libraries<span class="who">NVIDIA</span></span><span class="tg ship">shipping</span></li>
+          <li><span>ROCm / HIP<span class="who">AMD</span></span><span class="tg ship">shipping</span></li>
+          <li><span>oneAPI / OpenVINO<span class="who">Intel</span></span><span class="tg ship">shipping</span></li>
+          <li><span>XLA / JAX for TPU<span class="who">Google</span></span><span class="tg ship">shipping</span></li>
+          <li><span>Neuron SDK<span class="who">AWS</span></span><span class="tg ship">shipping</span></li>
+          <li><span>Maia SDK<span class="who">Microsoft · preview</span></span><span class="tg ann">announced</span></li>
+        </ul></div>
+      </div>
+    </div>
+    <figcaption>Layers and companies from the industry structure described in company filings and trade coverage; shares from TrendForce (foundry, Q2 2026) and Counterpoint (HBM, Q2 2026), cited in the Key findings. "Rising", "stable" and "declining" are editorial judgements.</figcaption>
+  </figure>
+
+  <p class="t">One pattern stands out: every layer except raw materials is marked rising. That does not mean all of them will earn more. It reflects how AI systems work: a cluster is only as large as its scarcest part allows, and the scarcest part keeps moving. Over the past three years trade coverage has shifted its attention from packaging capacity to HBM supply and, increasingly, to power and grid connections. A company's weight depends less on how good its product is than on whether its layer is the one holding everything else back.</p>
+  <p class="t">The competitive-landscape view makes a second point. In almost every arena the products fall into three groups: merchant parts that anyone can buy, in-house parts that a cloud keeps for itself, and open specifications that exist on paper before they exist as products. UALink and Ultra Ethernet belong to the third group: the specifications are published, but volume hardware is still arriving. Much of the next few years' competition will be decided in that gap between a specification and a shipping product.</p>
+
+  <h2 id="s2"><span class="n">Part 2</span>Six transitions, and the chips behind them</h2>
+  <p class="t">None of these shifts is finished, and none removes the older model completely. CPUs still ship in enormous numbers, and small, cheap chips are still best built as one piece of silicon. What changes is where the extra value, and the hardest engineering, now sits.</p>
+  <p class="t">Several of the shifts depend on industry-wide standards rather than any one company. Chiplets from different suppliers, for instance, can only be mixed if they speak a common language inside the package, which is what the <button type="button" class="term" data-term="ucie">UCIe</button> consortium is trying to provide<sup class="fn"><a href="#src-7" id="ref-7">7</a></sup>.</p>
+
+  <figure class="fig cd wide rv">
+    <div class="ft">From the old model to the new</div>
+    <div class="fs">What is changing, why, who is likely to gain, and what could go wrong</div>
+    <div class="tgrid" id="tcards">
+      <article class="tcard"><h3><span class="from">CPUs</span><span class="arr" aria-label="to">→</span><span>heterogeneous computing</span></h3><dl><dt>What is changing</dt><dd>Work is split across CPUs, GPUs, AI accelerators, DPUs and NPUs, each handling what it does best.</dd><dt>Why</dt><dd>AI maths is massively parallel; general-purpose cores are inefficient at it, and power budgets are fixed.</dd><dt>Likely winners</dt><dd>Vendors with several processor types and the software to coordinate them; designers of specialised blocks.</dd><dt>Risks</dt><dd>Programming many chip types is harder; software gaps can leave expensive hardware idle.</dd></dl></article>
+      <article class="tcard"><h3><span class="from">Chips</span><span class="arr" aria-label="to">→</span><span>rack-scale systems</span></h3><dl><dt>What is changing</dt><dd>Buyers increasingly order whole racks (for example NVIDIA's NVL72 or AMD's Helios), not individual chips.</dd><dt>Why</dt><dd>Large models need dozens of accelerators acting as one, which depends on interconnect, power and cooling designed together.</dd><dt>Likely winners</dt><dd>Companies that can engineer and support complete racks, and their manufacturing partners.</dd><dt>Risks</dt><dd>Long lead times, complex integration, and greater dependence on one vendor's design choices.</dd></dl></article>
+      <article class="tcard"><h3><span class="from">Conventional packaging</span><span class="arr" aria-label="to">→</span><span>chiplets and 3D</span></h3><dl><dt>What is changing</dt><dd>Processors are built from several dies, often stacked or placed beside HBM on an interposer.</dd><dt>Why</dt><dd>Single huge dies hit size limits and yield losses; chiplets mix processes and improve yields.</dd><dt>Likely winners</dt><dd>TSMC and other advanced packagers, OSATs, test-equipment makers, and designers skilled at chiplet architectures.</dd><dt>Risks</dt><dd>Packaging capacity shortages, thermal problems, and slow uptake of open chiplet standards such as <button type="button" class="term" data-term="ucie">UCIe</button>.</dd></dl></article>
+      <article class="tcard"><h3><span class="from">Standard</span><span class="arr" aria-label="to">→</span><span>workload-specific custom silicon</span></h3><dl><dt>What is changing</dt><dd>Large clouds and AI labs design their own accelerators and CPUs, often with Broadcom, Marvell or others.</dd><dt>Why</dt><dd>At very large scale, matching chips to known workloads can cut cost per task and reduce reliance on one supplier.</dd><dt>Likely winners</dt><dd>Hyperscalers, custom-chip design partners, foundries and packagers, EDA and IP suppliers.</dd><dt>Risks</dt><dd>High fixed costs, slower adaptation if model types change, and software that only runs inside one company.</dd></dl></article>
+      <article class="tcard"><h3><span class="from">Compute bottlenecks</span><span class="arr" aria-label="to">→</span><span>memory, networking, power and cooling</span></h3><dl><dt>What is changing</dt><dd>The limit on AI capacity is increasingly HBM supply, interconnect bandwidth, grid power and heat removal.</dd><dt>Why</dt><dd>Compute has grown faster than memory bandwidth and faster than data centres can be powered and cooled.</dd><dt>Likely winners</dt><dd>HBM makers, networking and optics suppliers, power-semiconductor and cooling companies, data-centre developers.</dd><dt>Risks</dt><dd>Grid and permitting delays outside the industry's control; overbuilding if demand slows.</dd></dl></article>
+      <article class="tcard"><h3><span class="from">Hardware competition</span><span class="arr" aria-label="to">→</span><span>hardware-plus-software ecosystems</span></h3><dl><dt>What is changing</dt><dd>Buyers judge platforms on software, libraries, tools and support as much as on chip specifications.</dd><dt>Why</dt><dd>Engineering time to port and tune models is expensive; mature ecosystems lower risk.</dd><dt>Likely winners</dt><dd>Owners of mature software stacks, and open frameworks that reduce switching costs.</dd><dt>Risks</dt><dd>Lock-in for buyers; for challengers, years of investment before software parity.</dd></dl></article>
+    </div>
+  </figure>
+
+  <p class="t">The six cards share a pattern. Each moves value away from a single standalone part and towards the way parts are combined: several kinds of processor in one system, several dies in one package, dozens of chips in one rack, hardware sold together with its software. The likely winners have something in common too. Most of them sit at the joins: packagers, memory makers, network suppliers and the companies that can design a whole rack.</p>
+
+  <h3 class="sub">Which chip does what</h3>
+  <p class="t"><b>"AI accelerator" is the broad category</b>: any chip built to speed up the maths of machine learning. GPUs, custom <button type="button" class="term" data-term="asic">ASICs</button>, <button type="button" class="term" data-term="npu">NPUs</button> and <button type="button" class="term" data-term="fpga">FPGAs</button> are types within it. CPUs and <button type="button" class="term" data-term="dpu">DPUs</button> are not accelerators in that sense, but every AI system needs them.</p>
+  <p class="t">The custom ASICs are no longer experiments. AWS made Trainium3 generally available in December 2025<sup class="fn"><a href="#src-8" id="ref-8">8</a></sup>; Google made its Ironwood TPU generally available in 2026 and previewed separate training and inference chips to follow<sup class="fn"><a href="#src-9" id="ref-9">9</a></sup>; Microsoft says Maia 200 has been running in Azure since January 2026<sup class="fn"><a href="#src-10" id="ref-10">10</a></sup>. On the merchant side, NVIDIA's Vera Rubin racks began shipping in the quarter to October 2026, AMD said its MI450-series Helios racks would start shipping at the end of the third quarter and ramp into 2027<sup class="fn"><a href="#src-11" id="ref-11">11</a></sup>, and Intel's Crescent Island inference GPU was due to sample in the second half of 2026<sup class="fn"><a href="#src-12" id="ref-12">12</a></sup>. The ratings below are qualitative judgements for AI work, not benchmarks.</p>
+
+  <figure class="fig cd wide rv" id="compareFig">
+    <div class="ft">Processor types for AI, side by side</div>
+    <div class="fs">Filter by market segment, or show fewer columns</div>
+    <div class="cd-row cd-js" role="group" aria-label="Filter chip types by market segment" id="cmp-filter"></div>
+    <div class="cd-row cd-js" role="radiogroup" aria-label="Columns to show" id="cmp-cols">
+      <span class="lbl" aria-hidden="true">Columns</span>
+      <button type="button" class="cd-btn" role="radio" aria-checked="true" data-cols="all">All</button>
+      <button type="button" class="cd-btn" role="radio" aria-checked="false" data-cols="ratings">Ratings only</button>
+      <button type="button" class="cd-btn" role="radio" aria-checked="false" data-cols="deploy">Deployment and products</button>
+    </div>
+    <p class="cd-live" id="cmp-live" aria-live="polite"></p>
+    <div class="tbl-wrap" role="region" aria-label="Processor comparison table; scrolls sideways when all columns are showing" tabindex="0">
+      <table class="cmp" id="cmp">
+        <caption>High / Medium / Low for AI workloads, with notes where it depends. With all columns showing on a narrow window, the table scrolls sideways and the type column stays put; on phones each type becomes a card.</caption>
+        <thead><tr>
+          <th scope="col">Type</th>
+          <th scope="col" class="g-d">Purpose</th>
+          <th scope="col" class="g-r">Flexibility</th>
+          <th scope="col" class="g-r">Training</th>
+          <th scope="col" class="g-r">Inference</th>
+          <th scope="col" class="g-r">Power efficiency</th>
+          <th scope="col" class="g-r">Software maturity</th>
+          <th scope="col" class="g-d">Typical deployment</th>
+          <th scope="col" class="g-d">Representative products</th>
+          <th scope="col">Main trade-off</th>
+        </tr></thead>
+        <tbody id="cmp-body">
+        <tr data-segs="Data Center"><th scope="row">Server CPU</th><td class="g-d" data-label="Purpose">General-purpose host: runs the OS, applications, databases, and coordinates accelerators.</td><td class="g-r" data-label="Flexibility"><span class="rate"><span class="pips h" aria-hidden="true"><i></i><i></i><i></i></span>High</span></td><td class="g-r" data-label="Training"><span class="rate"><span class="pips l" aria-hidden="true"><i></i><i></i><i></i></span>Low</span><span class="rnote">not used for large models</span></td><td class="g-r" data-label="Inference"><span class="rate"><span class="pips l" aria-hidden="true"><i></i><i></i><i></i></span>Low</span><span class="rnote">fine for small models and classic ML</span></td><td class="g-r" data-label="Power efficiency"><span class="rate"><span class="pips l" aria-hidden="true"><i></i><i></i><i></i></span>Low</span><span class="rnote">for AI maths</span></td><td class="g-r" data-label="Software maturity"><span class="rate"><span class="pips h" aria-hidden="true"><i></i><i></i><i></i></span>High</span></td><td class="g-d" data-label="Typical deployment">Every server, one or two per AI node.</td><td class="g-d" data-label="Products">Intel Xeon, AMD EPYC, Arm-based Graviton, Axion, Cobalt, NVIDIA Grace/Vera</td><td data-label="Main trade-off">Runs anything, but far less efficient than accelerators at large-scale matrix maths.</td></tr>
+        <tr data-segs="Data Center|Edge|Automotive"><th scope="row">General-purpose AI GPU</th><td class="g-d" data-label="Purpose">Parallel processor for training and inference across many model types.</td><td class="g-r" data-label="Flexibility"><span class="rate"><span class="pips h" aria-hidden="true"><i></i><i></i><i></i></span>High</span></td><td class="g-r" data-label="Training"><span class="rate"><span class="pips h" aria-hidden="true"><i></i><i></i><i></i></span>High</span></td><td class="g-r" data-label="Inference"><span class="rate"><span class="pips h" aria-hidden="true"><i></i><i></i><i></i></span>High</span></td><td class="g-r" data-label="Power efficiency"><span class="rate"><span class="pips m" aria-hidden="true"><i></i><i></i><i></i></span>Medium</span></td><td class="g-r" data-label="Software maturity"><span class="rate"><span class="pips h" aria-hidden="true"><i></i><i></i><i></i></span>High</span><span class="rnote">highest on NVIDIA; improving on AMD</span></td><td class="g-d" data-label="Typical deployment">Clusters in clouds, AI labs and enterprises; smaller GPU-based modules at the edge and in cars.</td><td class="g-d" data-label="Products">NVIDIA data-centre GPUs (Blackwell, Rubin), AMD Instinct (MI350, MI450)</td><td data-label="Main trade-off">Most flexible and best supported, but expensive and power-hungry.</td></tr>
+        <tr data-segs="Data Center|Edge|Automotive"><th scope="row">Custom AI ASIC</th><td class="g-d" data-label="Purpose">Accelerator designed around a company's own workloads, or a merchant ASIC built for AI.</td><td class="g-r" data-label="Flexibility"><span class="rate"><span class="pips l" aria-hidden="true"><i></i><i></i><i></i></span>Low</span></td><td class="g-r" data-label="Training"><span class="rate"><span class="pips m" aria-hidden="true"><i></i><i></i><i></i></span>Medium</span><span class="rnote">TPU and Trainium train; many others are inference-only</span></td><td class="g-r" data-label="Inference"><span class="rate"><span class="pips h" aria-hidden="true"><i></i><i></i><i></i></span>High</span></td><td class="g-r" data-label="Power efficiency"><span class="rate"><span class="pips h" aria-hidden="true"><i></i><i></i><i></i></span>High</span></td><td class="g-r" data-label="Software maturity"><span class="rate"><span class="pips m" aria-hidden="true"><i></i><i></i><i></i></span>Medium</span><span class="rnote">in-house stacks</span></td><td class="g-d" data-label="Typical deployment">Inside one cloud's data centres; rented only through that cloud.</td><td class="g-d" data-label="Products">Google TPU, AWS Trainium/Inferentia, Microsoft Maia, Meta MTIA; merchant: Intel Gaudi</td><td data-label="Main trade-off">Efficient for known workloads, but costly to design and slow to adapt if models change.</td></tr>
+        <tr data-segs="Client|Edge|Automotive|Industrial"><th scope="row">NPU</th><td class="g-d" data-label="Purpose">Low-power AI engine inside phone, PC and embedded processors.</td><td class="g-r" data-label="Flexibility"><span class="rate"><span class="pips l" aria-hidden="true"><i></i><i></i><i></i></span>Low</span></td><td class="g-r" data-label="Training"><span class="rate"><span class="pips l" aria-hidden="true"><i></i><i></i><i></i></span>Low</span></td><td class="g-r" data-label="Inference"><span class="rate"><span class="pips m" aria-hidden="true"><i></i><i></i><i></i></span>Medium</span><span class="rnote">small on-device models</span></td><td class="g-r" data-label="Power efficiency"><span class="rate"><span class="pips h" aria-hidden="true"><i></i><i></i><i></i></span>High</span></td><td class="g-r" data-label="Software maturity"><span class="rate"><span class="pips m" aria-hidden="true"><i></i><i></i><i></i></span>Medium</span></td><td class="g-d" data-label="Typical deployment">Phones, laptops, cameras, vehicles, industrial devices.</td><td class="g-d" data-label="Products">Apple Neural Engine, Qualcomm Hexagon NPU, AMD Ryzen AI (XDNA), Intel Core Ultra NPU</td><td data-label="Main trade-off">Very efficient and private, but limited by device memory and power.</td></tr>
+        <tr data-segs="Data Center|Edge|Automotive|Industrial"><th scope="row">FPGA / adaptive SoC</th><td class="g-d" data-label="Purpose">Reprogrammable hardware for low-latency or changing workloads.</td><td class="g-r" data-label="Flexibility"><span class="rate"><span class="pips h" aria-hidden="true"><i></i><i></i><i></i></span>High</span><span class="rnote">hardware can be rewired</span></td><td class="g-r" data-label="Training"><span class="rate"><span class="pips l" aria-hidden="true"><i></i><i></i><i></i></span>Low</span></td><td class="g-r" data-label="Inference"><span class="rate"><span class="pips m" aria-hidden="true"><i></i><i></i><i></i></span>Medium</span><span class="rnote">low-latency, fixed pipelines</span></td><td class="g-r" data-label="Power efficiency"><span class="rate"><span class="pips m" aria-hidden="true"><i></i><i></i><i></i></span>Medium</span></td><td class="g-r" data-label="Software maturity"><span class="rate"><span class="pips l" aria-hidden="true"><i></i><i></i><i></i></span>Low</span><span class="rnote">hardware-design skills needed</span></td><td class="g-d" data-label="Typical deployment">Telecoms, aerospace, industrial control, trading, test equipment, prototyping.</td><td class="g-d" data-label="Products">AMD Versal and Alveo (from Xilinx), Altera Agilex</td><td data-label="Main trade-off">Adaptable and deterministic, but harder to program and lower peak throughput than GPUs or ASICs.</td></tr>
+        <tr data-segs="Data Center"><th scope="row">DPU / SmartNIC</th><td class="g-d" data-label="Purpose">Offloads networking, storage and security from the host CPU.</td><td class="g-r" data-label="Flexibility"><span class="rate"><span class="pips m" aria-hidden="true"><i></i><i></i><i></i></span>Medium</span></td><td class="g-r" data-label="Training"><span class="rate"><span class="pips l" aria-hidden="true"><i></i><i></i><i></i></span>Low</span><span class="rnote">supporting role</span></td><td class="g-r" data-label="Inference"><span class="rate"><span class="pips l" aria-hidden="true"><i></i><i></i><i></i></span>Low</span><span class="rnote">supporting role</span></td><td class="g-r" data-label="Power efficiency"><span class="rate"><span class="pips h" aria-hidden="true"><i></i><i></i><i></i></span>High</span><span class="rnote">for its own tasks</span></td><td class="g-r" data-label="Software maturity"><span class="rate"><span class="pips m" aria-hidden="true"><i></i><i></i><i></i></span>Medium</span></td><td class="g-d" data-label="Typical deployment">Cloud and AI servers, often one per accelerator group.</td><td class="g-d" data-label="Products">NVIDIA BlueField, AMD Pensando, Intel IPU, AWS Nitro (in-house)</td><td data-label="Main trade-off">Frees CPU and improves network efficiency, but adds cost and another software layer.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption>Editorial ratings. Intel Gaudi is a purpose-built AI chip sold to anyone, so it sits with ASICs by design but is a merchant product, not custom silicon made for one buyer.</figcaption>
+  </figure>
+
+  <p class="t">Two rows matter most for where the money goes. General-purpose GPUs rate high on flexibility and software, which is why most new and fast-changing work starts on them. Custom ASICs rate high on efficiency but low on flexibility, so they pay off mainly for buyers who run the same services at enormous volume and can afford to design a chip for them. Much of the rest of this page is about the boundary between those two rows, and about the CPU, which every system still needs.</p>
+
+  <h2 id="s3"><span class="n">Part 3</span>How the main players differ</h2>
+  <p class="t">Five strategies, not five equals. NVIDIA, AMD and Intel sell chips to anyone; the big clouds design chips mainly for themselves; Arm licenses designs that others build. The lines between them are blurring. NVIDIA licensed the inference technology of the start-up Groq in a deal reported at about $20bn in December 2025<sup class="fn"><a href="#src-13" id="ref-13">13</a></sup>. In September 2025 it announced a $5bn investment in Intel and a plan for Intel to build custom x86 CPUs connected to NVIDIA GPUs over NVLink<sup class="fn"><a href="#src-14" id="ref-14">14</a></sup>. And OpenAI, which buys from NVIDIA and AMD, announced in October 2025 that it would co-develop its own accelerators with Broadcom<sup class="fn"><a href="#src-15" id="ref-15">15</a></sup>.</p>
+  <p class="t">The simplest way to tell them apart is by what each one sells. NVIDIA sells the most complete package: chips, networking, software and whole racks, tested together. AMD sells a broader range of parts and presents it as the more open choice. Intel's distinctive asset is manufacturing: it is the only one of the three that runs its own leading-edge fabs. The clouds are buyers that have become designers. Arm sells neither chips nor systems, only the designs that many of them are built on. Each tab answers the same six questions, so the strategies can be compared directly.</p>
+
+  <figure class="fig cd wide rv">
+    <div class="ft">Five strategies</div>
+    <div class="fs">Strength, moat, weakness, direction, competition and complements. Use the arrow keys to move between tabs.</div>
+    <div class="tabbar cd-js" role="tablist" aria-label="Company strategies" id="co-tabs">
+        <button type="button" role="tab" id="co-nvidia-tab" aria-controls="co-nvidia-panel" aria-selected="true" tabindex="0" class="cd-btn">NVIDIA</button>
+        <button type="button" role="tab" id="co-amd-tab" aria-controls="co-amd-panel" aria-selected="false" tabindex="-1" class="cd-btn">AMD</button>
+        <button type="button" role="tab" id="co-intel-tab" aria-controls="co-intel-panel" aria-selected="false" tabindex="-1" class="cd-btn">Intel</button>
+        <button type="button" role="tab" id="co-hyper-tab" aria-controls="co-hyper-panel" aria-selected="false" tabindex="-1" class="cd-btn">Hyperscaler custom silicon</button>
+        <button type="button" role="tab" id="co-arm-tab" aria-controls="co-arm-panel" aria-selected="false" tabindex="-1" class="cd-btn">Arm ecosystem</button>
+    </div>
+    <div id="co-panels">
+      <div class="cd-panel" id="co-nvidia-panel" role="tabpanel" aria-labelledby="co-nvidia-tab" tabindex="0">
+        <h3>NVIDIA <span class="tg plain">Integrated proprietary platform</span></h3><p class="sum">Sells GPUs, CPUs, networking, software and complete rack-scale systems as one tightly integrated, largely proprietary platform.</p>
+        <div class="co-grid"><div><h4>Main strength</h4><p>Leading AI GPUs backed by <button type="button" class="term" data-term="cuda">CUDA</button> and its libraries, plus <button type="button" class="term" data-term="nvlink">NVLink</button>, InfiniBand and Spectrum-X networking, and DGX/HGX boards and NVL72 racks. The largest developer base in AI computing.</p></div><div><h4>Principal moat</h4><p>The combination: software that developers already know, networking tuned to its GPUs, and systems shipped as tested units. Rivals must match all of it at once.</p></div><div><h4>Weakness</h4><p>High prices invite customers to build alternatives; heavy dependence on a few hyperscale buyers ($60.1bn of $107.6bn data-centre revenue came from hyperscalers in the quarter to October 2026, per NVIDIA's CFO commentary); reliance on TSMC packaging and HBM supply; export limits on China.</p></div><div><h4>Strategic direction</h4><p>An annual cadence of GPUs, CPUs and networking (Blackwell to Vera Rubin), more complete data-centre designs, and inference: it licensed Groq's inference technology in a reported $20bn deal in December 2025.</p></div><div><h4>Direct competition</h4><p>AMD Instinct in merchant GPUs; Google TPU, AWS Trainium and Microsoft Maia inside the clouds; Broadcom and Arista in Ethernet networking.</p></div><div><h4>Where it complements others</h4><p>Buys foundry and packaging from TSMC and HBM from all three memory makers; partners with Intel on custom x86 CPUs connected over NVLink (announced September 2025); sells through every major cloud and server maker.</p></div></div>
+        <div class="facts"><b>Dated facts</b><ul><li>Data-centre revenue $107.6bn in the quarter to 25 Oct 2026 (company-reported).</li><li>Vera Rubin NVL72 began shipping that quarter (company-reported).</li></ul></div>
+      </div>
+      <div class="cd-panel" id="co-amd-panel" role="tabpanel" aria-labelledby="co-amd-tab" tabindex="0" hidden>
+        <h3>AMD <span class="tg plain">Broad portfolio, more open alternative</span></h3><p class="sum">The only merchant vendor with competitive server CPUs and data-centre GPUs, plus DPUs and FPGAs, pitched as a more open alternative.</p>
+        <div class="co-grid"><div><h4>Main strength</h4><p>EPYC server CPUs, Instinct GPUs, <button type="button" class="term" data-term="rocm">ROCm</button> software, Pensando DPUs and network cards, Xilinx adaptive chips, and semi-custom chips for consoles. Rack-scale Helios systems from 2026.</p></div><div><h4>Principal moat</h4><p>Chiplet design experience and the breadth of the portfolio; long relationships with every large cloud through EPYC. Its accelerator moat is still being built.</p></div><div><h4>Weakness</h4><p>ROCm is younger and less broadly supported than CUDA; smaller AI-accelerator revenue (data-centre segment $8.5bn including CPUs, Jul–Sep 2026); no fabs, memory or cloud of its own.</p></div><div><h4>Strategic direction</h4><p>Annual Instinct releases, Helios racks with EPYC and Pensando, open standards (UALink, Ultra Ethernet, OCP designs), and inference-focused acquisitions such as Taalas (completed November 2026).</p></div><div><h4>Direct competition</h4><p>Intel Xeon and Arm CPUs for the host; NVIDIA GPUs and in-house ASICs for accelerators; Intel's Altera in FPGAs.</p></div><div><h4>Where it complements others</h4><p>Depends on TSMC for manufacturing and on SK hynix, Samsung and Micron for HBM; its CPUs host NVIDIA GPUs in many servers; supplies the clouds that also build their own chips.</p></div></div>
+        <div class="facts"><b>Dated facts</b><ul><li>x86 server units: 35.5% in Q3 2026 (Mercury Research, unit share).</li><li>OpenAI agreement for up to 6 GW of Instinct GPUs over several generations, announced Oct 2025.</li></ul></div>
+      </div>
+      <div class="cd-panel" id="co-intel-panel" role="tabpanel" aria-labelledby="co-intel-tab" tabindex="0" hidden>
+        <h3>Intel <span class="tg plain">CPU incumbent plus manufacturing</span></h3><p class="sum">Holds the largest share of server and PC CPUs by units while trying to rebuild its manufacturing lead and offer foundry and packaging to others.</p>
+        <div class="co-grid"><div><h4>Main strength</h4><p>Xeon server CPUs and Core client CPUs with an enormous installed base; its own fabs and advanced packaging (EMIB, Foveros); Gaudi accelerators; FPGAs and edge products.</p></div><div><h4>Principal moat</h4><p>x86 software compatibility and decades of enterprise relationships; one of only three companies building leading-edge logic fabs.</p></div><div><h4>Weakness</h4><p>Has lost server-CPU share to AMD and faces Arm-based cloud CPUs; little AI-accelerator share; heavy capital needs for foundry.</p></div><div><h4>Strategic direction</h4><p>Intel 18A and later processes for itself and foundry customers; packaging services; inference-focused GPUs (Crescent Island sampling 2H 2026 per Intel); joint products with NVIDIA, which announced a $5bn investment in Intel in September 2025.</p></div><div><h4>Direct competition</h4><p>AMD EPYC and Arm CPUs in servers; AMD Ryzen, Apple and Qualcomm in PCs; TSMC and Samsung in foundry; NVIDIA and AMD in accelerators.</p></div><div><h4>Where it complements others</h4><p>Xeon is the host CPU in many NVIDIA-based servers; it could make or package chips for fabless companies, including competitors.</p></div></div>
+        <div class="facts"><b>Dated facts</b><ul><li>x86 server units: 64.5% in Q3 2026 (Mercury Research, unit share).</li><li>Intel can remain the leading server-CPU supplier by units without leading in accelerators: they are different markets.</li></ul></div>
+      </div>
+      <div class="cd-panel" id="co-hyper-panel" role="tabpanel" aria-labelledby="co-hyper-tab" tabindex="0" hidden>
+        <h3>Hyperscaler custom silicon <span class="tg plain">AWS, Google, Microsoft, Meta</span></h3><p class="sum">The largest clouds and platforms design their own accelerators and Arm CPUs for their own workloads, reducing reliance on merchant suppliers.</p>
+        <div class="co-grid"><div><h4>Main strength</h4><p>Google TPU (Ironwood generally available), AWS Trainium and Inferentia (Trainium3 generally available Dec 2025), Microsoft Maia 200 (deployed in Azure from January 2026, per Microsoft), Meta MTIA; Arm server CPUs Graviton, Axion and Cobalt.</p></div><div><h4>Principal moat</h4><p>They control the whole stack, from data centre to model to service, and can optimise chips for known workloads at huge volume.</p></div><div><h4>Weakness</h4><p>Design costs and long lead times; software ecosystems are narrower; chips usually only rentable through their own cloud; still buy large volumes of NVIDIA and AMD hardware.</p></div><div><h4>Strategic direction</h4><p>Annual or near-annual chip generations, splitting training and inference chips (Google previewed separate TPU 8t and 8i), and more custom work with design partners such as Broadcom and Marvell. OpenAI, not a cloud, announced a custom-accelerator collaboration with Broadcom in October 2025.</p></div><div><h4>Direct competition</h4><p>NVIDIA and AMD accelerators; Intel and AMD x86 server CPUs.</p></div><div><h4>Where it complements others</h4><p>Rely on TSMC, HBM suppliers and design partners; remain among the largest buyers of merchant GPUs to serve customers who want them.</p></div></div>
+        <div class="facts"><b>Dated facts</b><ul><li>Status is per company statements; performance comparisons between in-house chips are company-reported and contested.</li></ul></div>
+      </div>
+      <div class="cd-panel" id="co-arm-panel" role="tabpanel" aria-labelledby="co-arm-tab" tabindex="0" hidden>
+        <h3>Arm ecosystem <span class="tg plain">Licensed architecture</span></h3><p class="sum">Arm designs instruction sets and CPU cores and licenses them; partners build the chips.</p>
+        <div class="co-grid"><div><h4>Main strength</h4><p>Dominant in phones and much of the edge; the base for custom cloud CPUs (Graviton, Axion, Cobalt) and NVIDIA's Grace and Vera CPUs; strong performance per watt.</p></div><div><h4>Principal moat</h4><p>A huge software ecosystem on mobile and a licensing model that lets many companies build their own chips without designing a CPU from scratch.</p></div><div><h4>Weakness</h4><p>Earns royalties rather than full chip revenue; data-centre software support is newer than x86's; relationships with licensees can become competitive if Arm sells more complete designs.</p></div><div><h4>Strategic direction</h4><p>Larger data-centre share through custom cloud CPUs and complete compute subsystems for partners; more AI features in edge cores.</p></div><div><h4>Direct competition</h4><p>x86 (Intel and AMD) for server and PC CPUs; RISC-V as an open alternative, especially in embedded chips.</p></div><div><h4>Where it complements others</h4><p>Supplies cores to Apple, Qualcomm, NVIDIA, AWS, Google, Microsoft and many others; uses the same foundries as everyone else.</p></div></div>
+        <div class="facts"><b>Dated facts</b><ul><li>Arm-based server CPUs are not counted in Mercury Research's x86 shares.</li></ul></div>
+      </div>
+    </div>
+  </figure>
+
+  <p class="t">Read across the tabs and the weaknesses mirror one another. NVIDIA's high prices are a reason the clouds design their own chips; the narrow software around those chips is a reason the clouds keep buying NVIDIA. ROCm's shorter history is the gap buyers most often cite against AMD's hardware. Intel's manufacturing ambitions explain both its heavy spending and its willingness to work with NVIDIA. Few of these companies can simply beat the others, because most of them are also one another's suppliers or customers.</p>
+
+  <h2 id="s4"><span class="n">Part 4</span>AMD's position: two races and a software gap</h2>
+  <p class="t">One company sits on nearly every fault line in this story. AMD sells CPUs and accelerators, competes with Intel and NVIDIA at the same time, depends on TSMC and the memory makers, and is betting that open standards can beat an integrated platform. Its position therefore shows the industry's shifts more clearly than any other company's. This Part looks at it in three steps: what it sells, the two different races it is running, and the software problem that decides how far it gets in the second.</p>
+
+  <h3 class="sub">The portfolio</h3>
+  <p class="t">AMD is the clearest test of whether a merchant chip company can assemble a complete AI platform without owning factories. It has bought its way there: Xilinx in 2022 for adaptive chips, ZT Systems in 2025 for rack design, and in November 2026 the inference-chip start-up Taalas<sup class="fn"><a href="#src-16" id="ref-16">16</a></sup>. Its pitch to data-centre buyers rests on five parts working together.</p>
+
+  <figure class="fig cd wide rv">
+    <div class="ft">The platform equation</div>
+    <div class="fs">Open any product line for what it does and why it matters</div>
+    <div class="eq" role="img" aria-label="EPYC plus Instinct plus Pensando plus Xilinx plus ROCm equals AMD's attempt to compete as a complete platform provider">
+      <span class="t">EPYC<small>host CPUs</small></span><span class="op" aria-hidden="true">+</span>
+      <span class="t">Instinct<small>accelerators</small></span><span class="op" aria-hidden="true">+</span>
+      <span class="t">Pensando<small>DPUs and AI NICs</small></span><span class="op" aria-hidden="true">+</span>
+      <span class="t">Xilinx<small>adaptive chips</small></span><span class="op" aria-hidden="true">+</span>
+      <span class="t">ROCm<small>software</small></span><span class="op" aria-hidden="true">=</span>
+      <span class="t res">A complete platform<small>AMD's attempt, not yet a result</small></span>
+    </div>
+    <div class="amd-cols" id="amd-list">
+      <div>
+        <details class="x"><summary><span>EPYC</span><span class="cat">Data-centre CPU</span></summary><div class="body"><p>Server processors built from chiplets. The foundation of AMD's data-centre business and its entry point to every large cloud. Unit share of x86 servers reached 35.5% in Q3 2026 (Mercury Research).</p></div></details>
+        <details class="x"><summary><span>Instinct</span><span class="cat">Data-centre accelerator</span></summary><div class="body"><p>AMD's AI and HPC GPUs: MI300 and MI350 series shipping; MI450 series in Helios racks beginning shipments from late Q3 2026 per AMD, ramping into 2027. Known for large HBM capacity.</p></div></details>
+        <details class="x"><summary><span>Ryzen</span><span class="cat">Client CPU</span></summary><div class="body"><p>Desktop and laptop processors. AMD's x86 client share rose through 2025 and 2026, though Intel still ships most PC CPUs.</p></div></details>
+        <details class="x"><summary><span>Radeon</span><span class="cat">Graphics</span></summary><div class="body"><p>Consumer and workstation graphics cards. A distant second to NVIDIA in discrete desktop cards, but the same graphics technology feeds consoles and integrated graphics.</p></div></details>
+        <details class="x"><summary><span>Console and semi-custom</span><span class="cat">Custom chips</span></summary><div class="body"><p>Custom processors for Sony PlayStation 5 and Microsoft Xbox Series consoles, and for handhelds such as Valve's Steam Deck. Experience in designing chips to a customer's specification.</p></div></details>
+        <details class="x"><summary><span>Pensando</span><span class="cat">Networking</span></summary><div class="body"><p>DPUs and AI network cards (Pollara) bought in 2022. Lets AMD offer networking alongside compute, and supports its Ultra Ethernet strategy.</p></div></details>
+        <details class="x"><summary><span>Solarflare</span><span class="cat">Networking</span></summary><div class="body"><p>Low-latency network cards, widely used in electronic trading. Acquired by Xilinx in 2019, so it came to AMD with Xilinx.</p></div></details>
+      </div>
+      <div>
+        <details class="x"><summary><span>Xilinx</span><span class="cat">Adaptive computing</span></summary><div class="body"><p>FPGAs and adaptive SoCs (Versal, Alveo) for telecoms, aerospace, industrial and automotive. Acquisition completed in February 2022. Its AI engine technology also underpins Ryzen AI NPUs.</p></div></details>
+        <details class="x"><summary><span>Embedded and edge AI</span><span class="cat">Embedded</span></summary><div class="body"><p>Embedded Ryzen and EPYC, and Versal AI Edge chips for factories, medical imaging, cars and networking equipment. Long product lives and steady margins.</p></div></details>
+        <details class="x"><summary><span>AI PC NPUs</span><span class="cat">Client AI</span></summary><div class="body"><p>Ryzen AI laptop chips include an XDNA NPU for on-device AI, competing with Intel, Qualcomm and Apple's NPUs.</p></div></details>
+        <details class="x"><summary><span>Chipsets</span><span class="cat">Platform</span></summary><div class="body"><p>Motherboard chipsets for Ryzen desktop platforms, developed with partner ASMedia for recent generations. A small but necessary part of the PC platform.</p></div></details>
+        <details class="x"><summary><span>ROCm</span><span class="cat">Software</span></summary><div class="body"><p>AMD's open-source GPU software stack, with HIP for porting CUDA-style code and support for PyTorch, JAX, Triton, vLLM and SGLang. The piece most often cited as AMD's gap and its most important investment.</p></div></details>
+        <details class="x"><summary><span>Rack-scale systems</span><span class="cat">Systems</span></summary><div class="body"><p>Helios racks combine Instinct GPUs, EPYC CPUs and Pensando networking on an OCP-based design. AMD bought ZT Systems (completed 2025) for its design teams and sold the manufacturing arm to Sanmina.</p></div></details>
+      </div>
+    </div>
+    <div class="notdo">
+      <div><b>No wafer fabs</b>It sold its factories in 2009; they became GlobalFoundries.</div>
+      <div><b>No memory</b>HBM for Instinct comes from SK hynix, Samsung and Micron.</div>
+      <div><b>Few finished computers</b>Dell, HPE, Supermicro, Lenovo and others build the servers; Helios is a reference rack built with partners.</div>
+      <div><b>No major public cloud</b>Customers rent AMD hardware through AWS, Azure, Oracle and others.</div>
+    </div>
+    <figcaption>AMD is mainly fabless: it designs chips and relies on outside manufacturers, chiefly TSMC, as its quarterly filing sets out. That keeps capital spending low but means sharing TSMC capacity with NVIDIA, Apple and everyone else.</figcaption>
+  </figure>
+
+  <p class="t">The four gaps at the bottom of the figure are deliberate choices, not oversights. Owning no fabs keeps AMD's capital spending low, at the price of queuing for the same TSMC lines as NVIDIA. Owning no cloud means it never competes with its largest customers, but it also means those customers can, and do, design chips that replace some of its sales.</p>
+
+  <h3 class="sub">Two different races</h3>
+  <p class="t">Headlines often treat "Intel versus NVIDIA" as one fight. They are mostly in different markets that happen to share a server. Intel can stay the largest server-CPU supplier without leading in accelerators, and it does: by units it still shipped nearly two in three x86 server CPUs in Q3 2026. By revenue the race is much closer, because AMD sells more of the expensive high-core-count parts; AMD took a record 46.2% of x86 server-CPU revenue in Q1 2026<sup class="fn"><a href="#src-17" id="ref-17">17</a></sup>. Neither figure counts Arm server CPUs.</p>
+  <p class="t">Inside an AI server the jobs divide cleanly. The CPU coordinates: it boots the machine, runs the operating system, schedules work and feeds data to the accelerators. The accelerators do most of the AI maths. A typical AI server has one or two CPUs beside four to eight accelerators, and NVIDIA's NVL72 racks pair 36 Grace CPUs with 72 GPUs. AI servers still need CPUs, but the accelerators and their <button type="button" class="term" data-term="hbm">HBM</button> are most of the cost and nearly all of the AI throughput.</p>
+  <p class="t">That leaves AMD fighting on two fronts at once, EPYC against Xeon and Instinct against NVIDIA, while Arm-based CPUs designed by the clouds (AWS Graviton, Google Axion, Microsoft Cobalt) and by NVIDIA (Grace, Vera) open a third front against both x86 makers. Whether agent-style AI, which runs a lot of ordinary code around each model call, brings back CPU demand is an open question.</p>
+
+  <figure class="fig cd rv">
+    <div class="ft">Anatomy of an AI server</div>
+    <div class="fs">Simplified; real designs vary, and rack-scale systems join dozens of accelerators into one scale-up domain</div>
+    <div class="anat" role="img" aria-label="Diagram of an AI server. A host CPU with system memory connects to a DPU or SmartNIC and to four accelerators, each with its own stacked HBM memory. The accelerators are joined by a scale-up interconnect. A scale-out network links the server to others; storage holds data and checkpoints; power and cooling underpin everything.">
+      <div class="row">
+        <div class="box host"><b>Host CPU</b>Xeon, EPYC or Arm. Runs the OS, schedules jobs, feeds data.</div>
+        <div class="box host"><b>System memory</b>DDR5 attached to the CPU. Large, slower than HBM.</div>
+        <div class="box net"><b>DPU / SmartNIC</b>Takes networking, storage and security work off the CPU.</div>
+      </div>
+      <div class="gpus">
+        <div class="gpu">Accelerator<i>HBM</i></div>
+        <div class="gpu">Accelerator<i>HBM</i></div>
+        <div class="gpu">Accelerator<i>HBM</i></div>
+        <div class="gpu">Accelerator<i>HBM</i></div>
+      </div>
+      <div class="bus"><b>Scale-up interconnect</b> (NVLink, UALink, Infinity Fabric, TPU ICI): the accelerators share memory and act as one</div>
+      <div class="row">
+        <div class="box net"><b>Scale-out network</b>Ethernet or InfiniBand linking thousands of servers.</div>
+        <div class="box host"><b>Storage</b>NVMe drives and networked storage for data and checkpoints.</div>
+        <div class="box pwr"><b>Power and cooling</b>Racks drawing tens to hundreds of kilowatts; liquid cooling common at the top end.</div>
+      </div>
+    </div>
+    <div class="akey"><span class="h">General-purpose host</span><span class="a">AI compute</span><span class="m">HBM</span><span class="n">Networking</span><span class="p">Facility</span></div>
+  </figure>
+
+  <p class="t">The diagram shows why the two races reward different things. A host CPU wins on cores, memory channels and price per server, and it fits into a standard platform that customers already know how to run. An accelerator wins only when the whole column beneath it works too: its HBM, the links to its neighbours, the network across the room and the software that schedules all of it. AMD is a near-equal in the first race by revenue. In the second it has to match far more than a chip.</p>
+
+  <h3 class="sub">The software gap</h3>
+  <p class="t">Hardware specifications are only half of a purchase decision. The other half is how much engineering it takes to get a model running fast and keep it running. That is where NVIDIA's <button type="button" class="term" data-term="cuda">CUDA</button><sup class="fn"><a href="#src-18" id="ref-18">18</a></sup> has its advantage, and where AMD's open-source <button type="button" class="term" data-term="rocm">ROCm</button> is trying to close the gap; AMD documents support for PyTorch, JAX, <button type="button" class="term" data-term="triton">Triton</button>, <button type="button" class="term" data-term="vllm">vLLM</button> and SGLang<sup class="fn"><a href="#src-19" id="ref-19">19</a></sup>.</p>
+  <p class="t">AMD's wider answer is to compete on openness and on the whole rack. OpenAI agreed in October 2025 to deploy up to six gigawatts of Instinct GPUs over several generations<sup class="fn"><a href="#src-20" id="ref-20">20</a></sup>. Helios follows an Open Compute Project rack design<sup class="fn"><a href="#src-21" id="ref-21">21</a></sup>, and AMD backs the open networking specifications that would let buyers avoid NVIDIA's own links: <button type="button" class="term" data-term="uec">Ultra Ethernet</button>, whose 1.0 specification came out in June 2025<sup class="fn"><a href="#src-22" id="ref-22">22</a></sup>, and <button type="button" class="term" data-term="ualink">UALink</button>, published that April<sup class="fn"><a href="#src-23" id="ref-23">23</a></sup>.</p>
+
+  <figure class="fig cd wide rv">
+    <div class="ft">Two approaches to the software problem</div>
+    <div class="fs">A balanced view: what each side actually has</div>
+    <div class="vs">
+      <div class="side nv">
+        <h4><span>NVIDIA: why CUDA holds</span><span class="tg plain">since 2006</span></h4>
+        <ul>
+          <li><b>Maturity</b>Nearly two decades of compilers, drivers and fixes; edge cases have usually been hit by someone else first.</li>
+          <li><b>Libraries</b>cuBLAS, cuDNN, NCCL, TensorRT and many more give tuned building blocks for most workloads.</li>
+          <li><b>Developer familiarity</b>Most AI engineers learned on NVIDIA hardware, and most tutorials and code assume it.</li>
+          <li><b>Debugging and profiling</b>Nsight and related tools make it easier to find out why something is slow.</li>
+          <li><b>Installed base</b>Years of deployed GPUs in every major cloud mean code written today has somewhere to run.</li>
+          <li><b>Networking</b>NVLink for scale-up, InfiniBand and Spectrum-X Ethernet for scale-out, tuned with the GPUs.</li>
+          <li><b>Integrated systems</b>HGX boards, DGX systems and NVL72 racks ship as tested, complete units.</li>
+          <li><b>Third-party support</b>New models, frameworks and serving tools usually support NVIDIA first.</li>
+        </ul>
+      </div>
+      <div class="side am">
+        <h4><span>AMD: how it is responding</span><span class="tg plain">ROCm since 2016</span></h4>
+        <ul>
+          <li><b>ROCm and HIP</b>An open-source stack; <button type="button" class="term" data-term="hip">HIP</button> lets CUDA-style code be ported with largely mechanical changes.</li>
+          <li><b>Framework support</b>PyTorch, JAX, Triton, vLLM and SGLang run natively, so most users never write GPU code directly.</li>
+          <li><b>Large-memory accelerators</b>Instinct parts have matched or led NVIDIA on HBM per GPU in recent generations (company specifications), which fits big models on fewer chips.</li>
+          <li><b>Total cost of ownership</b>Pitches <button type="button" class="term" data-term="tco">TCO</button> and availability where NVIDIA supply is tight or expensive.</li>
+          <li><b>Open standards</b>A promoter of UALink and Ultra Ethernet; Helios follows an OCP rack design.</li>
+          <li><b>EPYC relationships</b>Already sells server CPUs to every large cloud, which opens doors for accelerators.</li>
+          <li><b>Pensando</b>DPUs and AI network cards, so it can offer networking alongside compute.</li>
+          <li><b>Rack-scale systems</b>Helios combines EPYC, Instinct and Pensando in one rack, designed with former ZT Systems teams.</li>
+          <li><b>Co-engineering</b>Works directly with large buyers such as OpenAI on software and system design.</li>
+          <li><b>Acquisitions</b>Xilinx, Pensando, ZT Systems, Silo AI and Taalas.</li>
+        </ul>
+      </div>
+    </div>
+  </figure>
+
+  <p class="pull">AMD does not necessarily need to make ROCm as culturally dominant as CUDA. It needs frameworks and deployment tools to hide hardware differences sufficiently for customers to choose based on cost, availability, memory, power, and system performance.</p>
+
+  <p class="t">Taken together, AMD is strong in one race and still building in the other. In server CPUs it has become close to Intel's equal by revenue, though not by units. In accelerators its hardware competes on memory, a large customer commitment is signed and the open standards it backs are published. What is not yet settled is whether the software and the rack-scale systems arrive in volume. With Helios ramping into 2027, next year should show it.</p>
+
+  <h2 id="s5"><span class="n">Part 5</span>Where the fights are</h2>
+  <p class="t">Fifteen areas are likely to decide who gains strategic weight over the next three to five years. The matrix places each by how important it is likely to be (rows) and which way the pressure is moving (columns). These are judgements, not forecasts, and they carry no investment view. Some of the most important are outside the chip itself: power delivery and liquid cooling are being standardised partly through Open Compute Project working groups<sup class="fn"><a href="#src-24" id="ref-24">24</a></sup>, because no single vendor can solve a data centre's heat alone.</p>
+
+  <figure class="fig cd wide rv">
+    <div class="ft">Battleground matrix</div>
+    <div class="fs">Select an area for why it matters, who is involved, its bottleneck and its biggest unknown</div>
+    <div class="cd-row cd-js" role="group" aria-label="Filter battlegrounds by market segment" id="bg-filter"></div>
+    <p class="cd-live cd-js" id="bg-live" aria-live="polite"></p>
+    <div class="matrix cd-js" id="matrix">
+      <div class="colh corner" aria-hidden="true">Importance ↓ · Direction →</div><div class="colh"><span class="tg accelerating">Accelerating</span></div><div class="colh"><span class="tg durable">Durable</span></div><div class="colh"><span class="tg uncertain">Uncertain</span></div>
+      <div class="rowh">Very high</div>
+      <div class="cell" data-dir="Accelerating" role="group" aria-label="Very high importance, accelerating"><button type="button" class="bg-item" data-i="1" data-segs="Data Center" aria-pressed="true" aria-controls="bg-d-1">HBM</button><button type="button" class="bg-item" data-i="2" data-segs="Data Center|Client" aria-pressed="false" aria-controls="bg-d-2">Advanced packaging</button><button type="button" class="bg-item" data-i="5" data-segs="Data Center" aria-pressed="false" aria-controls="bg-d-5">Scale-up networking</button><button type="button" class="bg-item" data-i="8" data-segs="Data Center|Automotive" aria-pressed="false" aria-controls="bg-d-8">Custom silicon</button><button type="button" class="bg-item" data-i="10" data-segs="Data Center|Industrial" aria-pressed="false" aria-controls="bg-d-10">Power delivery</button></div>
+      <div class="cell" data-dir="Durable" role="group" aria-label="Very high importance, durable"><button type="button" class="bg-item" data-i="0" data-segs="Data Center|Client|Edge|Automotive|Industrial" aria-pressed="false" aria-controls="bg-d-0">Leading-edge fab</button><button type="button" class="bg-item" data-i="4" data-segs="Data Center|Edge" aria-pressed="false" aria-controls="bg-d-4">Accelerator architectures</button><button type="button" class="bg-item" data-i="12" data-segs="Data Center|Client|Edge" aria-pressed="false" aria-controls="bg-d-12">Compilers and developer software</button></div>
+      <div class="cell empty" data-dir="Uncertain" role="group" aria-label="Very high importance, uncertain"><span class="none">None</span></div>
+      <div class="rowh">High</div>
+      <div class="cell" data-dir="Accelerating" role="group" aria-label="High importance, accelerating"><button type="button" class="bg-item" data-i="3" data-segs="Data Center|Client|Automotive" aria-pressed="false" aria-controls="bg-d-3">Chiplets and die-to-die</button><button type="button" class="bg-item" data-i="6" data-segs="Data Center" aria-pressed="false" aria-controls="bg-d-6">Scale-out networking</button><button type="button" class="bg-item" data-i="11" data-segs="Data Center" aria-pressed="false" aria-controls="bg-d-11">Liquid cooling</button><button type="button" class="bg-item" data-i="13" data-segs="Data Center|Edge" aria-pressed="false" aria-controls="bg-d-13">Model-serving optimisation</button></div>
+      <div class="cell" data-dir="Durable" role="group" aria-label="High importance, durable"><button type="button" class="bg-item" data-i="7" data-segs="Data Center" aria-pressed="false" aria-controls="bg-d-7">Server CPUs</button></div>
+      <div class="cell" data-dir="Uncertain" role="group" aria-label="High importance, uncertain"><button type="button" class="bg-item" data-i="14" data-segs="Data Center|Client|Edge|Automotive|Industrial" aria-pressed="false" aria-controls="bg-d-14">Sovereignty and regional capacity</button></div>
+      <div class="rowh">Moderate to high</div>
+      <div class="cell empty" data-dir="Accelerating" role="group" aria-label="Moderate to high importance, accelerating"><span class="none">None</span></div>
+      <div class="cell empty" data-dir="Durable" role="group" aria-label="Moderate to high importance, durable"><span class="none">None</span></div>
+      <div class="cell" data-dir="Uncertain" role="group" aria-label="Moderate to high importance, uncertain"><button type="button" class="bg-item" data-i="9" data-segs="Client|Edge|Automotive|Industrial" aria-pressed="false" aria-controls="bg-d-9">Edge AI and NPUs</button></div>
+    </div>
+    <div class="bg-details" id="bg-details" aria-live="polite">
+      <div class="cd-panel bg-detail" id="bg-d-0" hidden><h3>Leading-edge fab <span class="tg durable">Durable</span> <span class="tg plain">Very high importance</span></h3><dl class="kv"><dt>Why it matters</dt><dd>Every leading accelerator, CPU and phone chip depends on a handful of processes at a handful of sites.</dd><dt>Participants</dt><dd>TSMC, Samsung Foundry, Intel Foundry; Rapidus developing 2nm in Japan.</dd><dt>Bottleneck</dt><dd>Fab cost, EUV tool supply, yields and skilled staff.</dd><dt>Key uncertainty</dt><dd>Whether Intel and Samsung win large external customers at the leading edge.</dd><dt>Segments</dt><dd>Data Center, Client, Edge, Automotive, Industrial</dd></dl></div>
+      <div class="cd-panel bg-detail" id="bg-d-1"><h3>HBM <span class="tg accelerating">Accelerating</span> <span class="tg plain">Very high importance</span></h3><dl class="kv"><dt>Why it matters</dt><dd>Memory bandwidth limits much of AI performance, especially inference.</dd><dt>Participants</dt><dd>SK hynix, Samsung, Micron (Q2 2026 shares 50 / 33 / 18%, Counterpoint).</dd><dt>Bottleneck</dt><dd>Stacking yields, DRAM wafer capacity, qualification for each accelerator.</dd><dt>Key uncertainty</dt><dd>How prices behave as supply grows and HBM4 ramps; Counterpoint has flagged pressure on HBM prices.</dd><dt>Segments</dt><dd>Data Center</dd></dl></div>
+      <div class="cd-panel bg-detail" id="bg-d-2" hidden><h3>Advanced packaging <span class="tg accelerating">Accelerating</span> <span class="tg plain">Very high importance</span></h3><dl class="kv"><dt>Why it matters</dt><dd>Large AI chips cannot be built without it; it directly caps accelerator output.</dd><dt>Participants</dt><dd>TSMC (CoWoS, SoIC), Intel (EMIB, Foveros), ASE, Amkor, Samsung.</dd><dt>Bottleneck</dt><dd>CoWoS-class capacity (estimated 120,000–140,000 wafers a month at TSMC in 2026, TrendForce), substrates, test.</dd><dt>Key uncertainty</dt><dd>How fast new capacity, including outsourced and panel-level packaging, catches up with demand.</dd><dt>Segments</dt><dd>Data Center, Client</dd></dl></div>
+      <div class="cd-panel bg-detail" id="bg-d-3" hidden><h3>Chiplets and die-to-die <span class="tg accelerating">Accelerating</span> <span class="tg plain">High importance</span></h3><dl class="kv"><dt>Why it matters</dt><dd>Lets companies mix processes, reuse blocks and build parts larger than one die allows.</dd><dt>Participants</dt><dd>AMD, Intel, NVIDIA, Arm, UCIe Consortium, Synopsys and Cadence IP.</dd><dt>Bottleneck</dt><dd>Interface standards, testing dies before assembly, heat.</dd><dt>Key uncertainty</dt><dd>Whether an open market for chiplets from different vendors develops, or chiplets stay within one company.</dd><dt>Segments</dt><dd>Data Center, Client, Automotive</dd></dl></div>
+      <div class="cd-panel bg-detail" id="bg-d-4" hidden><h3>Accelerator architectures <span class="tg durable">Durable</span> <span class="tg plain">Very high importance</span></h3><dl class="kv"><dt>Why it matters</dt><dd>Decides performance per watt and per dollar for training and inference.</dd><dt>Participants</dt><dd>NVIDIA, AMD, Intel, Google, AWS, Microsoft, Meta, Broadcom, Marvell, start-ups.</dd><dt>Bottleneck</dt><dd>Memory bandwidth, power, and software support for new designs.</dd><dt>Key uncertainty</dt><dd>Whether inference shifts towards specialised chips or stays on general-purpose GPUs as models change.</dd><dt>Segments</dt><dd>Data Center, Edge</dd></dl></div>
+      <div class="cd-panel bg-detail" id="bg-d-5" hidden><h3>Scale-up networking <span class="tg accelerating">Accelerating</span> <span class="tg plain">Very high importance</span></h3><dl class="kv"><dt>Why it matters</dt><dd>Lets dozens to hundreds of accelerators act as one device for large models.</dd><dt>Participants</dt><dd>NVIDIA NVLink; UALink (AMD, Intel, Broadcom, clouds and others); Google ICI; Ethernet-based approaches.</dd><dt>Bottleneck</dt><dd>Copper reach, switch silicon, power and signal integrity.</dd><dt>Key uncertainty</dt><dd>Whether open standards ship at scale fast enough to rival NVLink.</dd><dt>Segments</dt><dd>Data Center</dd></dl></div>
+      <div class="cd-panel bg-detail" id="bg-d-6" hidden><h3>Scale-out networking <span class="tg accelerating">Accelerating</span> <span class="tg plain">High importance</span></h3><dl class="kv"><dt>Why it matters</dt><dd>Links thousands of servers for training and large inference clusters.</dd><dt>Participants</dt><dd>NVIDIA (InfiniBand, Spectrum-X), Broadcom, Arista, Cisco, AMD Pensando, Ultra Ethernet Consortium.</dd><dt>Bottleneck</dt><dd>Optics supply, power, congestion control at very large scale.</dd><dt>Key uncertainty</dt><dd>The balance between InfiniBand and Ethernet, and the timing of co-packaged optics.</dd><dt>Segments</dt><dd>Data Center</dd></dl></div>
+      <div class="cd-panel bg-detail" id="bg-d-7" hidden><h3>Server CPUs <span class="tg durable">Durable</span> <span class="tg plain">High importance</span></h3><dl class="kv"><dt>Why it matters</dt><dd>Every server needs a host; agent-style workloads may add CPU demand.</dd><dt>Participants</dt><dd>Intel Xeon, AMD EPYC, Arm-based Graviton, Axion, Cobalt, NVIDIA Grace and Vera.</dd><dt>Bottleneck</dt><dd>Memory and I/O bandwidth per core, power.</dd><dt>Key uncertainty</dt><dd>How fast Arm takes share from x86, and how much CPU demand AI agents create.</dd><dt>Segments</dt><dd>Data Center</dd></dl></div>
+      <div class="cd-panel bg-detail" id="bg-d-8" hidden><h3>Custom silicon <span class="tg accelerating">Accelerating</span> <span class="tg plain">Very high importance</span></h3><dl class="kv"><dt>Why it matters</dt><dd>The largest buyers want lower cost per task and less dependence on one supplier.</dd><dt>Participants</dt><dd>Google, AWS, Microsoft, Meta, OpenAI; Broadcom, Marvell and other design partners.</dd><dt>Bottleneck</dt><dd>Design talent, software stacks, foundry and packaging allocation.</dd><dt>Key uncertainty</dt><dd>Whether buyers below hyperscale can justify the cost, and how quickly custom chips adapt to new model types.</dd><dt>Segments</dt><dd>Data Center, Automotive</dd></dl></div>
+      <div class="cd-panel bg-detail" id="bg-d-9" hidden><h3>Edge AI and NPUs <span class="tg uncertain">Uncertain</span> <span class="tg plain">Moderate to high importance</span></h3><dl class="kv"><dt>Why it matters</dt><dd>Running models on devices cuts latency and cloud cost and keeps data local.</dd><dt>Participants</dt><dd>Apple, Qualcomm, Intel, AMD, MediaTek, NVIDIA (Jetson, DRIVE).</dd><dt>Bottleneck</dt><dd>Device memory, battery and heat; compelling applications.</dd><dt>Key uncertainty</dt><dd>How much AI use actually moves on-device rather than staying in the cloud.</dd><dt>Segments</dt><dd>Client, Edge, Automotive, Industrial</dd></dl></div>
+      <div class="cd-panel bg-detail" id="bg-d-10" hidden><h3>Power delivery <span class="tg accelerating">Accelerating</span> <span class="tg plain">Very high importance</span></h3><dl class="kv"><dt>Why it matters</dt><dd>Grid connections and in-rack power now limit how fast AI capacity can be added.</dd><dt>Participants</dt><dd>Utilities and data-centre developers; power-semiconductor makers such as Infineon and Texas Instruments; electrical-equipment suppliers.</dd><dt>Bottleneck</dt><dd>Grid interconnection queues, transformers, rack power density.</dd><dt>Key uncertainty</dt><dd>How quickly grids and permits expand, and the role of on-site generation.</dd><dt>Segments</dt><dd>Data Center, Industrial</dd></dl></div>
+      <div class="cd-panel bg-detail" id="bg-d-11" hidden><h3>Liquid cooling <span class="tg accelerating">Accelerating</span> <span class="tg plain">High importance</span></h3><dl class="kv"><dt>Why it matters</dt><dd>High-density AI racks produce more heat than air can remove.</dd><dt>Participants</dt><dd>Vertiv, Schneider Electric, server makers (Supermicro, Dell, HPE), OCP working groups.</dd><dt>Bottleneck</dt><dd>Facility retrofits, component supply, maintenance skills.</dd><dt>Key uncertainty</dt><dd>Mix of direct-to-chip and immersion cooling, and speed of standardisation.</dd><dt>Segments</dt><dd>Data Center</dd></dl></div>
+      <div class="cd-panel bg-detail" id="bg-d-12" hidden><h3>Compilers and developer software <span class="tg durable">Durable</span> <span class="tg plain">Very high importance</span></h3><dl class="kv"><dt>Why it matters</dt><dd>Software determines whether hardware can be used at all, and how much switching costs.</dd><dt>Participants</dt><dd>NVIDIA CUDA, AMD ROCm, PyTorch, JAX/XLA, Triton, MLIR, Intel oneAPI.</dd><dt>Bottleneck</dt><dd>Engineer time to optimise kernels for each new chip.</dd><dt>Key uncertainty</dt><dd>Whether compiler layers make hardware close to interchangeable for most users.</dd><dt>Segments</dt><dd>Data Center, Client, Edge</dd></dl></div>
+      <div class="cd-panel bg-detail" id="bg-d-13" hidden><h3>Model-serving optimisation <span class="tg accelerating">Accelerating</span> <span class="tg plain">High importance</span></h3><dl class="kv"><dt>Why it matters</dt><dd>Inference cost per answer depends heavily on batching, memory management and scheduling.</dd><dt>Participants</dt><dd>vLLM, SGLang, NVIDIA TensorRT-LLM and Dynamo, cloud serving stacks.</dd><dt>Bottleneck</dt><dd>Memory for long contexts, latency targets, hardware-specific tuning.</dd><dt>Key uncertainty</dt><dd>Who captures the value: chip vendors, clouds or open-source projects.</dd><dt>Segments</dt><dd>Data Center, Edge</dd></dl></div>
+      <div class="cd-panel bg-detail" id="bg-d-14" hidden><h3>Sovereignty and regional capacity <span class="tg uncertain">Uncertain</span> <span class="tg plain">High importance</span></h3><dl class="kv"><dt>Why it matters</dt><dd>Governments want chip supply and AI compute inside their borders or alliances.</dd><dt>Participants</dt><dd>US, EU, Japan, South Korea, Taiwan, China and India; TSMC, Intel, Samsung, Rapidus; national AI programmes.</dd><dt>Bottleneck</dt><dd>Higher cost of new regional fabs, skilled labour, subsidies.</dd><dt>Key uncertainty</dt><dd>Export controls, tariffs and subsidy policy, which can change quickly.</dd><dt>Segments</dt><dd>Data Center, Client, Edge, Automotive, Industrial</dd></dl></div>
+    </div>
+    <figcaption>Importance and direction are editorial judgements for 2027–2031. CoWoS capacity and HBM shares as cited in Part 1 and the Key findings.</figcaption>
+  </figure>
+
+  <p class="t">The busiest cell is very high importance and accelerating: HBM, advanced packaging, scale-up networking, custom silicon and power delivery. Only one of those five is a processor. That is the clearest sign that the scarce things in AI hardware are increasingly the parts around the chip. The durable column holds the areas that matter whichever way things go: leading-edge manufacturing, accelerator design, server CPUs and compilers. The uncertain column holds the two areas where forces outside the industry could push either way: how much AI people choose to run on their own devices, and what governments decide about where chips are made.</p>
+
+  <h2 id="s6"><span class="n">Part 6</span>Three scenarios</h2>
+  <p class="t"><b>All three can coexist.</b> Frontier training might stay on one integrated platform, enterprise inference might go multi-vendor, and the largest clouds might move their own services to custom chips, all at the same time. The scenarios describe which tendency dominates a segment, not which company "wins", and none is a forecast.</p>
+
+  <figure class="fig cd wide rv">
+    <div class="ft">Scenario selector</div>
+    <div class="fs">What each future would mean for eight kinds of participant</div>
+    <div class="tabbar cd-js" role="tablist" aria-label="Scenarios" id="sc-tabs">
+        <button type="button" role="tab" id="sc-a-tab" aria-controls="sc-a-panel" aria-selected="true" tabindex="0" class="cd-btn">A · NVIDIA stays dominant</button>
+        <button type="button" role="tab" id="sc-b-tab" aria-controls="sc-b-panel" aria-selected="false" tabindex="-1" class="cd-btn">B · Open multi-vendor</button>
+        <button type="button" role="tab" id="sc-c-tab" aria-controls="sc-c-panel" aria-selected="false" tabindex="-1" class="cd-btn">C · Custom silicon fragments</button>
+    </div>
+    <div id="sc-panels">
+      <div class="cd-panel" id="sc-a-panel" role="tabpanel" aria-labelledby="sc-a-tab" tabindex="0">
+        <h3>Scenario A: NVIDIA stays the dominant integrated platform</h3><p class="sum">Customers keep choosing NVIDIA's full stack because it is the fastest route to working systems, and rivals stay in second-source roles.</p>
+        <table class="scen"><caption class="cd-live">Implications, by participant</caption><tbody>
+          <tr><th scope="row">NVIDIA</th><td>Keeps pricing power and full-stack margins; main risks are customer concentration, regulation and supply.</td></tr>
+          <tr><th scope="row">AMD</th><td>Acts as the main second source, competing on availability, memory and price; CPU business largely unaffected.</td></tr>
+          <tr><th scope="row">Intel</th><td>Xeon remains a common host CPU, including in joint NVIDIA designs; accelerator ambitions stay marginal.</td></tr>
+          <tr><th scope="row">TSMC</th><td>Strong demand regardless; heavily exposed to one customer's roadmap for advanced packaging.</td></tr>
+          <tr><th scope="row">Memory suppliers</th><td>High HBM demand; NVIDIA's qualification decisions largely decide which supplier gains share.</td></tr>
+          <tr><th scope="row">Networking companies</th><td>NVIDIA's own networking gains; Ethernet vendors compete mainly for scale-out and front-end networks.</td></tr>
+          <tr><th scope="row">Cloud providers</th><td>Buy NVIDIA to meet customer demand; capital spending and pricing set by one supplier.</td></tr>
+          <tr><th scope="row">Enterprise customers</th><td>Simplest path with the widest software support, at higher prices and with more lock-in.</td></tr>
+        </tbody></table>
+        <div class="signals"><p><b>Where it most likely applies:</b> Most likely in frontier model training and in enterprises without large engineering teams.</p><p><b>Signals to watch</b></p><ul><li>Share of new AI clusters built on NVL-class racks</li><li>Pricing and gross margins holding through new generations</li><li>Slow uptake of UALink and ROCm in production</li></ul></div>
+      </div>
+      <div class="cd-panel" id="sc-b-panel" role="tabpanel" aria-labelledby="sc-b-tab" tabindex="0" hidden>
+        <h3>Scenario B: an open multi-vendor ecosystem gains ground</h3><p class="sum">Frameworks, compilers and open interconnect standards make hardware easier to swap, so buyers mix vendors on cost, availability and power.</p>
+        <table class="scen"><caption class="cd-live">Implications, by participant</caption><tbody>
+          <tr><th scope="row">NVIDIA</th><td>Still a leading supplier, but with less pricing power; competes more on performance and roadmap pace.</td></tr>
+          <tr><th scope="row">AMD</th><td>The biggest beneficiary: ROCm, Helios, UALink and Ultra Ethernet become credible defaults for a large share of buyers.</td></tr>
+          <tr><th scope="row">Intel</th><td>An opening for Gaudi successors and inference GPUs, and for Xeon as a neutral host; foundry and packaging services gain customers.</td></tr>
+          <tr><th scope="row">TSMC</th><td>Little change: it still makes most leading chips for every vendor.</td></tr>
+          <tr><th scope="row">Memory suppliers</th><td>More buyers qualifying parts spreads bargaining power; demand stays high.</td></tr>
+          <tr><th scope="row">Networking companies</th><td>Ethernet ecosystem gains: Broadcom, Arista, Cisco and AI network-card makers.</td></tr>
+          <tr><th scope="row">Cloud providers</th><td>More negotiating leverage and supply options, in exchange for more integration and testing work.</td></tr>
+          <tr><th scope="row">Enterprise customers</th><td>More choice and potentially lower cost, but more responsibility for integration and support.</td></tr>
+        </tbody></table>
+        <div class="signals"><p><b>Where it most likely applies:</b> Most likely in inference at scale, enterprise and sovereign deployments, and cost-sensitive clouds.</p><p><b>Signals to watch</b></p><ul><li>Major models served in production on several vendors' hardware</li><li>UALink and Ultra Ethernet products shipping in volume</li><li>New models supported on ROCm at launch, not months later</li></ul></div>
+      </div>
+      <div class="cd-panel" id="sc-c-panel" role="tabpanel" aria-labelledby="sc-c-tab" tabindex="0" hidden>
+        <h3>Scenario C: custom silicon fragments the market</h3><p class="sum">The largest clouds and AI labs move most of their own workloads to in-house chips, leaving merchant vendors to serve everyone else.</p>
+        <table class="scen"><caption class="cd-live">Implications, by participant</caption><tbody>
+          <tr><th scope="row">NVIDIA</th><td>Loses share of hyperscalers' internal workloads; keeps enterprise, sovereign, smaller clouds and much frontier training; may supply parts into custom systems.</td></tr>
+          <tr><th scope="row">AMD</th><td>Merchant GPU share at the largest clouds is squeezed; semi-custom experience from consoles could win custom work.</td></tr>
+          <tr><th scope="row">Intel</th><td>Foundry and packaging could gain if Intel processes win custom-chip orders; Xeon faces more Arm-based cloud CPUs.</td></tr>
+          <tr><th scope="row">TSMC</th><td>Gains either way: it makes most custom accelerators too.</td></tr>
+          <tr><th scope="row">Memory suppliers</th><td>HBM still needed, with more custom variants and closer co-design with each buyer.</td></tr>
+          <tr><th scope="row">Networking companies</th><td>Broadcom and Marvell gain as custom-chip and networking partners; proprietary cloud networks grow.</td></tr>
+          <tr><th scope="row">Cloud providers</th><td>Lower internal cost per task and more control, with high fixed design costs and longer commitments.</td></tr>
+          <tr><th scope="row">Enterprise customers</th><td>Access mostly through cloud services and APIs; workloads become less portable between clouds.</td></tr>
+        </tbody></table>
+        <div class="signals"><p><b>Where it most likely applies:</b> Most likely inside the largest clouds and platform companies, for their own steady, high-volume services.</p><p><b>Signals to watch</b></p><ul><li>Share of cloud AI capacity on TPU, Trainium, Maia and MTIA</li><li>New custom-chip partnerships between AI labs and design firms</li><li>Merchant vendors licensing interconnects into custom systems</li></ul></div>
+      </div>
+    </div>
+  </figure>
+
+  <p class="t">The signals are the most useful part. Each scenario lists three things that would be visible if it were taking hold, and most can be checked in public: which racks the clouds announce, whether new models launch with ROCm support, how much capacity the clouds say runs on their own chips. Watching them tells you more than picking a winner. They also overlap. One cloud can move its own services to custom chips (C), rent NVIDIA racks to its customers (A) and buy AMD for inference (B), all in the same year.</p>
+
+  <h2 id="s7"><span class="n">Part 7</span>Five conclusions</h2>
+  <p class="t">Five conclusions follow from the evidence above. None is a forecast about a company. Each is about where the constraints, and so the value, now sit.</p>
+  <p class="t concl-p"><b><span>1</span> Accelerators add a market beside the CPU; they do not replace it.</b> NVIDIA's data-centre revenue in one quarter of 2026 was more than twelve times AMD's entire data-centre segment, CPUs included. Yet every AI server still has a host CPU, and the server-CPU market runs its own contest, in which AMD has been gaining revenue share. Two markets are growing side by side, with different leaders.</p>
+  <p class="t concl-p"><b><span>2</span> Memory, packaging, networking, power and cooling are now first-order constraints.</b> Four of the five areas in the battleground matrix's busiest cell are not processors. HBM supply, CoWoS-class packaging, the links between chips, grid connections and heat removal now limit how much computing can be deployed, often more than the compute chip itself.</p>
+  <p class="t concl-p"><b><span>3</span> Software decides which hardware gets used.</b> Buyers choose what their models, frameworks and engineers already run well. CUDA's lead is real and nearly two decades deep. What could make alternatives practical is not a copy of CUDA but the layers above it, such as PyTorch, JAX, Triton and serving tools like vLLM, hiding the differences between chips.</p>
+  <p class="t concl-p"><b><span>4</span> Custom silicon grows, but merchant chips stay important.</b> TPU, Trainium, Maia and MTIA suit their owners' steady, high-volume work. Everyone else, and fast-changing research, still needs general-purpose accelerators bought on the open market, and the clouds keep buying them for customers who ask for them.</p>
+  <p class="t concl-p"><b><span>5</span> Advantage moves to whoever coordinates the whole system.</b> The scarce skill is making compute, memory, networking, packaging, power and software work together at rack and data-centre scale. The coordinator might be a chip company, as with NVIDIA's NVL72 racks and AMD's Helios; a cloud, as with Google's TPU systems; or a systems builder.</p>
+  <p class="t">That changes what is worth watching. Quarterly chip shipments say less than they used to. Packaging capacity, HBM qualification, rack deliveries, power connections and day-one software support for new models say more.</p>
+
+  <h2 id="sources"><span class="n">Notes</span>Sources and methodology</h2>
+  <p class="t" style="font-size:17px">Researched up to December 10, 2026. Figures change every quarter.</p>
+  <ul class="sources">
+    <li><b>Kinds of share.</b> Mercury Research x86 figures are labelled unit share (chips shipped) or revenue share. TrendForce foundry figures are revenue share of the ten largest foundries. Counterpoint's HBM figures are given as Counterpoint reports them, as market share; I don't claim whether they count revenue or bits. TSMC CoWoS figures are capacity estimates that mix year-end run rates and averages, so they appear as a range. No installed-base figures are used.</li>
+    <li><b>Company figures.</b> Revenue, specifications and performance claims from companies are company-reported and not independently verified here. Products are tagged shipping, announced or in-house from company statements and trade coverage as of December 2026.</li>
+    <li><b>No invented numbers.</b> There is no reliable single figure for AI-accelerator market share across merchant and in-house chips, so this page compares qualitatively. Ratings, trend tags and the battleground matrix are editorial judgements.</li>
+    <li id="src-1"><span class="src-n">1</span>NVIDIA data-centre revenue $107.6bn in the quarter ended 25 October 2026, of which $60.1bn from hyperscalers; Vera Rubin NVL72 shipping: <a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx" target="_blank" rel="noopener">NVIDIA, results for the third quarter of fiscal 2027</a> (November 17, 2026) and the accompanying CFO commentary. <a class="src-back" href="#ref-1" aria-label="Back to the text">↩</a></li>
+    <li id="src-2"><span class="src-n">2</span>AMD data-centre segment revenue $8.5bn, July–September 2026, and reliance on third-party manufacturers: <a href="https://www.sec.gov/Archives/edgar/data/0000002488/000000248826000191/amd-20260926.htm" target="_blank" rel="noopener">AMD Form 10-Q for the quarter ended September 26, 2026</a> (SEC EDGAR). <a class="src-back" href="#ref-2" aria-label="Back to the text">↩</a></li>
+    <li id="src-3"><span class="src-n">3</span>Foundry revenue share, Q2 2026 (TSMC 72.5%, Samsung 5.9%): <a href="https://www.trendforce.com/presscenter/news/20260909-13225.html" target="_blank" rel="noopener">TrendForce</a> (September 9, 2026). <a class="src-back" href="#ref-3" aria-label="Back to the text">↩</a></li>
+    <li id="src-4"><span class="src-n">4</span>HBM shares, Q2 2026 (SK hynix 50%, Samsung 33%, Micron 18%; Q1 2026 58/21/21) and the note on HBM price pressure: <a href="https://counterpointresearch.com/insights/global-dram-and-hbm-market-share" target="_blank" rel="noopener">Counterpoint Research, Global DRAM and HBM market share</a>. <a class="src-back" href="#ref-4" aria-label="Back to the text">↩</a></li>
+    <li id="src-5"><span class="src-n">5</span>x86 server unit shares, Q3 2026 (AMD 35.5%, Intel 64.5%, excluding IoT): Mercury Research via <a href="https://hothardware.com/news/amd-snipes-more-server-cpu-share-intel-rallies-desktop-market" target="_blank" rel="noopener">HotHardware</a>. <a class="src-back" href="#ref-5" aria-label="Back to the text">↩</a></li>
+    <li id="src-6"><span class="src-n">6</span>CoWoS capacity estimates for 2026 and the narrowing supply gap: <a href="https://www.trendforce.com/news/2026/06/15/news-tsmc-cowos-supply-demand-gap-reportedly-seen-narrowing-from-20-to-10-by-end-2026-as-capacity-expands" target="_blank" rel="noopener">TrendForce</a> (June 15, 2026). Other reports give different figures depending on whether they count year-end run rates or averages. <a class="src-back" href="#ref-6" aria-label="Back to the text">↩</a></li>
+    <li id="src-7"><span class="src-n">7</span>Open chiplet interconnect standard: <a href="https://www.uciexpress.org/" target="_blank" rel="noopener">UCIe Consortium</a>. <a class="src-back" href="#ref-7" aria-label="Back to the text">↩</a></li>
+    <li id="src-8"><span class="src-n">8</span>Trainium3 general availability: <a href="https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers" target="_blank" rel="noopener">AWS, Amazon EC2 Trn3 UltraServers</a> (December 2025). <a class="src-back" href="#ref-8" aria-label="Back to the text">↩</a></li>
+    <li id="src-9"><span class="src-n">9</span>Ironwood general availability and the preview of TPU 8t and 8i: <a href="https://www.constellationr.com/insights/news/google-clouds-ironwood-ready-general-availability" target="_blank" rel="noopener">Constellation Research</a> and <a href="https://thenextweb.com/news/google-ironwood-tpu-inference-cloud-next" target="_blank" rel="noopener">The Next Web</a>. <a class="src-back" href="#ref-9" aria-label="Back to the text">↩</a></li>
+    <li id="src-10"><span class="src-n">10</span>Maia 200 launch and deployment: <a href="https://blogs.microsoft.com/blog/2026/01/26/maia-200-the-ai-accelerator-built-for-inference/" target="_blank" rel="noopener">Microsoft</a> (January 26, 2026); expansion: <a href="https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/" target="_blank" rel="noopener">Microsoft</a> (October 12, 2026). Performance comparisons in these posts are company-reported. <a class="src-back" href="#ref-10" aria-label="Back to the text">↩</a></li>
+    <li id="src-11"><span class="src-n">11</span>Helios and MI400-series timing: <a href="https://www.nextplatform.com/compute/2026/02/23/amd-says-helios-racks-and-mi400-series-gpus-on-track-for-2h-2026/4092199" target="_blank" rel="noopener">The Next Platform</a> (February 23, 2026), and AMD's mid-2026 statements that shipments start at the end of Q3 and ramp into 2027. <a class="src-back" href="#ref-11" aria-label="Back to the text">↩</a></li>
+    <li id="src-12"><span class="src-n">12</span>Crescent Island inference GPU, sampling expected in the second half of 2026: <a href="https://newsroom.intel.com/artificial-intelligence/intel-to-expand-ai-accelerator-portfolio-with-new-gpu" target="_blank" rel="noopener">Intel</a> (October 2025). <a class="src-back" href="#ref-12" aria-label="Back to the text">↩</a></li>
+    <li id="src-13"><span class="src-n">13</span>NVIDIA–Groq licensing deal: <a href="https://www.tomshardware.com/tech-industry/semiconductors/nvidia-confirms-20-billion-groq-deal-to-bolster-ai-inference-dominance" target="_blank" rel="noopener">Tom's Hardware</a> (December 2025). <a class="src-back" href="#ref-13" aria-label="Back to the text">↩</a></li>
+    <li id="src-14"><span class="src-n">14</span>NVIDIA's $5bn investment in Intel and joint products: <a href="https://nvidianews.nvidia.com/news/nvidia-and-intel-to-develop-ai-infrastructure-and-personal-computing-products" target="_blank" rel="noopener">NVIDIA</a> (September 18, 2025). The investment was subject to regulatory approval. <a class="src-back" href="#ref-14" aria-label="Back to the text">↩</a></li>
+    <li id="src-15"><span class="src-n">15</span>OpenAI–Broadcom custom accelerators: <a href="https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration/" target="_blank" rel="noopener">OpenAI</a> (October 13, 2025). <a class="src-back" href="#ref-15" aria-label="Back to the text">↩</a></li>
+    <li id="src-16"><span class="src-n">16</span>Acquisitions: <a href="https://amd.com/en/newsroom/press-releases/2022-2-14-amd-completes-acquisition-of-xilinx.html" target="_blank" rel="noopener">Xilinx</a> (February 14, 2022), <a href="https://ir.amd.com/news-events/press-releases/detail/1240/amd-completes-acquisition-of-zt-systems" target="_blank" rel="noopener">ZT Systems</a> (2025) and <a href="https://www.techpowerup.com/354943/amd-completes-acquisition-of-taalas-to-advance-ai-inference-innovation" target="_blank" rel="noopener">Taalas</a> (November 2026). <a class="src-back" href="#ref-16" aria-label="Back to the text">↩</a></li>
+    <li id="src-17"><span class="src-n">17</span>AMD's record 46.2% of x86 server-CPU revenue, Q1 2026: Mercury Research via <a href="https://www.techpowerup.com/349029/amd-epyc-cpus-reach-record-server-revenue-share-of-46-2" target="_blank" rel="noopener">TechPowerUp</a>. <a class="src-back" href="#ref-17" aria-label="Back to the text">↩</a></li>
+    <li id="src-18"><span class="src-n">18</span>CUDA platform and libraries: <a href="https://developer.nvidia.com/cuda-toolkit" target="_blank" rel="noopener">NVIDIA CUDA Toolkit</a>. <a class="src-back" href="#ref-18" aria-label="Back to the text">↩</a></li>
+    <li id="src-19"><span class="src-n">19</span>ROCm, HIP and framework support: <a href="https://rocm.docs.amd.com/" target="_blank" rel="noopener">AMD ROCm documentation</a>. <a class="src-back" href="#ref-19" aria-label="Back to the text">↩</a></li>
+    <li id="src-20"><span class="src-n">20</span>OpenAI's agreement to deploy up to 6 GW of AMD Instinct GPUs: <a href="https://www.tomshardware.com/pc-components/gpus/openai-signs-6gw-amd-gpu-deal" target="_blank" rel="noopener">Tom's Hardware</a> (October 2025). <a class="src-back" href="#ref-20" aria-label="Back to the text">↩</a></li>
+    <li id="src-21"><span class="src-n">21</span>Helios built on Meta's 2025 OCP Open Rack design: <a href="https://amd.com/en/blogs/2025/amd-helios-ai-rack-built-on-metas-2025-ocp-design.html" target="_blank" rel="noopener">AMD</a>. Rack specifications are company-reported. <a class="src-back" href="#ref-21" aria-label="Back to the text">↩</a></li>
+    <li id="src-22"><span class="src-n">22</span>Ultra Ethernet 1.0 specification: <a href="https://www.linuxfoundation.org/press/uec-launches-spec-1.0" target="_blank" rel="noopener">Linux Foundation / Ultra Ethernet Consortium</a> (June 11, 2025). <a class="src-back" href="#ref-22" aria-label="Back to the text">↩</a></li>
+    <li id="src-23"><span class="src-n">23</span>UALink 200G 1.0 specification: <a href="https://www.businesswire.com/news/home/20250408050548/en/UALink-Consortium-Releases-the-Ultra-Accelerator-Link-200G-1.0-Specification" target="_blank" rel="noopener">UALink Consortium</a> (April 8, 2025). <a class="src-back" href="#ref-23" aria-label="Back to the text">↩</a></li>
+    <li id="src-24"><span class="src-n">24</span>Data-centre hardware, power and cooling specifications: <a href="https://www.opencompute.org/" target="_blank" rel="noopener">Open Compute Project</a>. <a class="src-back" href="#ref-24" aria-label="Back to the text">↩</a></li>
+  </ul>
+
+  <h3 style="font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:34px 0 4px">Glossary</h3>
+  <dl class="gloss" id="gloss">
+    <div id="g-accelerator"><dt>AI accelerator</dt> <dd>Any chip built to speed up machine-learning maths. The broad category: GPUs, ASICs, NPUs and FPGAs are all types of accelerator.</dd></div>
+    <div id="g-asic"><dt>ASIC</dt> <dd>Application-specific integrated circuit: a chip designed for one job. In AI, custom ASICs such as Google's TPU are built for one company's workloads.</dd></div>
+    <div id="g-chiplet"><dt>Chiplet</dt> <dd>A smaller die that is combined with others in one package, instead of building one large chip. Improves yield and lets parts use different processes.</dd></div>
+    <div id="g-cowos"><dt>CoWoS</dt> <dd>Chip-on-Wafer-on-Substrate: TSMC's 2.5D packaging that puts a processor and HBM stacks side by side on a silicon interposer.</dd></div>
+    <div id="g-cuda"><dt>CUDA</dt> <dd>NVIDIA's programming platform for its GPUs, launched in 2006, plus the large set of libraries and tools built around it.</dd></div>
+    <div id="g-dpu"><dt>DPU / SmartNIC</dt> <dd>Data processing unit: a network card with its own processors that takes networking, storage and security work off the host CPU.</dd></div>
+    <div id="g-euv"><dt>EUV</dt> <dd>Extreme ultraviolet lithography: the light-based patterning used for the finest chip features. ASML is the only supplier of EUV scanners.</dd></div>
+    <div id="g-fabless"><dt>Fabless</dt> <dd>A chip company that designs chips but pays a foundry to make them. AMD, NVIDIA, Qualcomm and Broadcom are fabless.</dd></div>
+    <div id="g-fpga"><dt>FPGA</dt> <dd>Field-programmable gate array: a chip whose circuitry can be rewired after manufacture. Useful where latency matters or standards change.</dd></div>
+    <div id="g-hbm"><dt>HBM</dt> <dd>High-bandwidth memory: DRAM chips stacked vertically and placed next to the processor, giving far more bandwidth than ordinary memory.</dd></div>
+    <div id="g-hip"><dt>HIP</dt> <dd>AMD's C++ programming interface that closely mirrors CUDA, so code can be moved between them with few changes.</dd></div>
+    <div id="g-inference"><dt>Inference</dt> <dd>Running a trained model to answer requests. Over a popular model's life it often costs more than training it.</dd></div>
+    <div id="g-npu"><dt>NPU</dt> <dd>Neural processing unit: a small, power-efficient AI block, usually inside a phone or PC processor, for running models on the device.</dd></div>
+    <div id="g-nvlink"><dt>NVLink</dt> <dd>NVIDIA's high-speed link between GPUs (and some CPUs), used to make many GPUs act as one large system.</dd></div>
+    <div id="g-osat"><dt>OSAT</dt> <dd>Outsourced semiconductor assembly and test: firms such as ASE and Amkor that package and test chips for others.</dd></div>
+    <div id="g-rackscale"><dt>Rack-scale system</dt> <dd>A whole rack designed and sold as one computer: accelerators, CPUs, networking, power and cooling engineered together.</dd></div>
+    <div id="g-rocm"><dt>ROCm</dt> <dd>AMD's open-source software stack for programming its GPUs, the counterpart to CUDA.</dd></div>
+    <div id="g-scaleout"><dt>Scale-out</dt> <dd>Linking many servers or racks over a network so they can work on one job.</dd></div>
+    <div id="g-scaleup"><dt>Scale-up</dt> <dd>Joining accelerators so tightly that they share memory and act as one big device, typically within a rack.</dd></div>
+    <div id="g-tco"><dt>TCO</dt> <dd>Total cost of ownership: purchase price plus power, cooling, space, software and staff over the hardware's life.</dd></div>
+    <div id="g-training"><dt>Training</dt> <dd>Teaching a model by processing large datasets repeatedly. Needs huge clusters working together for weeks or months.</dd></div>
+    <div id="g-triton"><dt>Triton</dt> <dd>An open-source language and compiler, started at OpenAI, for writing GPU kernels in Python that can target more than one vendor's hardware.</dd></div>
+    <div id="g-ualink"><dt>UALink</dt> <dd>Ultra Accelerator Link: an open scale-up interconnect standard backed by AMD, Intel, Broadcom, the large clouds and others. Version 1.0 published April 2025.</dd></div>
+    <div id="g-ucie"><dt>UCIe</dt> <dd>Universal Chiplet Interconnect Express: an open standard for connecting chiplets inside a package.</dd></div>
+    <div id="g-uec"><dt>Ultra Ethernet</dt> <dd>An Ultra Ethernet Consortium specification that adapts Ethernet for AI and high-performance computing. Version 1.0 published June 2025.</dd></div>
+    <div id="g-vllm"><dt>vLLM</dt> <dd>Open-source software for serving large language models efficiently, managing memory and batching requests.</dd></div>
+  </dl>
+
+  <p class="end">An industry framework for education only, not investment advice. No price predictions; scenarios are possibilities, not forecasts. Company names are text labels; no logos are reproduced.</p>
+</article>
+
+<footer>
+  <div class="in">
+    <div><a class="logo" href="../explainers.html"><i></i>BOTTLENECK</a><p style="margin-top:12px">Explainers on the companies the world can't do without.</p></div>
+    <div><h5>Corrections</h5><p>Corrections and tips welcome via the <a href="../../index.html">homepage</a>.</p><p style="margin-top:10px"><a href="../../index.html">← Back to the homepage</a></p></div>
+    <div><h5>Read</h5><p><a href="smile.html">Who keeps the money?</a><br><a href="chip-share.html">AMD vs Intel vs Nvidia</a><br><a href="amd.html">How AMD came back</a><br><a href="../all.html">All explainers</a></p></div>
+  </div>
+  <div class="legal">Bottleneck publishes for education and information only. Nothing on this page is investment, legal or tax advice.</div>
+</footer>
+
+<script src="../../js/menu.js"></script>
+<script src="../../js/chip-direction.js"></script>
+</body>
+</html>

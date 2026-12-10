@@ -100,7 +100,11 @@
       // Singapore's middle graduate from Part 2, gross or after CPF and tax, for scale
       const sv = inHand() ? sgNet(SG_MID) : SG_MID, ys0 = yv(sv);
       mk('line', { x1: M.l, x2: W - M.r, y1: ys0, y2: ys0, stroke: '#b8892b', 'stroke-dasharray': '2 3', 'stroke-width': 1.6 }, gLines);
-      notes.push([M.l + 4, ys0 + 13, sgd(sv) + (narrow ? ' · Singapore' : ' · Singapore (Part 2)'), '#8a6414']);
+      // the higher line takes the label above it, the lower one the label below, so the labels keep the
+      // lines' order (at Singapore prices, Singapore's line sits just above Australia's)
+      const sgUp = ys0 < y;
+      if (sgUp) notes[1][1] = y + 13;
+      notes.push([M.l + 4, sgUp ? ys0 - 5 : ys0 + 13, sgd(sv) + (narrow ? ' · Singapore' : ' · Singapore (Part 2)'), '#8a6414']);
     }
     gTop = mk('g', {}, svg);
     svg.appendChild(gLab);

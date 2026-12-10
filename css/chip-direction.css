@@ -1,0 +1,254 @@
+/* Page-specific styles for "Where the Semiconductor Industry Is Heading". Shared: bottleneck.css + article.css.
+   Interactive figures (value chain, comparison table, company tabs, battleground matrix, scenarios) use the
+   house look: white cards on paper, ink for the selected state, gold for accents. */
+
+.cd{font-family:var(--sans)}
+.thesis{max-width:62ch;margin:22px 0 0;padding:14px 0 0 18px;border-left:3px solid var(--gold);font-family:var(--serif);font-size:clamp(17px,1.7vw,20px);line-height:1.5;color:var(--ink)}
+.thesis b{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+
+/* wide figures take the article column plus the right margin on desktop */
+@media(min-width:1101px){ .art figure.wide{grid-column:2/4} }
+figure.fig.cd{font-family:var(--sans)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ---------- Buttons, tabs, filters ---------- */
+.cd-btn{font:inherit;font-family:var(--sans);font-size:13px;font-weight:600;border:1px solid var(--rule);background:#fff;padding:8px 13px;cursor:pointer;color:var(--ink2);min-height:38px;transition:background .15s,border-color .15s,color .15s}
+.cd-btn:hover{border-color:var(--ink);color:var(--ink)}
+.cd-btn[aria-pressed="true"],.cd-btn[aria-selected="true"],.cd-btn[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.cd-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
+.cd-row .lbl{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.cd-live{font-size:12px;color:var(--muted);margin:-4px 0 12px;min-height:1em}
+.tabbar{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding-bottom:6px}
+.tabbar .ind{position:absolute;height:3px;background:var(--gold);left:0;top:0;width:0;transition:left .3s cubic-bezier(.2,.8,.2,1),top .3s,width .3s;pointer-events:none}
+
+/* ---------- Status and trend tags ---------- */
+.tg{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border:1px solid currentColor;white-space:nowrap;flex-shrink:0;line-height:1.5}
+.tg.rising{color:#2f7d5b}.tg.stable{color:var(--blue)}.tg.declining{color:var(--red)}
+.tg.ship{color:#2f7d5b}.tg.ann{color:#9a6c12}.tg.int{color:var(--blue)}
+.tg.plain{color:var(--muted)}
+.tg.accelerating{color:#2f7d5b}.tg.durable{color:var(--blue)}.tg.uncertain{color:#9a6c12}
+
+/* ---------- Glossary tooltips ---------- */
+.term{font:inherit;background:none;border:0;padding:0;margin:0;color:inherit;cursor:help;border-bottom:1.5px dotted var(--gold);line-height:inherit}
+.term:hover{color:var(--gold)}
+#cdTip{position:fixed;z-index:120;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:#f1efe9;font-family:var(--sans);font-size:13px;line-height:1.5;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.18);pointer-events:none}
+#cdTip[hidden]{display:none}
+#cdTip b{color:var(--gold2)}
+
+/* ---------- Value chain ---------- */
+.vc{display:grid;grid-template-columns:minmax(210px,260px) minmax(0,1fr);gap:18px;align-items:start}
+.vc-list{display:flex;flex-direction:column}
+.vc-list button{font:inherit;font-size:13.5px;text-align:left;background:#fff;border:1px solid var(--rule);padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;color:var(--ink2);position:relative;min-height:40px}
+.vc-list button+button{margin-top:10px}
+.vc-list button+button::before{content:"";position:absolute;left:21px;top:-11px;height:10px;border-left:1px solid var(--rule)}
+.vc-list button .k{font-weight:800;color:var(--gold);margin-right:8px;font-variant-numeric:tabular-nums}
+.vc-list button:hover{border-color:var(--ink)}
+.vc-list button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.vc-list button[aria-selected="true"] .k{color:var(--gold2)}
+.vc-list button[aria-selected="true"] .tg{color:var(--paper)}
+.vc-panel{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--ink);padding:18px 20px}
+.vc-panel h3,.cd-panel h3{font-family:var(--serif);font-size:24px;line-height:1.2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:10px}
+.kv{display:grid;grid-template-columns:128px minmax(0,1fr);gap:9px 16px;font-size:14.5px;line-height:1.55;color:var(--ink2)}
+.kv dt{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.kv dd a{color:var(--ink);text-decoration-color:var(--gold)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font-size:12.5px;font-weight:600;border:1px solid var(--rule);background:var(--paper);padding:2px 8px}
+.chips li.multi{border-color:var(--gold)}
+.vc-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px;border-top:1px solid #eee;padding-top:10px}
+.land{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.arena{background:#fff;border:1px solid var(--rule);padding:14px 16px}
+.arena h4{font-size:14px;font-weight:700;margin-bottom:2px}
+.arena>p{font-size:12px;color:var(--muted);line-height:1.45}
+.arena ul{list-style:none;margin-top:8px}
+.arena li{display:flex;justify-content:space-between;align-items:flex-start;gap:4px 10px;padding:7px 0;border-top:1px solid #eee;font-size:13.5px;line-height:1.4}
+.arena li .who{display:block;font-size:11.5px;color:var(--muted)}
+
+/* ---------- Transition cards ---------- */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.tcard{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--ink);padding:16px 18px}
+.tcard h3{font-family:var(--serif);font-size:20px;line-height:1.25;margin-bottom:6px}
+.tcard h3 .from{color:var(--muted);font-weight:600}
+.tcard h3 .arr{color:var(--gold);padding:0 4px}
+.tcard dt{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:10px}
+.tcard dd{font-size:14px;line-height:1.5;color:var(--ink2);margin-top:2px}
+
+/* ---------- Comparison table ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--rule);background:#fff}
+table.cmp{border-collapse:collapse;width:100%;min-width:1080px;font-size:13px;line-height:1.45}
+table.cmp caption{text-align:left;caption-side:top;font-size:12px;color:var(--muted);padding:10px 12px}
+table.cmp th,table.cmp td{text-align:left;vertical-align:top;padding:9px 10px;border-top:1px solid #eee}
+table.cmp thead th{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-top:0;border-bottom:2px solid var(--ink);white-space:nowrap}
+table.cmp tbody th{font-weight:700;color:var(--ink);position:sticky;left:0;background:#fff;z-index:1;min-width:120px;box-shadow:1px 0 0 #eee}
+table.cmp td{min-width:92px}
+table.cmp td.g-d,table.cmp td:last-child{min-width:160px}
+table.cmp.hide-ratings,table.cmp.hide-deploy{min-width:640px}
+table.cmp.hide-ratings .g-r,table.cmp.hide-deploy .g-d{display:none}
+.rate{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.pips{display:inline-flex;gap:2px}
+.pips i{width:8px;height:8px;background:#e6e2d8;display:inline-block}
+.pips.h i{background:var(--ink)}
+.pips.m i:nth-child(-n+2){background:var(--ink)}
+.pips.l i:first-child{background:var(--ink)}
+.rnote{display:block;font-size:11.5px;color:var(--muted);white-space:normal;font-weight:400;margin-top:2px}
+
+/* ---------- Company and scenario panels ---------- */
+.cd-panel{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--ink);padding:18px 20px}
+.cd-panel .sum{font-size:14.5px;color:var(--ink2);line-height:1.55}
+.co-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 22px;margin-top:14px}
+.co-grid h4{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.co-grid p{font-size:14px;line-height:1.55;color:var(--ink2)}
+.facts{margin-top:14px;padding-top:10px;border-top:1px solid #eee;font-size:13px;color:var(--ink2)}
+.facts ul{margin:4px 0 0 18px}
+.scen{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;margin-top:10px}
+.scen th,.scen td{text-align:left;vertical-align:top;padding:9px 8px;border-top:1px solid #eee}
+.scen th{width:170px;font-weight:700;color:var(--ink)}
+.scen td{color:var(--ink2)}
+.signals{margin-top:12px;font-size:14px;color:var(--ink2);line-height:1.55}
+.signals ul{margin:4px 0 0 18px}
+.signals p{margin:0}
+.signals p+p{margin-top:.6rem}
+table.scen caption{text-align:left;margin:0}
+
+/* ---------- AMD deep dive ---------- */
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 16px}
+.eq .t{background:#fff;border:1px solid var(--ink);padding:7px 11px;font-weight:700;font-size:14px;line-height:1.2}
+.eq .t small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+.eq .op{font-weight:800;color:var(--gold);font-size:18px}
+.eq .res{background:var(--ink);color:var(--paper)}
+.eq .res small{color:#cfcbc3}
+.amd-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+details.x{background:#fff;border:1px solid var(--rule);margin-bottom:8px}
+details.x>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:700;font-size:14.5px;min-height:44px}
+details.x>summary::-webkit-details-marker{display:none}
+details.x>summary .cat{margin-left:auto;font-size:11px;font-weight:600;color:var(--muted);text-align:right}
+details.x>summary::after{content:"+";font-weight:800;color:var(--gold);font-size:18px;width:14px;text-align:center}
+details.x[open]>summary::after{content:"−"}
+details.x>summary:hover{background:#faf8f3}
+details.x .body{padding:0 12px 12px;font-size:14px;line-height:1.55;color:var(--ink2)}
+.notdo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px}
+.notdo div{border:1px dashed var(--grey);padding:10px 12px;font-size:13px;line-height:1.45;color:var(--ink2);background:#fff}
+.notdo b{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:3px}
+
+/* ---------- Server anatomy ---------- */
+.anat{display:grid;gap:10px}
+.anat .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.anat .box{border:1px solid var(--rule);border-left:4px solid var(--grey);background:#fff;padding:8px 10px;font-size:12.5px;line-height:1.4;color:var(--ink2)}
+.anat .box b{display:block;font-size:13.5px;color:var(--ink)}
+.anat .host{border-left-color:var(--blue)}
+.anat .net{border-left-color:#7a5bc7}
+.anat .pwr{border-left-color:var(--red)}
+.anat .gpus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.anat .gpu{border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:700;text-align:center;padding:8px 4px 0}
+.anat .gpu i{display:block;font-style:normal;font-weight:600;background:var(--gold);color:var(--ink);margin:8px -1px -1px;padding:4px 2px;font-size:11.5px}
+.anat .bus{font-size:12px;text-align:center;border:1px dashed var(--ink);padding:6px 8px;color:var(--ink2)}
+.akey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink2);margin-top:12px}
+.akey span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.akey .h::before{background:var(--blue)}.akey .a::before{background:var(--ink)}.akey .m::before{background:var(--gold)}.akey .n::before{background:#7a5bc7}.akey .p::before{background:var(--red)}
+
+/* ---------- CUDA vs ROCm ---------- */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs .side{background:#fff;border:1px solid var(--rule);padding:16px 18px}
+.vs .nv{border-top:3px solid #5f9e6e}
+.vs .am{border-top:3px solid var(--red)}
+.vs h4{font-size:15px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.vs ul{list-style:none}
+.vs li{padding:8px 0;border-top:1px solid #eee;font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.vs li:first-child{border-top:0}
+.vs li b{display:block;color:var(--ink);font-size:14px}
+
+/* ---------- Battleground matrix ---------- */
+.matrix{display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));gap:6px}
+.matrix .colh{padding:4px 2px;display:flex;align-items:flex-end}
+.matrix .corner{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.matrix .rowh{font-size:12px;font-weight:700;color:var(--ink);display:flex;align-items:center;padding:4px 2px}
+.matrix .cell{background:#fff;border:1px solid var(--rule);padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;min-height:64px}
+.matrix .cell .none{font-size:12px;color:var(--grey)}
+.bg-item{font:inherit;font-size:12.5px;font-weight:600;background:var(--paper);border:1px solid var(--rule);padding:5px 9px;cursor:pointer;color:var(--ink);text-align:left;min-height:34px}
+.bg-item:hover{border-color:var(--ink)}
+.bg-item[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.bg-item[hidden]{display:none}
+.bg-detail{margin-top:12px}
+
+/* ---------- Conclusions ---------- */
+.art h3.sub{font-family:var(--serif);font-size:24px;line-height:1.2;margin:46px 0 4px;padding-top:14px;border-top:1px solid var(--rule)}
+.art p.concl-p{position:relative;padding-left:46px}
+.art p.concl-p>b:first-child{display:block;color:var(--ink);margin-bottom:2px}
+.art p.concl-p>b:first-child span{position:absolute;left:0;top:2px;font-family:var(--sans);font-weight:800;font-size:28px;color:var(--gold);line-height:1}
+
+/* ---------- Glossary ---------- */
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 24px;font-family:var(--sans);font-size:13.5px;line-height:1.5;margin:10px 0 20px}
+.gloss div{padding:8px 0;border-top:1px solid var(--rule)}
+.gloss dt{display:inline;font-weight:700}
+.gloss dd{display:inline;color:var(--ink2)}
+
+/* ---------- Narrow screens ---------- */
+@media(max-width:860px){
+  .vc{grid-template-columns:1fr}
+  .vc-list{flex-direction:row;flex-wrap:wrap;gap:6px}
+  .vc-list button{flex:1 1 140px;font-size:12.5px}
+  .vc-list button+button{margin-top:0}
+  .vc-list button+button::before{display:none}
+  .vs,.amd-cols{grid-template-columns:1fr}
+  .anat .row{grid-template-columns:1fr}
+  .matrix{grid-template-columns:1fr}
+  .matrix .colh{display:none}
+  .matrix .rowh{padding-top:12px}
+  .matrix .cell::before{content:attr(data-dir);display:block;width:100%;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .matrix .cell.empty{display:none}
+}
+@media(max-width:760px){
+  .kv{grid-template-columns:1fr;gap:2px}
+  .kv dd{margin-bottom:8px}
+  /* the comparison table becomes one card per chip type */
+  .tbl-wrap{overflow:visible;border:0;background:none}
+  table.cmp,table.cmp.hide-ratings,table.cmp.hide-deploy{min-width:0}
+  table.cmp,table.cmp tbody,table.cmp tr,table.cmp th,table.cmp td{display:block;width:100%}
+  table.cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.cmp caption{display:block;padding:0 0 8px}
+  table.cmp tbody tr{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--ink);margin-bottom:10px;padding:4px 12px 8px}
+  table.cmp tbody tr[hidden]{display:none}
+  table.cmp tbody th{position:static;box-shadow:none;border-top:0;font-size:16px;padding:8px 0 4px}
+  table.cmp td,table.cmp td.g-d,table.cmp td:last-child{min-width:0;display:grid;grid-template-columns:minmax(92px,36%) minmax(0,1fr);gap:10px;padding:7px 0}
+  table.cmp td::before{content:attr(data-label);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+  table.cmp.hide-ratings td.g-r,table.cmp.hide-deploy td.g-d{display:none}
+  .rate{white-space:normal}
+  .scen,.scen tbody,.scen tr,.scen th,.scen td{display:block;width:100%}
+  .scen th{padding-bottom:0}
+  .scen td{border-top:0;padding-top:2px}
+  .anat .gpus{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .art p.concl-p{padding-left:36px}
+}
+@media(max-width:400px){
+  .cd-btn{padding:7px 10px;font-size:12.5px}
+  table.cmp td,table.cmp td.g-d,table.cmp td:last-child{grid-template-columns:1fr;gap:2px}
+  .vc-panel,.cd-panel{padding:14px}
+  figure.fig.cd{padding:16px 12px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tabbar .ind{transition:none}
+  .cd-btn,.bg-item{transition:none}
+}
+
+/* ---------- Without JavaScript: every panel shows, controls hide ---------- */
+html:not(.js) .cd-js{display:none!important}
+html:not(.js) .rv{opacity:1;transform:none}
+html:not(.js) [role=tabpanel][hidden],html:not(.js) .cd-view[hidden],html:not(.js) .bg-detail[hidden]{display:block}
+html:not(.js) .vc{display:block}
+html:not(.js) .vc-panel+.vc-panel,html:not(.js) .cd-panel+.cd-panel{margin-top:12px}
+html:not(.js) #vc-land{margin-top:18px}
+
+/* ---------- Print: every tab, layer and battleground, no controls ---------- */
+@media print{
+  .mast,#prog,.toc,.share,.cd-row,.cd-live,.cd-js,.tabbar,.vc-list,.matrix,#cdTip,footer{display:none!important}
+  .rv{opacity:1!important;transform:none!important}
+  [role=tabpanel][hidden],.cd-view[hidden],.bg-detail[hidden]{display:block!important}
+  .art{display:block;max-width:none}
+  .vc-panel,.cd-panel,.arena,.tcard,details.x,.vs .side{break-inside:avoid;margin-bottom:8px}
+  .tbl-wrap{overflow:visible}
+  table.cmp{min-width:0;font-size:8.5pt}
+  table.cmp .g-r,table.cmp .g-d{display:table-cell!important}
+  table.cmp tbody tr[hidden]{display:table-row!important}
+  table.cmp tbody th{position:static}
+  .sources a::after{content:" <" attr(href) ">";font-size:8pt;color:#555;word-break:break-all}
+  .term{border-bottom:0}
+}
