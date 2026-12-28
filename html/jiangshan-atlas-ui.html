@@ -47,12 +47,23 @@
   .land-base{fill:rgba(233,225,208,.07);stroke:none;pointer-events:none}
   .world-context{fill:none;stroke:rgba(91,77,58,.42);stroke-width:.58;stroke-dasharray:4 4;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;transition:stroke .4s ease;cursor:pointer}
   .world-label{text-anchor:middle;pointer-events:none;fill:#70685b;paint-order:stroke;stroke:rgba(238,233,220,.7);stroke-width:1.5px;font-size:8px;letter-spacing:.06em}
+
+  .korea-label{text-anchor:middle;pointer-events:none;fill:#5a4b38;paint-order:stroke;stroke:rgba(238,233,220,.75);stroke-width:1.5px;font-size:8px;letter-spacing:.05em}
+  .korea-admin{fill:none;stroke:rgba(68,58,43,.5);stroke-width:.46;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
+  .korea-admin-label{display:none;text-anchor:middle;fill:#332d23;paint-order:stroke;stroke:#eadfbe;stroke-width:1.4px;font-size:6.4px;pointer-events:none}
+  .japan-label{text-anchor:middle;pointer-events:none;fill:#5a4b38;paint-order:stroke;stroke:rgba(238,233,220,.75);stroke-width:1.5px;font-size:8px;letter-spacing:.05em}
+  .japan-admin{fill:none;stroke:rgba(68,58,43,.5);stroke-width:.46;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
+  .japan-admin-label{display:none;text-anchor:middle;fill:#332d23;paint-order:stroke;stroke:#eadfbe;stroke-width:1.4px;font-size:6.4px;pointer-events:none}
+  .japan-domain-label{display:none;text-anchor:middle;fill:#332d23;paint-order:stroke;stroke:#eadfbe;stroke-width:1.3px;font-size:6px;pointer-events:none}
   .lake{fill:rgba(151,187,197,.72);stroke:rgba(64,116,139,.72);stroke-width:.65;vector-effect:non-scaling-stroke;pointer-events:none}
   .river{fill:none;stroke:#4f87a5;stroke-width:1.35;opacity:.72;vector-effect:non-scaling-stroke}
   .river.minor{stroke-width:.62;opacity:.43}.hydro-label{text-anchor:middle;fill:#497a94;paint-order:stroke;stroke:rgba(238,234,222,.84);stroke-width:1.25px;font-size:6.7px;font-style:italic;letter-spacing:.08em;pointer-events:none}.hydro-label.minor{display:none}.mapworld.detail .hydro-label.minor{display:block}
   .region{fill-opacity:.64;stroke:rgba(63,52,38,.68);stroke-width:1.05;stroke-linejoin:round;stroke-linecap:round;filter:saturate(.72);transition:fill .5s ease,fill-opacity .2s ease,filter .2s ease;vector-effect:non-scaling-stroke;cursor:pointer}
-  .region:hover{fill-opacity:.78;filter:saturate(.86) brightness(1.04);stroke:#3f3528;stroke-width:1.35}.region.dim{opacity:.34;filter:saturate(.32) brightness(1.08)}.region.hot{opacity:1;fill-opacity:.82;filter:saturate(.9) brightness(1.04) drop-shadow(0 2px 2px rgba(49,38,23,.15))}
+  .region:hover{fill-opacity:.78;filter:saturate(.86) brightness(1.04);stroke:#3f3528;stroke-width:1.35}.region.dim{opacity:1;fill-opacity:.4;filter:saturate(.6) brightness(1.08)}.region.hot{opacity:1;fill-opacity:.82;filter:saturate(.9) brightness(1.04) drop-shadow(0 2px 2px rgba(49,38,23,.15))}
   .region.zone{fill-opacity:.52;stroke:rgba(255,250,235,.55);stroke-width:.6;filter:saturate(.82)}.region.zone:hover{fill-opacity:.66;stroke:rgba(90,70,40,.5);stroke-width:.9;filter:saturate(.95)}.region.zone.hot{fill-opacity:.72}
+  .region.korea-region{fill-opacity:.5;stroke:none;filter:saturate(.7)}.region.korea-region:hover{fill-opacity:.62;stroke:none}.region.korea-region.dim{opacity:1;fill-opacity:.32;filter:saturate(.6) brightness(1.08)}.region.korea-region.hot{opacity:1;fill-opacity:.72;filter:saturate(.9) brightness(1.04)}
+  .region.japan-region{fill-opacity:.5;stroke:none;filter:saturate(.7)}.region.japan-region:hover{fill-opacity:.62;stroke:none}.region.japan-region.dim{opacity:1;fill-opacity:.32;filter:saturate(.6) brightness(1.08)}.region.japan-region.hot{opacity:1;fill-opacity:.72;filter:saturate(.9) brightness(1.04)}
+  .region.japan-domain{fill-opacity:.52;stroke:rgba(63,52,38,.42);stroke-width:.4;filter:saturate(.68);vector-effect:non-scaling-stroke}.region.japan-domain:hover{fill-opacity:.66;stroke:rgba(63,52,38,.7);stroke-width:.7}.region.japan-domain.dim{opacity:1;fill-opacity:.34;filter:saturate(.6) brightness(1.08)}.region.japan-domain.hot{opacity:1;fill-opacity:.74;filter:saturate(.95) brightness(1.04)}
   .admin-region{fill:none;stroke:rgba(59,50,38,.46);stroke-width:.72;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
   .prefecture{fill:none;stroke:rgba(68,58,43,.38);stroke-width:.46;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
   .prefecture-label{display:none;text-anchor:middle;fill:#332d23;paint-order:stroke;stroke:#eadfbe;stroke-width:1.4px;font-size:6.4px;pointer-events:none}
@@ -83,7 +94,8 @@
   .person-profile-top{display:grid;grid-template-columns:42px 1fr;gap:9px;align-items:center}.person-avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#835437;color:#fff9e9;font-size:20px;font-weight:700;box-shadow:inset 0 0 0 2px rgba(255,255,255,.48)}.person-profile-name{display:block;font-size:16px;line-height:1.2;color:#342d24}.person-profile-meta{display:block;margin-top:3px;color:#81776a;font:9.5px system-ui,sans-serif}
   .person-lifespan{position:relative;height:25px;margin-top:10px}.person-lifespan-rail{position:absolute;left:0;right:0;top:7px;height:5px;border-radius:5px;background:#d8d1c2}.person-lifespan-fill{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:inherit;background:var(--person-color,#835437)}.person-life-ticks{position:absolute;inset:0}.person-life-ticks i{position:absolute;top:4px;width:3px;height:11px;border-radius:2px;background:#fff8e9;border:1px solid var(--person-color,#835437);transform:translateX(-50%)}.person-life-now{position:absolute;top:1px;width:1px;height:16px;background:#27231e;transform:translateX(-50%)}.person-life-labels{position:absolute;left:0;right:0;top:15px;display:flex;justify-content:space-between;color:#81786c;font:8px system-ui,sans-serif}
   .person-related{display:flex;gap:4px;margin-top:8px;overflow-x:auto;padding-bottom:1px;scrollbar-width:none}.person-related::-webkit-scrollbar{display:none}.person-related button{flex:none;border:1px solid rgba(98,73,46,.2);border-radius:12px;padding:3px 7px;background:rgba(255,255,255,.45);color:#51483c;font:9px system-ui,sans-serif}.person-related button:hover,.person-related button.active{border-color:var(--person-color,#a43f2f);background:#fff9eb;color:#a23b2b}
-  .event-list{display:flex;flex:1;min-height:0;flex-direction:column;gap:5px;overflow:auto;padding-right:3px;scrollbar-width:thin;scrollbar-color:rgba(109,86,56,.34) transparent;overscroll-behavior:contain}.event-item{display:grid;grid-template-columns:62px 1fr;gap:6px;width:100%;padding:8px 8px;border:1px solid rgba(85,68,46,.18);border-radius:7px;background:rgba(255,255,255,.45);text-align:left;box-shadow:0 1px 2px rgba(48,35,20,.04)}.event-item.country-phase{grid-template-columns:72px 1fr}.event-item:hover{background:#fffaf0;border-color:rgba(158,61,47,.38)}.event-item.active{border-color:#bb452f;box-shadow:inset 3px 0 0 #a74230;background:rgba(255,255,255,.72)}.event-year{color:#b63f2d;font-size:10.5px;font-weight:700;white-space:nowrap}.country-phase .event-year{white-space:normal;line-height:1.3}.event-copy{font-size:10px;line-height:1.42;color:#3f3930}.event-site{display:block;margin-top:2px;color:#8a8173;font:8px system-ui,sans-serif}.event-idioms{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}.event-idiom-chip{padding:1px 6px;border-radius:9px;background:#efe8cf;border:1px solid rgba(109,90,31,.3);color:#7a6420;font:8.5px system-ui,sans-serif;white-space:nowrap}
+  .event-list{display:flex;flex:1;min-height:0;flex-direction:column;gap:5px;overflow:auto;padding-right:3px;scrollbar-width:thin;scrollbar-color:rgba(109,86,56,.34) transparent;overscroll-behavior:contain}.event-item{display:grid;grid-template-columns:62px 1fr;gap:6px;width:100%;padding:8px 8px;border:1px solid rgba(85,68,46,.18);border-radius:7px;background:rgba(255,255,255,.45);text-align:left;box-shadow:0 1px 2px rgba(48,35,20,.04)}.event-item.country-phase{grid-template-columns:72px 1fr}.event-item:hover{background:#fffaf0;border-color:rgba(158,61,47,.38)}.event-item.active{border-color:#bb452f;box-shadow:inset 3px 0 0 #a74230;background:rgba(255,255,255,.72)}.event-year{color:#b63f2d;font-size:10.5px;font-weight:700;white-space:nowrap}.country-phase .event-year{white-space:normal;line-height:1.3}.event-copy{font-size:10px;line-height:1.42;color:#3f3930}.event-site{display:block;margin-top:2px;color:#8a8173;font:8px system-ui,sans-serif}.event-idioms{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}.event-idiom-chip{padding:1px 6px;border-radius:9px;background:#efe8cf;border:1px solid rgba(109,90,31,.3);color:#7a6420;font:8.5px system-ui,sans-serif;white-space:nowrap;cursor:help}.event-idiom-chip:hover{background:#e3d7b2;border-color:rgba(109,90,31,.55)}
+  .idiom-tip{position:fixed;z-index:50;max-width:260px;padding:7px 10px;border-radius:7px;background:rgba(43,34,21,.96);color:#f5ecd6;font:11px/1.5 system-ui,sans-serif;box-shadow:0 6px 20px rgba(40,29,18,.35);pointer-events:none}.idiom-tip b{display:block;margin-bottom:2px;color:#f0c97a;font-size:11.5px}
   .event-cite{display:block;margin-top:4px;text-align:right;color:#9a9284;font:8.5px/1.5 system-ui,sans-serif;letter-spacing:.02em}.event-cite .cite-src{margin-left:10px}.event-cite .cite-src:first-child{margin-left:0}
   .person-event .event-copy>strong{display:block;font-size:10.5px;color:#332d25}.person-event .event-detail{display:block;margin-top:3px;color:#6d6458;font-size:9px;line-height:1.48;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.person-event.active .event-detail{display:block;-webkit-line-clamp:unset}.person-event .event-age{display:block;margin-top:3px;color:#a23d2d;font:700 8px system-ui,sans-serif}
   .chronicle-toggle{position:absolute;z-index:9;right:322px;top:47%;width:25px;height:58px;border:1px solid rgba(75,57,30,.22);border-right:0;border-radius:8px 0 0 8px;background:rgba(246,241,226,.94);box-shadow:-3px 2px 9px rgba(44,34,21,.1);font-size:18px;transition:right .25s ease,background .15s}.chronicle-toggle:hover{background:#fff9e9}.chronicle.closed+.chronicle-toggle{right:0}.chronicle.closed~.map-control-dock{right:18px}
@@ -119,12 +131,22 @@
         <filter id="paperNoise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feBlend in="SourceGraphic" in2="n" mode="multiply"/></filter>
         <radialGradient id="sea" cx="48%" cy="40%"><stop offset="0" stop-color="#dce6e3"/><stop offset="1" stop-color="#bacdce"/></radialGradient>
         <marker id="routeArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0 0.5 L9 5 L0 9.5 Z" fill="#a43f2c"/></marker>
+        <!-- Korea renders only where the China territory overlay does NOT claim land: white shows, black hides. -->
+        <mask id="koreaClip" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="760"><rect x="-200" y="-200" width="1600" height="1160" fill="#fff"/><path id="koreaClipCut" fill="#000" d=""/></mask>
+        <!-- Clips the OHM province lines to the base Korea territory fill, so coastal edges don't poke into the sea. -->
+        <clipPath id="koreaAdminClip" clipPathUnits="userSpaceOnUse"><path id="koreaAdminClipShape" d=""/></clipPath>
+        <clipPath id="japanAdminClip" clipPathUnits="userSpaceOnUse"><path id="japanAdminClipShape" d=""/></clipPath>
       </defs>
       <g class="mapworld" id="mapworld">
         <image class="terrain-relief" id="terrainRelief" href="../images/jiangshan-terrain-relief.webp" x="20" y="-10" width="1160" height="780" preserveAspectRatio="none"/>
         <g class="earth" id="earth" aria-label="世界地理底圖"></g>
         <g class="land" id="land" aria-hidden="true"></g>
         <g class="world" id="world" aria-label="周邊世界"></g>
+        <g class="korea" id="korea" mask="url(#koreaClip)" aria-label="朝鮮半島歷代政權"></g>
+        <g class="koreaAdmin" id="koreaAdmin" mask="url(#koreaClip)" clip-path="url(#koreaAdminClip)" aria-label="朝鮮半島歷代行政區劃"></g>
+        <g class="japan" id="japan" mask="url(#koreaClip)" aria-label="日本列島歷代政權"></g>
+        <g class="japanDomains" id="japanDomains" mask="url(#koreaClip)" clip-path="url(#japanAdminClip)" aria-label="日本江戶時代諸藩"></g>
+        <g class="japanAdmin" id="japanAdmin" mask="url(#koreaClip)" clip-path="url(#japanAdminClip)" aria-label="日本列島歷代行政區劃"></g>
         <g class="terrain" aria-hidden="true">
           <path d="M180 210 Q250 140 330 198 T495 182 T660 158"/><path d="M212 243 Q305 176 395 232 T574 213"/><path d="M250 520 Q340 448 436 500 T620 478 T778 492"/><path d="M405 285 Q478 240 548 276 T690 257"/>
         </g>
@@ -325,6 +347,15 @@
 </script>
 <script src="../js/three-kingdoms-data.js"></script>
 <script src="../js/jiangshan-persons-lore.js"></script>
+<script src="../js/jiangshan-state-lore.js"></script>
+<script src="../js/jiangshan-chunqiu-people.js"></script>
+<script src="../js/jiangshan-korea.js"></script>
+<script src="../js/jiangshan-korea-admin.js"></script>
+<script src="../js/jiangshan-korea-lore.js"></script>
+<script src="../js/jiangshan-japan.js"></script>
+<script src="../js/jiangshan-japan-admin.js"></script>
+<script src="../js/jiangshan-japan-lore.js"></script>
+<script src="../js/jiangshan-japan-domains.js"></script>
 <script src="../js/jiangshan-idioms.js"></script>
 <script src="../js/jiangshan-storylines.js"></script>
 <script src="../js/jiangshan-atlas-ui.js"></script>

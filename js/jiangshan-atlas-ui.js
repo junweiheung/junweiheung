@@ -48,7 +48,9 @@
   };
   // Merge upstream person lore (138 profiles with 小传/字号/生卒/别名/史源/行迹) imported from
   // jiangshan-map (GPL-3.0). Any id not already in PERSON_LABELS is added with its aliases.
-  const PERSON_LORE = window.PERSON_LORE || {};
+  // Merge imported upstream lore with the 春秋 figures added locally (左传/史记), so both get
+  // searchable labels, lifespans, 小传 and auto-populated event chronicles.
+  const PERSON_LORE = Object.assign({}, window.PERSON_LORE || {}, window.CHUNQIU_PEOPLE || {});
   Object.entries(PERSON_LORE).forEach(([id, p]) => {
     if (!PERSON_LABELS[id]) PERSON_LABELS[id] = [p.zh, ...(p.aliases || [])].filter((n, i, a) => n && a.indexOf(n) === i);
   });
@@ -144,7 +146,7 @@
     ? topojson.feature(window.__WORLD110M, window.__WORLD110M.objects.countries).features.filter((f) => {
       const b = d3.geoBounds(f); return b[1][0] >= 60 && b[0][0] <= 150 && b[1][1] >= 5 && b[0][1] <= 62;
     }) : [];
-  let yearIndex = 0, currentNames = [], regionEls = [], timer = null, resetTimer = null, scale = 1, tx = 0, ty = 0, drag = null, currentChronicleKey = '', selectedCountry = null, selectedPerson = null, searchMatches = [], searchActiveIndex = -1, activeIdiom = null;
+  let yearIndex = 0, currentNames = [], regionEls = [], timer = null, resetTimer = null, scale = 1, tx = 0, ty = 0, drag = null, currentChronicleKey = '', selectedCountry = null, selectedPerson = null, searchMatches = [], searchActiveIndex = -1, activeIdiom = null, activeEventIndex = -1;
 
   ['earth','land','world','regions','adminRegions','prefectures','labels','cities','lakes','rivers','hydroLabels','personRoute'].forEach((id) => { document.getElementById(id).innerHTML = ''; });
 
@@ -193,6 +195,19 @@
     if (!shape) return 0;
     const polys = shape.type === 'Polygon' ? [shape.coordinates] : shape.coordinates;
     return d3.sum(polys, (poly) => Math.abs(d3.polygonArea(poly[0].map(projection))));
+  }
+  function ringContains(ring, pt) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+      if (((yi > pt[1]) !== (yj > pt[1])) && (pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+  function shapeContains(shape, pt) {
+    if (!shape) return false;
+    const polys = shape.type === 'Polygon' ? [shape.coordinates] : shape.coordinates;
+    return polys.some((poly) => ringContains(poly[0], pt) && !poly.slice(1).some((hole) => ringContains(hole, pt)));
   }
   const riverLine = d3.line().curve(d3.curveCatmullRom.alpha(.5)).x((p) => projection(p)[0]).y((p) => projection(p)[1]);
   function colorFor(name, tint) {
@@ -245,13 +260,21 @@
     const personIdioms = IDIOMS_BY_PERSON.get(person.id) || [];
     if (personIdioms.length && events.length) {
       const bare = (s) => String(s).replace(/[，,、·]/g, '');
-      personIdioms.forEach((entry) => {
-        if (entry.year == null) return;
-        const target = events.reduce((best, e) => Math.abs(e.year - entry.year) < Math.abs(best.year - entry.year) ? e : best, events[0]);
-        if (!target || Math.abs(target.year - entry.year) > 1) return; // only attach to the event in that very year (±1)
+      const attach = (target, entry) => {
+        if (!target) return;
         if (!target.idioms) target.idioms = [];
-        // collapse punctuation-only variants (明修栈道暗度陈仓 vs 明修栈道，暗度陈仓)
         if (!target.idioms.some((i) => bare(i.idiom) === bare(entry.idiom))) target.idioms.push({ idiom: entry.idiom, note: entry.note });
+      };
+      personIdioms.forEach((entry) => {
+        if (entry.year != null) {
+          // dated idiom: attach to the nearest event (snap to the right one; up to a few years)
+          const target = events.reduce((best, e) => Math.abs(e.year - entry.year) < Math.abs(best.year - entry.year) ? e : best, events[0]);
+          attach(Math.abs(target.year - entry.year) <= 5 ? target : events[0], entry);
+        } else {
+          // undated idiom (e.g. 胯下之辱, 多多益善): anchor to the person's first event so it
+          // still shows *within* the chronicle rather than only in the top banner.
+          attach(events[0], entry);
+        }
       });
     }
     return events.sort((a, b) => a.year - b.year || (a.month || 0) - (b.month || 0));
@@ -334,8 +357,116 @@
     panel.classList.remove('closed'); $('#layers').classList.remove('panel-closed');
     toggle.textContent = '›'; toggle.setAttribute('aria-expanded', 'true'); toggle.setAttribute('aria-label', '收起大事記');
   }
+  // Milestones that are specifically about a given state (by name mention in headline/citation),
+  // within the chunqiu era. Gives each state its own event list.
+  // Lifespan of each tracked state [firstYear, lastYear] — bounds the event scan so a single
+  // char like 秦/齐/楚 doesn't wrongly match later dynasties' place/regime names.
+  const STATE_SPAN = {
+    '晋': [-1033, -376], '齐': [-1046, -221], '楚': [-1030, -223], '秦': [-770, -221],
+    '鲁': [-1043, -256], '郑': [-806, -375], '宋': [-1040, -286], '卫': [-1040, -209],
+    '吴': [-585, -473], '越': [-510, -334], '燕': [-1044, -222], '陈': [-1046, -478],
+    '蔡': [-1046, -447], '曹': [-1046, -487], '莒': [-1046, -431], '纪': [-1046, -690],
+    '莱': [-1046, -567], '邢': [-1046, -635], '许': [-1046, -375], '徐': [-1046, -512],
+    '中山': [-414, -296], '魏': [-403, -225], '赵': [-403, -222], '韩': [-403, -230],
+  };
+  function stateMilestones(name) {
+    if (!(window.STATE_LORE || {})[name]) return [];
+    const alt = { '晋': ['晉'], '齐': ['齊'], '郑': ['鄭'], '卫': ['衛'], '陈': ['陳'], '吴': ['吳'], '鲁': ['魯'], '赵': ['趙'], '韩': ['韓'], '燕': [] };
+    const needles = [name, ...(alt[name] || [])];
+    const span = STATE_SPAN[name] || [-1046, PRESENT_YEAR];
+    // Scan ALL eras within the state's lifespan so a state spanning 春秋→战国 shows its full arc.
+    const seen = new Set(), out = [];
+    dynasties.forEach((d) => (d.milestones || []).forEach((m) => {
+      if (!m.coord || m.year < span[0] || m.year > span[1]) return;
+      const hit = needles.some((n) => m.headline.includes(n)) || (m.cite || []).some((c) => needles.some((n) => c.includes(n)));
+      const k = m.year + ':' + m.headline;
+      if (hit && !seen.has(k)) { seen.add(k); out.push(m); }
+    }));
+    return out.sort((a, b) => a.year - b.year);
+  }
+  function updateStateChronicle(name, y, lore, events) {
+    $('#personProfile').hidden = true;
+    $('#chronicleBack').classList.add('show');
+    const years = events.length ? [events[0].year, events[events.length - 1].year] : [-770, -403];
+    $('#chronicleEra').textContent = name;
+    $('#chronicleRange').textContent = yearText(years[0]) + ' — ' + yearText(years[1]);
+    $('#chronicleBadge').textContent = '国别'; $('#chronicleSeat').textContent = name + '国 · 春秋列国';
+    $('#chronicleLink').textContent = '国史'; $('#chronicleSectionTitle').textContent = name + '国大事';
+    $('#chronicleSummary').textContent = lore || ('按《左传》《史记》所载' + name + '国相关史事编年。');
+    const key = 'state:' + name;
+    const eventList = $('#eventList');
+    if (currentChronicleKey !== key) {
+      currentChronicleKey = key; eventList.innerHTML = '';
+      if (!events.length) { const empty = document.createElement('div'); empty.className = 'search-empty'; empty.textContent = '暂无该国编年史事（仅存小传）'; eventList.appendChild(empty); }
+      events.forEach((m) => {
+        const button = document.createElement('button'); button.className = 'event-item'; button.dataset.year = m.year;
+        const eventYear = document.createElement('span'); eventYear.className = 'event-year'; eventYear.textContent = yearText(m.year) + ' 年';
+        const eventCopy = document.createElement('span'); eventCopy.className = 'event-copy'; eventCopy.textContent = m.headline;
+        if (m.site) { const site = document.createElement('small'); site.className = 'event-site'; site.textContent = m.site; eventCopy.appendChild(site); }
+        appendCitation(eventCopy, m.cite);
+        button.append(eventYear, eventCopy);
+        button.onclick = () => { render(yearIndexFor(m.year)); if (m.coord) focusCoordinate(m.coord, 2); };
+        eventList.appendChild(button);
+      });
+    }
+    const items = [...eventList.querySelectorAll('.event-item')];
+    let active = items[0] || null;
+    items.forEach((it) => { if (+it.dataset.year <= y) active = it; });
+    items.forEach((it) => it.classList.toggle('active', it === active));
+    if (active && !$('#chronicle').classList.contains('closed')) active.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+  }
+  function updateKoreaChronicle(name, y, lore, events, region) {
+    const r = region || { badge: '朝鲜半岛', fallback: '按《三国史记》《高丽史》《朝鲜王朝实录》等所载', keyPrefix: 'korea' };
+    $('#personProfile').hidden = true;
+    $('#chronicleBack').classList.add('show');
+    const years = events.length ? [events[0].year, events[events.length - 1].year] : [-2333, PRESENT_YEAR];
+    $('#chronicleEra').textContent = name;
+    $('#chronicleRange').textContent = yearText(years[0]) + ' — ' + yearText(years[1]);
+    $('#chronicleBadge').textContent = r.badge; $('#chronicleSeat').textContent = name + ' · 历代政权';
+    $('#chronicleLink').textContent = '国史'; $('#chronicleSectionTitle').textContent = name + '大事';
+    $('#chronicleSummary').textContent = lore || (r.fallback + name + '史事编年。');
+    const key = r.keyPrefix + ':' + name;
+    const eventList = $('#eventList');
+    if (currentChronicleKey !== key) {
+      currentChronicleKey = key; eventList.innerHTML = '';
+      if (!events.length) { const empty = document.createElement('div'); empty.className = 'search-empty'; empty.textContent = '暂无该政权编年史事（仅存小传）'; eventList.appendChild(empty); }
+      events.forEach((m) => {
+        const button = document.createElement('button'); button.className = 'event-item'; button.dataset.year = m.year;
+        const eventYear = document.createElement('span'); eventYear.className = 'event-year'; eventYear.textContent = yearText(m.year) + ' 年';
+        const eventCopy = document.createElement('span'); eventCopy.className = 'event-copy'; eventCopy.textContent = m.headline;
+        if (m.site) { const site = document.createElement('small'); site.className = 'event-site'; site.textContent = m.site; eventCopy.appendChild(site); }
+        appendCitation(eventCopy, m.cite);
+        button.append(eventYear, eventCopy);
+        button.onclick = () => { render(yearIndexFor(m.year)); if (m.coord) focusCoordinate(m.coord, 2); };
+        eventList.appendChild(button);
+      });
+    }
+    const items = [...eventList.querySelectorAll('.event-item')];
+    let active = items[0] || null;
+    items.forEach((it) => { if (+it.dataset.year <= y) active = it; });
+    items.forEach((it) => it.classList.toggle('active', it === active));
+    if (active && !$('#chronicle').classList.contains('closed')) active.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+  }
   function updateCountryChronicle(name, y) {
     $('#personProfile').hidden = true;
+    // Korean kingdoms carry their own lore + chronology (三国史记/高丽史/朝鲜王朝实录).
+    const koreaLore = (window.KOREA_LORE || {})[name];
+    const koreaEvents = ((window.KOREA_EVENTS || {})[name] || []).slice().sort((a, b) => a.year - b.year);
+    if (koreaLore || koreaEvents.length) { updateKoreaChronicle(name, y, koreaLore, koreaEvents); return; }
+    // Japanese periods carry their own lore + chronology (日本书纪/吾妻镜/信长公记等).
+    const japanLore = (window.JAPAN_LORE || {})[name];
+    const japanEvents = ((window.JAPAN_EVENTS || {})[name] || []).slice().sort((a, b) => a.year - b.year);
+    if (japanLore || japanEvents.length) { updateKoreaChronicle(name, y, japanLore, japanEvents, { badge: '日本列島', fallback: '按《日本书纪》《吾妻镜》《太平记》《信长公记》等所载', keyPrefix: 'japan' }); return; }
+    // Edo daimyo domains: no per-domain chronology, show a summary keyed off the domain name.
+    if ((window.JAPAN_DOMAINS || []).some((f) => f.title === name)) {
+      const lore = name + '是江户时代的大名领地（藩）之一。疆域为据《幕末期近世村领域数据》（CC BY-SA）村落坐标计算之泰森多边形近似，反映庆应四年（1868）旧高旧领之领分。';
+      updateKoreaChronicle(name, y, lore, [], { badge: '江戶諸藩', fallback: '', keyPrefix: 'han' }); return;
+    }
+    // If this state has its OWN recorded history (a 国别小传 and/or name-matched milestones),
+    // show that instead of the shared era phase text — so each 春秋 state reads differently.
+    const stateLore = (window.STATE_LORE || {})[name];
+    const stateEvents = stateMilestones(name);
+    if (stateLore || stateEvents.length) { updateStateChronicle(name, y, stateLore, stateEvents); return; }
     const run = countryRun(name, y);
     if (!run.length) { selectedCountry = null; updateChronicle(dynastyFor(y), y); return; }
     const first = run[0], last = run[run.length - 1], key = 'country:' + name + ':' + first.start + ':' + last.end;
@@ -372,7 +503,8 @@
     }
     selectedPerson = null; activeIdiom = null; d3.select('#personRoute').selectAll('*').remove();
     selectedCountry = name; currentChronicleKey = ''; openChronicle();
-    updateCountryChronicle(name, y); highlight(currentNames.includes(name) ? name : null);
+    const onMap = currentNames.includes(name) || regionEls.some((el) => el.dataset.power === name);
+    updateCountryChronicle(name, y); highlight(onMap ? name : null);
   }
 
   // Build a "据《X》卷N 《Y》卷M" citation line; renders nothing when there is no real source.
@@ -422,18 +554,26 @@
         const site = document.createElement('small'); site.className = 'event-site'; site.textContent = eraName(event.dynasty.title) + ' · ' + event.site; eventCopy.appendChild(site);
         if (event.idioms && event.idioms.length) {
           const idiomRow = document.createElement('span'); idiomRow.className = 'event-idioms';
-          event.idioms.forEach((it) => { const chip = document.createElement('span'); chip.className = 'event-idiom-chip'; chip.textContent = '典故 · ' + it.idiom; if (it.note) chip.title = it.note; idiomRow.appendChild(chip); });
+          event.idioms.forEach((it) => { const chip = document.createElement('span'); chip.className = 'event-idiom-chip'; chip.textContent = '典故 · ' + it.idiom; if (it.note) { chip.dataset.idiom = it.idiom; chip.dataset.note = it.note; } idiomRow.appendChild(chip); });
           eventCopy.appendChild(idiomRow);
         }
         appendCitation(eventCopy, event.source);
         button.append(eventYear, eventCopy);
-        button.onclick = () => { render(yearIndexFor(event.year)); focusCoordinate(event.coord, 2); };
+        button.onclick = () => { activeEventIndex = index; render(yearIndexFor(event.year)); focusCoordinate(event.coord, 2); };
         eventList.appendChild(button);
       });
     }
     const eventItems = [...eventList.querySelectorAll('.person-event')];
     let activeItem = eventItems[0] || null;
-    eventItems.forEach((item) => { if (+item.dataset.year <= y) activeItem = item; });
+    // Highlight by the year the timeline is at; but if the user explicitly clicked an event
+    // (recorded by index), honour that exact one — so same-year events don't steal each other's
+    // selection.
+    const clicked = activeEventIndex >= 0 ? eventItems.find((it) => +it.dataset.index === activeEventIndex) : null;
+    if (clicked && +clicked.dataset.year === y) {
+      activeItem = clicked;
+    } else {
+      eventItems.forEach((item) => { if (+item.dataset.year <= y) activeItem = item; });
+    }
     eventItems.forEach((item) => item.classList.toggle('active', item === activeItem));
     if (activeItem && !$('#chronicle').classList.contains('closed')) activeItem.scrollIntoView({ block:'nearest', behavior:'auto' });
   }
@@ -465,7 +605,9 @@
     const extra = arguments.length > 1 ? arguments[1] : null;
     activeIdiom = extra && typeof extra === 'object' ? extra : null;
     const focusYear = activeIdiom ? activeIdiom.year : (typeof extra === 'number' ? extra : null);
+    const switching = !selectedPerson || selectedPerson.id !== person.id;
     selectedCountry = null; selectedPerson = person; currentChronicleKey = ''; openChronicle(); highlight();
+    if (switching) activeEventIndex = -1; // don't carry a clicked-event highlight across people
     let target = events[0];
     if (focusYear != null) target = events.reduce((best, e) => Math.abs(e.year - focusYear) < Math.abs(best.year - focusYear) ? e : best, events[0]);
     render(yearIndexFor(target.year)); focusCoordinate(target.coord, 1.8);
@@ -627,13 +769,75 @@
     d3.select('#world').selectAll('text').data(nearbyLabels, (f) => f.title).join('text')
       .attr('class', 'world-label').attr('x', (f) => projection(f.anchor)[0]).attr('y', (f) => projection(f.anchor)[1]).text((f) => f.title);
 
+    // Korean peninsula: a standalone layer drawn by timeline year across every era (CC-BY Cliopatria data).
+    // Where the China territory overlay claims land, China wins: the Korea layer is masked out there.
+    const koreaStates = (window.KOREA_TERRITORY || []).filter((f) => y >= f.from && y <= f.to);
+    const chinaCut = polities.map((f) => shapePath(f.shape)).join(' ');
+    d3.select('#koreaClipCut').attr('d', chinaCut || 'M0 0');
+
+    // Base Cliopatria territory fill: one flat tint per state, always shown (no stroke, so no ghost coastline).
+    // Clickable + data-power so Korean kingdoms join the same selection/highlight ("pressing country") system.
+    const koreaAdmin = (window.KOREA_ADMIN || []).filter((f) => y >= f.from && y <= f.to);
+    d3.select('#korea').selectAll('path').data(koreaStates, (f) => f.title).join('path')
+      .attr('class', 'korea-region region').attr('d', (f) => shapePath(f.shape)).style('fill', (f) => f.tint).attr('data-power', (f) => f.title)
+      .on('click', (event, f) => { event.stopPropagation(); selectCountry(f.title, y); });
+    // Clip the province lines to the filled territory so OHM's looser coastline doesn't poke into the sea.
+    d3.select('#koreaAdminClipShape').attr('d', koreaStates.map((f) => shapePath(f.shape)).join(' ') || 'M0 0');
+    const koreaLabels = koreaStates.filter((f) => f.anchor && f.anchor[0] >= bounds.west && f.anchor[0] <= bounds.east && f.anchor[1] >= bounds.south && f.anchor[1] <= bounds.north
+      && !polities.some((c) => shapeContains(c.shape, f.anchor)));
+    d3.select('#korea').selectAll('text').data(koreaLabels, (f) => f.title).join('text')
+      .attr('class', 'korea-label').attr('x', (f) => projection(f.anchor)[0]).attr('y', (f) => projection(f.anchor)[1]).text((f) => f.title);
+
+    // Korean internal administrative divisions (provinces/commanderies): thin borders only, over the base fill.
+    d3.select('#koreaAdmin').selectAll('path').data(koreaAdmin, (f) => f.title + f.from).join('path')
+      .attr('class', 'korea-admin').attr('d', (f) => shapePath(f.shape));
+    const koreaAdminLabels = koreaAdmin.filter((f) => f.anchor && f.anchor[0] >= bounds.west && f.anchor[0] <= bounds.east && f.anchor[1] >= bounds.south && f.anchor[1] <= bounds.north
+      && !polities.some((c) => shapeContains(c.shape, f.anchor)));
+    d3.select('#koreaAdmin').selectAll('text').data(koreaAdminLabels, (f) => f.title + f.from).join('text')
+      .attr('class', 'korea-admin-label').attr('x', (f) => projection(f.anchor)[0]).attr('y', (f) => projection(f.anchor)[1]).text((f) => f.title);
+
+    // Japanese archipelago: same model as Korea (CC-BY Cliopatria territory + CC0 OHM admin lines).
+    // China still wins (shared #koreaClip mask); base fill has no stroke; admin lines clipped to the fill.
+    const japanStates = (window.JAPAN_TERRITORY || []).filter((f) => y >= f.from && y <= f.to);
+    const japanAdmin = (window.JAPAN_ADMIN || []).filter((f) => y >= f.from && y <= f.to);
+    // During the Edo era the domain layer fills Japan; hide the plain 江戶幕府 base fill then to avoid double-color.
+    const edoDomains = y >= 1603 && y <= 1868;
+    const japanBase = japanStates.filter((f) => !(edoDomains && f.title === '江戶幕府'));
+    d3.select('#japan').selectAll('path').data(japanBase, (f) => f.title).join('path')
+      .attr('class', 'japan-region region').attr('d', (f) => shapePath(f.shape)).style('fill', (f) => f.tint).attr('data-power', (f) => f.title)
+      .on('click', (event, f) => { event.stopPropagation(); selectCountry(f.title, y); });
+    d3.select('#japanAdminClipShape').attr('d', japanStates.map((f) => shapePath(f.shape)).join(' ') || 'M0 0');
+    const japanLabels = japanStates.filter((f) => f.anchor && f.anchor[0] >= bounds.west && f.anchor[0] <= bounds.east && f.anchor[1] >= bounds.south && f.anchor[1] <= bounds.north
+      && !polities.some((c) => shapeContains(c.shape, f.anchor)));
+    d3.select('#japan').selectAll('text').data(japanLabels, (f) => f.title).join('text')
+      .attr('class', 'japan-label').attr('x', (f) => projection(f.anchor)[0]).attr('y', (f) => projection(f.anchor)[1]).text((f) => f.title);
+
+    d3.select('#japanAdmin').selectAll('path').data(japanAdmin, (f) => f.title + f.from).join('path')
+      .attr('class', 'japan-admin').attr('d', (f) => shapePath(f.shape));
+    const japanAdminLabels = japanAdmin.filter((f) => f.anchor && f.anchor[0] >= bounds.west && f.anchor[0] <= bounds.east && f.anchor[1] >= bounds.south && f.anchor[1] <= bounds.north
+      && !polities.some((c) => shapeContains(c.shape, f.anchor)));
+    d3.select('#japanAdmin').selectAll('text').data(japanAdminLabels, (f) => f.title + f.from).join('text')
+      .attr('class', 'japan-admin-label').attr('x', (f) => projection(f.anchor)[0]).attr('y', (f) => projection(f.anchor)[1]).text((f) => f.title);
+
+    // Edo-period daimyo domains (藩), computed from Kyudaka village data (CC BY-SA). Shown only during the
+    // Edo era (1603-1868) as the internal division of the 江戶幕府 territory; clickable like other polities.
+    const edoActive = y >= 1603 && y <= 1868 && japanStates.some((f) => f.title === '江戶幕府');
+    const domains = edoActive ? (window.JAPAN_DOMAINS || []) : [];
+    d3.select('#japanDomains').selectAll('path').data(domains, (f) => f.title).join('path')
+      .attr('class', 'japan-domain region').attr('d', (f) => shapePath(f.shape)).style('fill', (f) => f.tint).attr('data-power', (f) => f.title)
+      .on('click', (event, f) => { event.stopPropagation(); selectCountry(f.title, y); });
+    const domainLabels = domains.filter((f) => f.anchor && f.anchor[0] >= bounds.west && f.anchor[0] <= bounds.east && f.anchor[1] >= bounds.south && f.anchor[1] <= bounds.north
+      && !polities.some((c) => shapeContains(c.shape, f.anchor)));
+    d3.select('#japanDomains').selectAll('text').data(domainLabels, (f) => f.title).join('text')
+      .attr('class', 'japan-domain-label').attr('x', (f) => projection(f.anchor)[0]).attr('y', (f) => projection(f.anchor)[1]).text((f) => f.title);
+
     // 春秋 has no surveyed borders; render the major states as faint, borderless influence zones
     // so the state point-markers (capitals + 诸侯国) read as the real actors on top.
     const faintTerritory = d.key === 'chunqiu';
     d3.select('#regions').selectAll('path').data(polities, (f) => f.title).join('path')
       .attr('class', 'region' + (faintTerritory ? ' zone' : '')).attr('d', (f) => shapePath(f.shape)).style('fill', (f) => f._color).attr('data-power', (f) => f.title)
       .on('click', (event, f) => { event.stopPropagation(); selectCountry(f.title, y); });
-    regionEls = [...document.querySelectorAll('#regions .region')];
+    regionEls = [...document.querySelectorAll('#regions .region'), ...document.querySelectorAll('#korea .region'), ...document.querySelectorAll('#japan .region'), ...document.querySelectorAll('#japanDomains .region')];
 
     const administrativeRegions = (snap.regions || []).length ? snap.regions : d.key === 'prc'
       ? landProvinces.filter((province) => String(province.code) !== '100000_JD').map((province) => ({ title: province.title, shape: { type: 'MultiPolygon', coordinates: province.rings } })) : [];
@@ -657,13 +861,18 @@
     const kindRank = { capital: 6, state: 5, town: 1 };
     const rank = (f) => f._capital ? 6 : (f.kind ? kindRank[f.kind] : (f._fortress ? 3 : f.tier === 1 ? 2 : 0)) || 0;
     const settlements = (d.settlements || []).filter((f) => isPresent(f, y))
-      // Drop 会盟/会见/战场 event points from the map: they are events (on the timeline),
-      // not settlements, and clutter the 春秋 map. Keep only real places.
-      .filter((f) => !(f.kind === 'meet' || f.kind === 'battle'))
+      // 春秋: the colored territories already carry each state's NAME label, so the state/town
+      // dots are redundant/cluttering. Show only capital seats (都城), and drop even those whose
+      // name just repeats the territory label (曹/息/蔡/吴…). Other eras: drop only 会盟/战场 points.
+      .filter((f) => {
+        if (d.key !== 'chunqiu') return !(f.kind === 'meet' || f.kind === 'battle');
+        if (f.kind !== 'capital') return false;
+        const st = ((f.remark || '').match(/^([^国]+)国/) || [])[1];
+        return f.ancient !== st; // hide capital dot when it duplicates the state-name label
+      })
       .map((f) => Object.assign({}, f, { _capital:isCapitalAt(f, y), _fortress:isMilitarySite(f) }))
       .sort((a, b) => rank(b) - rank(a)).slice(0, settlementCap)
-      // 春秋: keep all polity seats (capital+state) primary; others reveal on zoom.
-      .map((f, i) => Object.assign(f, { _secondary: d.key === 'chunqiu' ? !(f._capital || f.kind === 'state') && i >= 12 : i >= 12 }));
+      .map((f, i) => Object.assign(f, { _secondary: d.key === 'chunqiu' ? false : i >= 12 }));
     const city = d3.select('#cities').selectAll('g').data(settlements, (f) => f.ancient).join('g')
       .attr('class', (f) => 'city' + (f._capital ? ' capital' : '') + (f._fortress && !f._capital ? ' fortress' : '') + (f.kind ? ' k-' + f.kind : '') + (f._secondary ? ' secondary' : '')).attr('data-name', (f) => f.ancient)
       .attr('transform', (f) => 'translate(' + projection(f.coord).join(' ') + ')');
@@ -729,7 +938,8 @@
       b.onmouseenter = () => highlight(name); b.onmouseleave = () => highlight(selectedCountry && currentNames.includes(selectedCountry) ? selectedCountry : null); b.onclick = () => selectCountry(name); legend.appendChild(b);
     });
     const neighborKey = document.createElement('button'); neighborKey.className = 'neighbor-key'; neighborKey.innerHTML = '<span class="swatch"></span>同期周邊政權'; legend.appendChild(neighborKey);
-    highlight(selectedCountry && currentNames.includes(selectedCountry) ? selectedCountry : null);
+    const selOnMap = selectedCountry && (currentNames.includes(selectedCountry) || regionEls.some((el) => el.dataset.power === selectedCountry));
+    highlight(selOnMap ? selectedCountry : null);
     renderPersonRoute(selectedPerson, y);
   }
 
@@ -742,6 +952,9 @@
     if (!person) { layer.selectAll('*').remove(); return; }
     const events = personEvents(person).filter((event) => event.coord);
     let activeIndex = 0; events.forEach((event, index) => { if (event.year <= y) activeIndex = index; });
+    // If the user clicked a specific event (same year as the timeline), make the route's active
+    // stop that exact one — so same-year events select the right stop and the right prev→current leg.
+    if (activeEventIndex >= 0 && events[activeEventIndex] && events[activeEventIndex].year === y) activeIndex = activeEventIndex;
     // Show only the current leg: previous stop -> current stop, joined by one solid arrow.
     // Keep each stop's real journey position so labels show the true step number.
     const prevIndex = activeIndex > 0 ? activeIndex - 1 : -1;
@@ -827,11 +1040,14 @@
       const compact = label.classList.contains('compact'), baseSize = compact ? 7.5 : 15.5, baseStroke = compact ? 1.3 : 1.8;
       label.style.fontSize = (baseSize * polityFactor).toFixed(2) + 'px'; label.style.strokeWidth = (baseStroke * polityFactor).toFixed(2) + 'px';
     });
+    document.querySelectorAll('.korea-label, .japan-label').forEach((label) => {
+      label.style.fontSize = (9 * polityFactor).toFixed(2) + 'px'; label.style.strokeWidth = (1.5 * polityFactor).toFixed(2) + 'px';
+    });
     document.querySelectorAll('.world-label').forEach((label) => { label.style.fontSize = (8 * contextFactor).toFixed(2) + 'px'; label.style.strokeWidth = (1.5 * contextFactor).toFixed(2) + 'px'; });
     document.querySelectorAll('.hydro-label').forEach((label) => { label.style.fontSize = (6.7 * contextFactor).toFixed(2) + 'px'; label.style.strokeWidth = (1.25 * contextFactor).toFixed(2) + 'px'; });
     updatePersonMarkerScale();
 
-    const prefectureLabels = [...document.querySelectorAll('.prefecture-label')];
+    const prefectureLabels = [...document.querySelectorAll('.prefecture-label'), ...document.querySelectorAll('.korea-admin-label'), ...document.querySelectorAll('.japan-admin-label'), ...document.querySelectorAll('.japan-domain-label')];
     if (scale < 2.15) { prefectureLabels.forEach((label) => { label.style.display = 'none'; }); return; }
     const prefFactor = 1 / Math.pow(scale, .9), visualFont = 6.4 * prefFactor * scale;
     const accepted = [], maxLabels = Math.min(105, Math.floor(35 + (scale - 2.15) * 28));
@@ -879,6 +1095,30 @@
     const r = stage.getBoundingClientRect(); tx = drag.tx + dx * 1200 / r.width; ty = drag.ty + dy * 760 / r.height; applyTransform();
   });
   stage.addEventListener('pointerup', () => { drag = null; }); stage.addEventListener('pointercancel', () => { drag = null; });
+
+  // Floating tooltip for idiom chips (a single body-level node, so it is never clipped by
+  // the scrolling chronicle panel). Shows the idiom's note on hover.
+  const idiomTip = document.createElement('div'); idiomTip.className = 'idiom-tip'; idiomTip.hidden = true; document.body.appendChild(idiomTip);
+  function positionTip(x, y) {
+    const pad = 12, w = idiomTip.offsetWidth, h = idiomTip.offsetHeight;
+    let left = x + 14, top = y + 14;
+    if (left + w > innerWidth - pad) left = x - w - 14;
+    if (top + h > innerHeight - pad) top = y - h - 14;
+    idiomTip.style.left = Math.max(pad, left) + 'px'; idiomTip.style.top = Math.max(pad, top) + 'px';
+  }
+  document.addEventListener('mouseover', (e) => {
+    const chip = e.target.closest && e.target.closest('.event-idiom-chip');
+    if (!chip || !chip.dataset.note) return;
+    idiomTip.innerHTML = '';
+    const h = document.createElement('b'); h.textContent = chip.dataset.idiom || ''; idiomTip.appendChild(h);
+    idiomTip.appendChild(document.createTextNode(chip.dataset.note));
+    idiomTip.hidden = false; positionTip(e.clientX, e.clientY);
+  });
+  document.addEventListener('mousemove', (e) => { if (!idiomTip.hidden) positionTip(e.clientX, e.clientY); });
+  document.addEventListener('mouseout', (e) => {
+    const chip = e.target.closest && e.target.closest('.event-idiom-chip');
+    if (chip) idiomTip.hidden = true;
+  });
 
   render(0);
 })();
