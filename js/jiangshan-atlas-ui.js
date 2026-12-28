@@ -627,8 +627,11 @@
     d3.select('#world').selectAll('text').data(nearbyLabels, (f) => f.title).join('text')
       .attr('class', 'world-label').attr('x', (f) => projection(f.anchor)[0]).attr('y', (f) => projection(f.anchor)[1]).text((f) => f.title);
 
+    // 春秋 has no surveyed borders; render the major states as faint, borderless influence zones
+    // so the state point-markers (capitals + 诸侯国) read as the real actors on top.
+    const faintTerritory = d.key === 'chunqiu';
     d3.select('#regions').selectAll('path').data(polities, (f) => f.title).join('path')
-      .attr('class', 'region').attr('d', (f) => shapePath(f.shape)).style('fill', (f) => f._color).attr('data-power', (f) => f.title)
+      .attr('class', 'region' + (faintTerritory ? ' zone' : '')).attr('d', (f) => shapePath(f.shape)).style('fill', (f) => f._color).attr('data-power', (f) => f.title)
       .on('click', (event, f) => { event.stopPropagation(); selectCountry(f.title, y); });
     regionEls = [...document.querySelectorAll('#regions .region')];
 
@@ -650,17 +653,25 @@
 
     // 春秋 carries a dense 100+-state point layer (QuinnyXu/chunqiu, MIT); show more of it.
     const settlementCap = d.key === 'chunqiu' ? 120 : 32;
+    // Rank by salience: capital/诸侯国 highest (polities), towns next.
+    const kindRank = { capital: 6, state: 5, town: 1 };
+    const rank = (f) => f._capital ? 6 : (f.kind ? kindRank[f.kind] : (f._fortress ? 3 : f.tier === 1 ? 2 : 0)) || 0;
     const settlements = (d.settlements || []).filter((f) => isPresent(f, y))
+      // Drop 会盟/会见/战场 event points from the map: they are events (on the timeline),
+      // not settlements, and clutter the 春秋 map. Keep only real places.
+      .filter((f) => !(f.kind === 'meet' || f.kind === 'battle'))
       .map((f) => Object.assign({}, f, { _capital:isCapitalAt(f, y), _fortress:isMilitarySite(f) }))
-      .sort((a, b) => (b._capital ? 5 : b._fortress ? 3 : b.tier === 1 ? 2 : 0) - (a._capital ? 5 : a._fortress ? 3 : a.tier === 1 ? 2 : 0)).slice(0, settlementCap)
-      .map((f, i) => Object.assign(f, { _secondary: i >= 12 }));
+      .sort((a, b) => rank(b) - rank(a)).slice(0, settlementCap)
+      // 春秋: keep all polity seats (capital+state) primary; others reveal on zoom.
+      .map((f, i) => Object.assign(f, { _secondary: d.key === 'chunqiu' ? !(f._capital || f.kind === 'state') && i >= 12 : i >= 12 }));
     const city = d3.select('#cities').selectAll('g').data(settlements, (f) => f.ancient).join('g')
-      .attr('class', (f) => 'city' + (f._capital ? ' capital' : '') + (f._fortress && !f._capital ? ' fortress' : '') + (f._secondary ? ' secondary' : '')).attr('data-name', (f) => f.ancient)
+      .attr('class', (f) => 'city' + (f._capital ? ' capital' : '') + (f._fortress && !f._capital ? ' fortress' : '') + (f.kind ? ' k-' + f.kind : '') + (f._secondary ? ' secondary' : '')).attr('data-name', (f) => f.ancient)
       .attr('transform', (f) => 'translate(' + projection(f.coord).join(' ') + ')');
     city.selectAll('*').remove();
     city.append('circle').attr('class','city-dot').attr('r', 2.1);
     city.append('path').attr('class','city-capital').attr('d','M0-4.1L4.1 0 0 4.1-4.1 0Z M0-1.6A1.6 1.6 0 1 0 0 1.6 1.6 1.6 0 1 0 0-1.6Z').attr('fill-rule','evenodd');
     city.append('path').attr('class','city-fortress').attr('d','M-4 3.5V-2H-2.5V-4H-1V-2H1V-4H2.5V-2H4V3.5Z M-1 3.5V1A1 1 0 0 1 1 1V3.5Z').attr('fill-rule','evenodd');
+    city.append('circle').attr('class','city-state').attr('r', 3);
     city.append('text').attr('x', 5.2).attr('y', 2.5).text((f) => f.ancient);
     updateLabelScale();
 
@@ -808,7 +819,7 @@
     document.querySelectorAll('.city').forEach((city) => {
       const capital = city.classList.contains('capital'), fortress = city.classList.contains('fortress'), circle = city.querySelector('.city-dot'), label = city.querySelector('text');
       if (circle) circle.setAttribute('r', ((capital ? 3 : 2.1) * factor).toFixed(2));
-      city.querySelectorAll('.city-capital,.city-fortress').forEach((icon) => icon.setAttribute('transform','scale(' + factor.toFixed(3) + ')'));
+      city.querySelectorAll('.city-capital,.city-fortress,.city-state').forEach((icon) => icon.setAttribute('transform','scale(' + factor.toFixed(3) + ')'));
       if (label) { label.style.fontSize = ((capital ? 8.5 : fortress ? 7.8 : 7.4) * factor).toFixed(2) + 'px'; label.style.strokeWidth = (1.65 * factor).toFixed(2) + 'px'; label.setAttribute('x', ((capital || fortress ? 5.8 : 5.2) * factor).toFixed(2)); label.setAttribute('y', (2.5 * factor).toFixed(2)); }
     });
     const polityFactor = 1 / Math.pow(scale, .48), contextFactor = 1 / Math.pow(scale, .78);

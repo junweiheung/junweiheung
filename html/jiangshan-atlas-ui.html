@@ -52,12 +52,15 @@
   .river.minor{stroke-width:.62;opacity:.43}.hydro-label{text-anchor:middle;fill:#497a94;paint-order:stroke;stroke:rgba(238,234,222,.84);stroke-width:1.25px;font-size:6.7px;font-style:italic;letter-spacing:.08em;pointer-events:none}.hydro-label.minor{display:none}.mapworld.detail .hydro-label.minor{display:block}
   .region{fill-opacity:.64;stroke:rgba(63,52,38,.68);stroke-width:1.05;stroke-linejoin:round;stroke-linecap:round;filter:saturate(.72);transition:fill .5s ease,fill-opacity .2s ease,filter .2s ease;vector-effect:non-scaling-stroke;cursor:pointer}
   .region:hover{fill-opacity:.78;filter:saturate(.86) brightness(1.04);stroke:#3f3528;stroke-width:1.35}.region.dim{opacity:.34;filter:saturate(.32) brightness(1.08)}.region.hot{opacity:1;fill-opacity:.82;filter:saturate(.9) brightness(1.04) drop-shadow(0 2px 2px rgba(49,38,23,.15))}
+  .region.zone{fill-opacity:.52;stroke:rgba(255,250,235,.55);stroke-width:.6;filter:saturate(.82)}.region.zone:hover{fill-opacity:.66;stroke:rgba(90,70,40,.5);stroke-width:.9;filter:saturate(.95)}.region.zone.hot{fill-opacity:.72}
   .admin-region{fill:none;stroke:rgba(59,50,38,.46);stroke-width:.72;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
   .prefecture{fill:none;stroke:rgba(68,58,43,.38);stroke-width:.46;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
   .prefecture-label{display:none;text-anchor:middle;fill:#332d23;paint-order:stroke;stroke:#eadfbe;stroke-width:1.4px;font-size:6.4px;pointer-events:none}
   .ghost{fill:none;stroke:#8f493b;stroke-width:.9;stroke-dasharray:5 4;opacity:.48;vector-effect:non-scaling-stroke}
   .maplabel{text-anchor:middle;pointer-events:none;fill:#342f27;paint-order:stroke;stroke:rgba(239,233,217,.82);stroke-width:1.8px;font-size:15.5px;font-weight:650;letter-spacing:.13em}.maplabel.compact{font-size:7.5px;letter-spacing:.04em;font-family:system-ui,sans-serif;font-weight:700}
   .city{cursor:pointer}.city .city-dot{fill:#372e23;stroke:#f5ead0;stroke-width:1.15;vector-effect:non-scaling-stroke}.city text{font-size:7.4px;fill:#342d23;paint-order:stroke;stroke:#f0e5c9;stroke-width:1.65px;pointer-events:none}.city.capital text{font-size:8.5px;font-weight:700}.city .city-capital,.city .city-fortress{display:none;vector-effect:non-scaling-stroke}.city.capital .city-dot{display:none}.city.capital .city-capital{display:block;fill:#fff4d8;stroke:#b64231;stroke-width:1.35}.city.fortress .city-dot{display:none}.city.fortress .city-fortress{display:block;fill:#a63f2f;stroke:#fff0d2;stroke-width:1.1;stroke-linejoin:round}.city.fortress text{font-weight:700;fill:#6d3027}
+  .city .city-state{display:none;vector-effect:non-scaling-stroke}
+  .city.k-state .city-dot{display:none}.city.k-state .city-state{display:block;fill:#f3ead4;stroke:#7a5a2e;stroke-width:1.5}.city.k-state text{font-weight:700;fill:#5c4420}
   .person-leg{fill:none;stroke:#a43f2c;stroke-width:2.6;stroke-linecap:round;opacity:.95;vector-effect:non-scaling-stroke;pointer-events:none;marker-end:url(#routeArrow)}
   .person-stop{cursor:pointer}.person-stop circle{fill:#f5ead2;stroke:#9f3d2d;stroke-width:2;vector-effect:non-scaling-stroke}.person-stop text{fill:#8f3427;stroke:none!important;font:700 6px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
   .person-stop.leg circle{stroke:#a83f2d;stroke-width:2.4}
@@ -223,6 +226,7 @@
 <script src="../js/jiangshan-china-geo-data.js"></script>
 <script src="../private/jiangshan-atlas-snapshots.js"></script>
 <script src="../js/jiangshan-preqin-snapshots.js"></script>
+<script src="../js/jiangshan-chunqiu-territory.js"></script>
 <script type="text/plain" id="legacy-atlas-prototype">
 (() => {
   const phases = [
