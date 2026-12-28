@@ -222,3 +222,9 @@ table.tk-novel td:first-child{width:auto}
 .tk-clanspan{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:16px;background:linear-gradient(90deg,#4f8a55 0 33.3%,#c2412d 0 66.6%,#3e6aa8 0) top/100% 3px no-repeat,#fff;font-size:15px}
 @media(max-width:640px){.tk-clanpanel{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.tk-clanind{transition:none}}
+/* next-ruler button on the card where a reign ends (three-kingdoms only) */
+.tk-step .tk-next{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 14px 6px 6px;border:1.5px solid var(--nc);border-radius:999px;background:#fff;color:var(--ink);font-family:var(--sans);font-size:14px;font-weight:700;line-height:1.3;cursor:pointer;max-width:100%;text-align:left}
+.tk-step .tk-next .tk-av{width:28px;height:28px;font-size:14px;flex:none;background:var(--nc)}
+.tk-step .tk-next:hover{background:var(--nc);color:#fff}
+.tk-step .tk-next:focus-visible{outline:2px solid var(--nc);outline-offset:2px}
+.tk-person:focus{outline:none}

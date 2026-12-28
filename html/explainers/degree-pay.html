@@ -48,9 +48,10 @@
     <a href="#s3">3. Same degree, different school</a>
     <a href="#s4">4. Seven years of graduates</a>
     <a href="#s5">5. Across the water: Australia</a>
-    <a href="#s6">6. How the map is drawn</a>
-    <a href="#s7">7. What it can't tell you</a>
-    <a href="#s8">8. Every programme</a>
+    <a href="#s6">6. Further afield: China</a>
+    <a href="#s7">7. How the map is drawn</a>
+    <a href="#s8">8. What it can't tell you</a>
+    <a href="#s9">9. Every programme</a>
     <a href="#sources">Sources</a>
   </aside>
 
@@ -188,7 +189,35 @@
   <p class="t"><b>Converting the money is where care is needed.</b> At 2025's average exchange rate, Australia's all-fields median of A$77,000 a year is about S$5,410 a month, above Singapore's S$4,600. But the two countries take very different amounts out of a pay packet. On A$77,000, an Australian paid about a fifth in income tax and the 2% Medicare levy in 2024–25, leaving about S$4,320 a month<sup class="fn"><a href="#src-10" id="ref-10">10</a></sup>. Singapore's income tax is light, about S$64 a month on S$4,600, but 20% of pay goes into the graduate's CPF account, so about S$3,620 reaches the bank<sup class="fn"><a href="#src-11" id="ref-11">11</a></sup>. That CPF money is still the graduate's, saved for a home, health care and retirement, which is why the <b>S$ in hand</b> view shows the gap narrowing rather than closing. Australian employers also pay superannuation, a pension saving, on top of salary, and graduates with a government student loan repay part of their income through the tax system; the chart leaves out both.</p>
   <p class="t"><b>The surveys also count differently.</b> Singapore counts only permanent jobs and contracts of a year or more, Australia any job of 35 hours or more; and Australia's figure covers domestic graduates of every age, including people who studied part-time while already working. Prices differ too. By the World Bank's 2025 measure, A$1 spent in Australia buys about what S$0.70 buys in Singapore, well below the S$0.84 a bank would give for it<sup class="fn"><a href="#src-12" id="ref-12">12</a></sup>. On that basis Australia's median graduate takes home the equivalent of about S$3,590 a month, much the same as Singapore's S$3,620. The <b>At SG prices</b> view shows this; but it is a national average basket, rents are hard to measure, and a graduate's spending is not the average household's, so read it as a rough guide, not a verdict on which country pays better. Australia also changed how it counts job-seekers in 2025, which by its own estimate lifted the undergraduate full-time rate by 3.5 to 4.5 points, so its 2025 rates can't be set against earlier years.</p>
 
-  <h2 id="s6"><span class="n">Part 6</span>How the map is drawn</h2>
+  <h2 id="s6"><span class="n">Part 6</span>Further afield: China</h2>
+  <p class="t">China runs the largest graduate survey of all. The research firm <b>MyCOS</b> (麦可思) tracks a sample of about 200,000 fresh graduates each year and publishes a national <i>Chinese Undergraduate Employment Report</i>, which newspapers and universities treat as the benchmark. It reports by <b>major</b>, not by university, so each dot below is one subject across the whole country, for the class of 2024, measured about six months out<sup class="fn"><a href="#src-14" id="ref-14">14</a></sup>. This is an independent visualization of figures in the published report, not a MyCOS chart or an official MyCOS product.</p>
+  <p class="t">The horizontal measure is not quite the same thing as Singapore's or Australia's. MyCOS publishes the <b>outcome implementation rate</b> (毕业去向落实率), which is broader than full-time work: it counts employed work, freelance and own-account work, starting a business, enlisting, and going on to postgraduate study. A fifth of each class, more than go into any single field of work, carries straight on to a master's. So read the x-axis as "settled on a destination", a China-specific benchmark, not a like-for-like employment rate.</p>
+
+  <figure class="fig rv dp-wide" id="cnFig">
+    <div class="ft" id="cnTitle">China: 83 majors, with estimates marked</div>
+    <div class="fs" id="cnSub">Class of 2024 · 17 majors with both measures published · every dot the same size</div>
+    <div class="dp-ctl dp-ctl-map">
+      <div class="dp-row">
+        <div class="dp-grp"><span class="lab">Data</span><div class="seg" id="cnDataSeg"><button type="button" data-v="matched" aria-pressed="true">17 matched</button><button type="button" data-v="all" aria-pressed="false">All 83, rough estimates</button></div></div>
+        <div class="dp-grp"><span class="lab">Pay</span><div class="seg" id="cnPaySeg"><button type="button" data-v="rmb" aria-pressed="true">¥ a month</button><button type="button" data-v="sg" aria-pressed="false">S$ a month</button><button type="button" data-v="ppp" aria-pressed="false">At China prices</button></div></div>
+        <div class="dp-grp"><span class="lab">Labels</span><div class="seg" id="cnLabSeg"><button type="button" data-v="off" aria-pressed="true">Off</button><button type="button" data-v="on" aria-pressed="false">On</button></div></div>
+      </div>
+    </div>
+    <div class="dp-stage" id="cnStage">
+      <svg id="cnSvg" role="img" aria-labelledby="cnDesc"><desc id="cnDesc">Scatter chart of undergraduate majors from China's MyCOS report for the class of 2024, with outcome implementation rate on the horizontal axis and average monthly income on the vertical axis. The default view shows the 17 majors published in both source tables. An optional exploratory view shows all 83 majors from either table; 66 hollow dots use the published broad-field average as a rough estimate for the missing measure.</desc></svg>
+      <div class="dp-tip" id="cnTip" hidden></div>
+    </div>
+    <div class="cn-quality" aria-label="Data completeness key"><span><i class="own"></i>Both values reported for the major</span><span><i class="filled"></i>One value is a rough broad-field estimate</span></div>
+    <div class="dp-legend" id="cnLegend"></div>
+    <p class="dp-read" id="cnRead" aria-live="polite"></p>
+    <figcaption><b>Published data:</b> MyCOS Research Institute, <i>2025 Chinese Undergraduate Employment Report</i>, Tables 2-8, 4-1 and 4-7. MyCOS reports outcome rates for the 50 majors with the most graduates and income for the 50 highest-income majors; only 17 appear in both tables. <b>This page's transformation:</b> the default plots those 17 reported pairs. <b>All 83, rough estimates</b> combines both lists; every hollow dot retains its reported major-level figure on one axis and uses the report's broad-field average (学科门类) on the other. It is an explicitly marked estimate, not a salary or outcome rate reported for that major. English labels, faculty colours and currency conversions are also this page's work. Income is average monthly cash income, not a median. Singapore-dollar views use the Monetary Authority of Singapore's 2025 average exchange rate (about S$0.188 per yuan) or World Bank consumption purchasing-power factors (about S$0.256 per yuan)<sup class="fn"><a href="#src-15" id="ref-15">15</a></sup>. MyCOS and the publisher retain copyright in the source report; this independent visualization is not affiliated with or endorsed by them.</figcaption>
+  </figure>
+
+  <p class="t"><b>Engineering and technology own the top of the chart.</b> The highest-paid majors are information security (¥7,599 a month), microelectronics, electronic science, automation and software engineering, all between ¥7,000 and ¥7,600, and all well above the national ¥6,199. The highest outcome rates are the hands-on engineering trades: electrical engineering and its automation settled 95.7% of graduates, mechatronics 95.3%, mechanical design 94.7%. This is the mirror image of Singapore, where computing pays most but engineering specialisms sit lower on employment, and it reflects China's manufacturing base soaking up engineers.</p>
+  <p class="t"><b>Law has the lowest published outcome rate.</b> At 74.6%, it is more than twelve points under the national figure and far below Singapore's law graduates. MyCOS does not publish law's overall class-of-2024 salary in its top-50 income table, so its hollow dot uses the law-field average only as a rough guide. The same caveat applies to several arts and humanities majors that appear only in the outcome-rate table.</p>
+  <p class="t"><b>The money looks smaller until prices are taken into account.</b> At the exchange rate, China's national ¥6,199 a month is about S$1,164, roughly a quarter of Singapore's S$4,600. But a yuan buys far more in China than the exchange rate suggests. On the <b>At China prices</b> view, which converts at what each currency actually buys, the same ¥6,199 is worth about S$1,587 in Singapore terms. It is still well below Singapore and Australia, but the gap is a good deal smaller than the headline numbers, and neither figure here has had tax or social-insurance contributions taken off.</p>
+
+  <h2 id="s7"><span class="n">Part 7</span>How the map is drawn</h2>
   <p class="t"><b>Bubble size.</b> The survey doesn't say how many graduates each figure rests on, only the share who replied. So each bubble is sized by an estimate: the programme's average yearly intake over the last four admission years, AY2022/23 to AY2025/26, taken from a published spreadsheet of university admissions<sup class="fn"><a href="#src-13" id="ref-13">13</a></sup>, multiplied by the course's response rate. NUS Arts &amp; Social Sciences, with an intake near 1,500, works out at about 1,085 respondents; SMU's Computing &amp; Law, at about 23.</p>
   <p class="t">That's a 46-fold spread, and the map draws it as it is: a bubble's area is in proportion to its respondents, so NUS Arts &amp; Social Sciences really does cover 46 times the ink of SMU's Computing &amp; Law. Shrinking the big bubbles (a logarithmic scale) would make every programme look roughly the same size and hide where most graduates actually are. The smallest bubbles get a minimum size so they don't vanish, and each has a wider invisible target so it is still easy to tap.</p>
 
@@ -198,7 +227,7 @@
   <p class="t"><b>One faculty at a time.</b> Choose a field from the <b>Faculty</b> menu and the weighted-median lines move to that field's middle graduate across all three universities, with the all-graduate lines left faintly behind. Engineering's middle graduate, for instance, is at 73.3% and S$4,700; computing's is at 83.4% and S$5,700. That answers a fairer question for a student who has already chosen a field: is this engineering course above or below the typical engineering graduate? Some fields are thin. Law has two programmes and Arts &amp; Music one, so their "middle" is simply one of those programmes. Education &amp; Sport has three, and two of them are NIE teaching degrees whose graduates go straight into sponsored jobs at 100%, so its middle sits at the top of the map.</p>
   <p class="t">Neither is the true median graduate salary. Each programme's figure is already a median, and a median of medians isn't the median of everyone: it can't see how pay is spread within each course. Treat the lines as a way to divide the map, not as the typical graduate's pay.</p>
 
-  <h2 id="s7"><span class="n">Part 7</span>What it can't tell you</h2>
+  <h2 id="s8"><span class="n">Part 8</span>What it can't tell you</h2>
   <div class="cards">
     <div class="card"><div class="cn">Timing</div><h4>Six months is a snapshot</h4><p>The survey catches graduates at their first job. It says nothing about pay five or ten years on, where the order can change.</p><div class="eg"><b>Example:</b> law and medicine are measured later, after training, so they aren't like-for-like with the rest.</div></div>
     <div class="card"><div class="cn">Who answers</div><h4>Some figures rest on few people</h4><p>The survey aims for a 70% response rate. Several courses fell well short, and those who reply may not be typical.</p><div class="eg"><b>Example:</b> 22% of NUS medicine graduates answered, and 27% of pharmacy graduates.</div></div>
@@ -206,7 +235,7 @@
   </div>
   <p class="t">Salary is also only the gross monthly figure, so bonuses are left out, which understates jobs that pay a large part of their reward that way. And some programmes here are combinations. NUS's Arts &amp; Social Sciences dot averages the BA (Hons) and Bachelor of Social Sciences rows; Yale-NUS's last cohorts are split evenly from an approximate intake of 250. The table below flags each one.</p>
 
-  <h2 id="s8"><span class="n">Part 8</span>Every programme</h2>
+  <h2 id="s9"><span class="n">Part 9</span>Every programme</h2>
   <p class="t">The full data behind the map. Sort by any column, filter by university, or type to search.</p>
 
   <figure class="fig rv dp-wide" id="tblFig">
@@ -250,8 +279,10 @@
     <li id="src-11"><span class="src-n">11</span>Singapore income tax, resident rates from YA2024: <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates" target="_blank" rel="noopener">IRAS: individual income tax rates</a>, with the S$1,000 earned income relief and CPF relief; CPF at 20% from the employee and 17% from the employer, for ages 55 and below, on monthly pay up to S$7,400: <a href="https://www.cpf.gov.sg/content/dam/web/employer/employer-obligations/documents/CPF_contribution_rates_from_1_Jan_2025.pdf" target="_blank" rel="noopener">CPF Board: contribution rates from 1 January 2025</a>. Worked for a citizen with no bonus and no other reliefs. <a class="src-back" href="#ref-11" aria-label="Back to the text">↩</a></li>
     <li id="src-12"><span class="src-n">12</span>Purchasing power parity, 2025: <a href="https://data.worldbank.org/indicator/PA.NUS.PRVT.PP" target="_blank" rel="noopener">World Bank: PPP conversion factor, private consumption (LCU per international $)</a>, Singapore 1.0238 and Australia 1.4646, so S$0.699 to the Australian dollar. <a class="src-back" href="#ref-12" aria-label="Back to the text">↩</a></li>
     <li id="src-13"><span class="src-n">13</span>Yearly intake by programme, AY2022/23 to AY2025/26: <a href="https://docs.google.com/spreadsheets/d/1MPEDZpw26TjN7dTsQzsbnXHZa47og0qSrdHrlT7nLKc/pubhtml" target="_blank" rel="noopener">NUS, NTU and SMU historical IGP and intake spreadsheet (community-compiled)</a>. Programmes missing from it (NUS Music, Yale-NUS) use approximate intakes, flagged in the table. Five NTU double-major, double-degree and NIE programmes use one year of places taken up, from <a href="https://www.ntu.edu.sg/admissions/undergraduate/important-links/indicative-grade-profile" target="_blank" rel="noopener">NTU: indicative grade profile and places taken up, AY2025-26</a>; three double degrees with no published places use a nominal 50, also flagged. <a class="src-back" href="#ref-13" aria-label="Back to the text">↩</a></li>
+    <li id="src-14"><span class="src-n">14</span>Chinese figures and definitions: MyCOS Research Institute (麦可思研究院), Wang Boqing and Wang Mengping, eds., <i>2025 Chinese Undergraduate Employment Report</i> (《2025年中国本科生就业报告》), Beijing: Social Sciences Academic Press, June 2025, ISBN 978-7-5228-5473-1. The chart uses Table 2-8 (outcome implementation rates for the 50 majors with the most graduates, pp. 16–17), Table 4-7 (the 50 highest-income majors, pp. 50–51), Table 4-1 (broad-field income averages, pp. 42–43), and the report's national benchmarks and destination definitions. Figures were transcribed and transformed into this independent interactive chart; the original tables, prose and page design are not reproduced here. The source report is copyrighted and is not distributed by this page. "MyCOS tracks about 200,000 graduates" is the firm's stated sample size. <a class="src-back" href="#ref-14" aria-label="Back to the text">↩</a></li>
+    <li id="src-15"><span class="src-n">15</span>Yuan, 2025 average, about S$0.188: <a href="https://data.gov.sg/datasets/d_b09aeaf8eb591c4bfe347b66148c6b53/view" target="_blank" rel="noopener">data.gov.sg: exchange rates (average for period), annual</a> (Monetary Authority of Singapore). Purchasing power parity uses <a href="https://data.worldbank.org/indicator/PA.NUS.PRVT.PP" target="_blank" rel="noopener">World Bank: PPP conversion factor, private consumption</a>, China about 3.99 and Singapore about 1.02 local currency per international dollar, so about S$0.256 to the yuan. Both are estimates, and the PPP figure is a national average basket, not a graduate's spending. <a class="src-back" href="#ref-15" aria-label="Back to the text">↩</a></li>
   </ul>
-  <p class="end">For information only, not advice on what or where to study. Survey figures describe one graduating class six months out and change every year; check the latest tables before relying on them.</p>
+  <p class="end">For information only, not advice on what or where to study. Survey figures describe one graduating class six months out and change every year; check the latest source publications before relying on them. Third-party names identify the sources and do not imply affiliation or endorsement.</p>
 </article>
 
 <footer>
@@ -269,5 +300,6 @@
 <script src="../../js/degree-pay-history.js"></script>
 <script src="../../js/degree-pay-time.js"></script>
 <script src="../../js/degree-pay-au.js"></script>
+<script src="../../js/degree-pay-cn.js"></script>
 </body>
 </html>

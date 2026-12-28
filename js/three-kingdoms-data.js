@@ -483,7 +483,7 @@ window.TK_DATA = {
      the record is silent. */
   people: {
     caocao: {
-      n: ['Cao Cao', '曹操'], zh: '曹操', ch: ['曹', '曹'], born: 155, died: 220, fac: 'cao',
+      n: ['Cao Cao', '曹操'], zh: '曹操', ch: ['曹', '曹'], born: 155, died: 220, fac: 'cao', rule: ['wei', 1],
       life: {
         '155': ['qiao', '生于沛国谯县。', 'Born in Qiao county, Pei.'],
         '174': ['luoyang', '少年时“任侠放荡，不治行业”，只有桥玄、何颙看重他。桥玄对他说：“天下将乱，非命世之才不能济也，能安之者，其在君乎！”他任洛阳北部尉时造五色大棒悬于县门，犯禁者不避豪强一律杖杀，连宠宦蹇硕的叔父夜行也被打死（裴注引《曹瞒传》）。', 'As a youth he was “chivalrous and wild, with no fixed occupation”; only Qiao Xuan and He Yong thought much of him. Qiao Xuan told him: “The world is about to fall into chaos; only a man of genius can save it, and the one to bring peace may be you.” As commandant in Luoyang he hung coloured staves at his gate and beat to death anyone breaking the curfew, however powerful, including an uncle of the favourite eunuch Jian Shuo (Pei’s notes, quoting the Cao Man Zhuan).'],
@@ -529,7 +529,7 @@ window.TK_DATA = {
       }
     },
     liubei: {
-      n: ['Liu Bei', '刘备'], zh: '劉備', ch: ['劉', '刘'], born: 161, died: 223, fac: 'liubei',
+      n: ['Liu Bei', '刘备'], zh: '劉備', ch: ['劉', '刘'], born: 161, died: 223, fac: 'liubei', rule: ['shu', 1],
       life: {
         '161': ['zhuo', '生于涿郡涿县。', 'Born in Zhuo county.'],
         '174': ['zhuo', '涿郡涿县人，汉景帝之子中山靖王刘胜之后。少年丧父，与母亲以贩履织席为业。十五岁时与公孙瓒一同师事卢植。', 'From Zhuo, a descendant of Liu Sheng, Prince Jing of Zhongshan, son of Emperor Jing of Han. His father died young, and he and his mother lived by selling sandals and weaving mats. At fifteen he studied under Lu Zhi alongside Gongsun Zan.'],
@@ -563,7 +563,7 @@ window.TK_DATA = {
       }
     },
     sunquan: {
-      n: ['Sun Quan', '孙权'], zh: '孫權', ch: ['孫', '孙'], born: 182, died: 252, fac: 'sun',
+      n: ['Sun Quan', '孙权'], zh: '孫權', ch: ['孫', '孙'], born: 182, died: 252, fac: 'sun', rule: ['wu', 1],
       life: {
         '182': ['xiapi', '生于下邳，当时父亲孙坚任下邳丞。', 'Born at Xiapi, where his father Sun Jian is an assistant magistrate.'],
         '184': ['xiapi', '父亲孙坚此时随朱儁讨伐黄巾，以勇猛闻名。', 'His father Sun Jian is now fighting the Yellow Turbans under Zhu Jun and making his name.'],
@@ -657,6 +657,100 @@ window.TK_DATA = {
         '263': [null, '他的次子司马昭主持伐蜀，消灭蜀汉。', 'His second son Sima Zhao directs the conquest of Shu.'],
         '265': [null, '孙子司马炎代魏称帝，建立晋朝，追尊他为宣皇帝。', 'His grandson Sima Yan takes the throne from Wei, founds Jin, and names him Emperor Xuan.'],
         '280': [null, '晋灭吴，统一天下。三国最后的赢家，不是曹、刘、孙，而是司马氏。', 'Jin conquers Wu and reunites China. The winner of the Three Kingdoms is not Cao, Liu or Sun, but the Sima family.']
+      }
+    },
+    /* The later rulers of the three states. rule: [state, place in the line of rulers, step where the reign ends if not at death]; Cao Cao, Liu Bei and
+       Sun Quan carry rule too. Ages are by Western count from the birth years below. */
+    caopi: {
+      n: ['Cao Pi', '曹丕'], zh: '曹丕', ch: ['丕', '丕'], born: 187, died: 226, fac: 'cao', rule: ['wei', 2],
+      life: {
+        '187': ['qiao', '冬天生于谯县，是曹操与卞夫人的长子。', 'Born at Qiao in the winter, the eldest son of Cao Cao and Lady Bian.'],
+        '197': ['wan', '随父亲在宛城，张绣突然反叛，长兄曹昂战死。据他自己的《典论·自叙》（裴松之注引），他当时十岁，骑马逃脱。', 'With his father at Wan when Zhang Xiu turns on them; his elder half-brother Cao Ang is killed. In his own memoir, quoted in Pei Songzhi’s notes, he says he was ten and escaped on horseback.'],
+        '204': ['ye', '邺城陷落，他纳袁熙之妻甄氏为妻。', 'When Ye falls he takes Lady Zhen, the wife of Yuan Shao’s son Yuan Xi, as his own wife.'],
+        '211': ['ye', '被任命为五官中郎将、副丞相，开始在父亲身边主持政务。', 'He is made General of the Household for All Purposes and deputy to the Chancellor, his father.'],
+        '217': ['ye', '与弟弟曹植争宠多年之后，十月被立为魏太子。', 'After years of rivalry with his younger brother Cao Zhi, in the tenth month he is named heir to the Kingdom of Wei.'],
+        '220': ['luoyang', '正月曹操去世，他继位为魏王、丞相。十月汉献帝禅位，他登基称帝，改元黄初，以洛阳为都城，是为魏文帝。', 'His father dies in the first month and he becomes King of Wei and Chancellor. In the tenth month Emperor Xian abdicates to him; he takes the throne as the first emperor of Wei, with Luoyang as his capital.'],
+        '221': ['luoyang', '孙权向他称臣，他封孙权为吴王。', 'Sun Quan declares himself his vassal, and he makes Sun Quan King of Wu.'],
+        '223': ['wan', '222年秋起，他分三路攻吴，亲自坐镇宛城。江陵久攻不下，军中又起疫病，223年三月从宛城回到洛阳。', 'Since the autumn of 222 his armies have been attacking Wu on three fronts while he directs them from Wan. Jiangling holds out, plague breaks out, and in the third month of 223 he returns from Wan to Luoyang.'],
+        '225': ['luoyang', '225年冬亲率舟师到广陵，准备渡江攻吴，但天寒水道结冰，战船无法入江，只得退回。226年五月在洛阳病逝，年四十（虚岁）。临终立曹叡为太子，命曹真、陈群、曹休、司马懿辅政。', 'In the winter of 225 he takes a fleet to Guangling to cross the Yangtze, but the waterways freeze, the ships cannot reach the river, and he turns back. He dies at Luoyang in the fifth month of 226, naming Cao Rui heir, with Cao Zhen, Chen Qun, Cao Xiu and Sima Yi as regents.', 1]
+      }
+    },
+    caorui: {
+      n: ['Cao Rui', '曹叡'], zh: '曹叡', ch: ['叡', '叡'], born: 204, died: 239, fac: 'cao', rule: ['wei', 3],
+      life: {
+        '204': ['ye', '邺城陷落后，曹丕纳甄氏为妻，曹叡是他们的儿子。按史书所记的卒年和享年推算，他生于这一年，但裴松之指出这与父母成婚的时间对不上。', 'After Ye falls Cao Pi takes Lady Zhen as his wife, and Cao Rui is their son. His age at death in the Records puts his birth in this year, which Pei Songzhi pointed out hardly fits the date of his parents’ marriage.'],
+        '221': [null, '母亲甄氏失宠，被曹丕赐死。他因此多年未被立为太子。', 'His mother, Lady Zhen, falls from favour and is ordered to kill herself. For years he is not named heir.'],
+        '225': ['changan', '226年五月父亲临终才立他为太子，随即即位。228年诸葛亮北伐，他亲自西行到长安坐镇。', 'His dying father names him heir only in the fifth month of 226, and he takes the throne. In 228, when Zhuge Liang marches north, he goes west to Chang’an himself to direct the defence.'],
+        '234': ['shouchun', '孙权围攻合肥新城，他亲率大军东征，到寿春时孙权已经退兵。西线他命司马懿坚守不战，诸葛亮病死于五丈原。', 'Sun Quan attacks the new fort at Hefei; he leads an army east himself, and by the time he reaches Shouchun Sun Quan has withdrawn. In the west he orders Sima Yi to hold fast rather than fight, and Zhuge Liang dies at Wuzhang.'],
+        '238': ['luoyang', '在位后期大兴土木，在洛阳修建宫殿，大臣屡谏不听。派司马懿远征辽东，消灭公孙渊。239年正月病逝，临终立养子曹芳为太子，以曹爽、司马懿辅政。', 'In his later years he builds great palaces at Luoyang despite his ministers’ protests. He sends Sima Yi to destroy Gongsun Yuan in Liaodong. He dies in the first month of 239, naming his adopted son Cao Fang heir, with Cao Shuang and Sima Yi as regents.', 1]
+      }
+    },
+    caofang: {
+      n: ['Cao Fang', '曹芳'], zh: '曹芳', ch: ['芳', '芳'], born: 232, died: 274, fac: 'cao', rule: ['wei', 4, '254'],
+      life: {
+        '238': ['luoyang', '曹叡的养子，生父是谁是宫中的秘密，陈寿说“莫有知其所由来者”。239年正月曹叡临终立他为太子，他八岁即位。', 'Cao Rui’s adopted son. His real parents were a palace secret: Chen Shou says no one knew where he came from. On his deathbed in the first month of 239 Cao Rui makes him heir, and he takes the throne aged seven.'],
+        '244': ['luoyang', '大将军曹爽专权，率大军伐蜀，无功而返。', 'The Grand General Cao Shuang rules in his name and leads a great army against Shu, which comes back with nothing.'],
+        '249': ['luoyang', '正月随曹爽兄弟出城拜谒高平陵，司马懿趁机关闭城门发动政变，曹爽被诛。此后朝政归于司马氏。', 'In the first month he goes out of Luoyang with Cao Shuang and his brothers to visit Cao Rui’s tomb at Gaoping, and Sima Yi seizes the city behind them. Cao Shuang is executed, and power passes to the Sima family.'],
+        '254': [null, '这年早些时候，李丰、夏侯玄因谋划除掉司马师被杀。九月司马师以太后的名义将他废黜，贬为齐王。', 'Earlier in the year Li Feng and Xiahou Xuan are executed for plotting against Sima Shi. In the ninth month Sima Shi deposes him in the Empress Dowager’s name and sends him away as Prince of Qi.'],
+        '265': [null, '晋朝建立后，他被封为邵陵县公。', 'When Jin is founded he is made Duke of Shaoling.'],
+        '274': [null, '在晋朝去世（《晋书》）。', 'He dies under Jin (Book of Jin).', 1]
+      }
+    },
+    caomao: {
+      n: ['Cao Mao', '曹髦'], zh: '曹髦', ch: ['髦', '髦'], born: 241, died: 260, fac: 'cao', rule: ['wei', 5],
+      life: {
+        '241': [null, '出生，父亲是东海王曹霖，祖父是曹丕。244年被封为高贵乡公。', 'Born the son of Cao Lin, Prince of Donghai, and grandson of Cao Pi. In 244 he is made Duke of Gaogui Village.'],
+        '254': ['luoyang', '曹芳被废后，十月司马师立他为帝，年仅十三岁。他好学，常与大臣讨论经书。', 'After Cao Fang is deposed, Sima Shi makes him emperor in the tenth month, aged thirteen. He is studious, and often debates the classics with his ministers.'],
+        '260': ['luoyang', '五月去世。陈寿只写他“卒”。据裴松之注引《汉晋春秋》，他说“司马昭之心，路人所知也”，率宫中卫士讨伐司马昭，被司马昭的部下成济刺死。', 'He dies in the fifth month. Chen Shou writes only that he “died”. The Han Jin Chunqiu, quoted in Pei Songzhi’s notes, says he led his palace guards out against Sima Zhao, “whose heart everyone in the street knows,” and was stabbed to death by Sima Zhao’s officer Cheng Ji.', 1]
+      }
+    },
+    caohuan: {
+      n: ['Cao Huan', '曹奂'], zh: '曹奐', ch: ['奂', '奂'], born: 246, died: 302, fac: 'cao', rule: ['wei', 6],
+      life: {
+        '260': ['luoyang', '曹操之孙，燕王曹宇之子。曹髦死后，六月被司马昭立为皇帝，年十四。', 'A grandson of Cao Cao, the son of Cao Yu, Prince of Yan. After Cao Mao’s death Sima Zhao makes him emperor in the sixth month, aged fourteen.'],
+        '263': ['luoyang', '以他的名义，魏军灭蜀。他加封司马昭为晋公，次年又封为晋王。', 'In his name Wei conquers Shu. He makes Sima Zhao Duke of Jin, and the next year King of Jin.'],
+        '265': ['ye', '十二月被迫禅位给司马炎，魏亡。他被封为陈留王，迁居邺城。', 'In the twelfth month he is made to abdicate to Sima Yan, and Wei ends. He is made Prince of Chenliu and sent to live at Ye.'],
+        '280': ['ye', '他作为陈留王在邺城安度余生，302年去世，比晋武帝司马炎多活了十二年。', 'He lives out his life at Ye as Prince of Chenliu, and dies in 302, twelve years after Sima Yan.']
+      }
+    },
+    liushan: {
+      n: ['Liu Shan', '刘禅'], zh: '劉禪', ch: ['禪', '禅'], born: 207, died: 271, fac: 'liubei', rule: ['shu', 2],
+      life: {
+        '207': ['xinye', '刘备与甘夫人之子，生于荆州，当时刘备驻扎新野。', 'Born in Jing, the son of Liu Bei and Lady Gan, while Liu Bei is based at Xinye.'],
+        '208': ['changban', '曹操追至当阳长坂，刘备弃妻子逃走。赵云抱着年幼的他，保护甘夫人脱险（《赵云传》）。', 'When Cao Cao catches Liu Bei at Changban, Liu Bei abandons his family and flees. Zhao Yun carries the infant Liu Shan to safety and protects Lady Gan (Biography of Zhao Yun).'],
+        '219': ['chengdu', '刘备自称汉中王，立他为王太子。', 'Liu Bei proclaims himself King of Hanzhong and names him heir.'],
+        '223': ['chengdu', '刘备在白帝城去世，他在成都即位，年仅十六。诸葛亮受遗诏辅政，“政事无巨细，咸决于亮”。', 'Liu Bei dies at Baidi and he takes the throne at Chengdu, aged sixteen. Zhuge Liang governs for him: “all affairs of state, great and small, were decided by Liang.”'],
+        '234': ['chengdu', '诸葛亮去世，蒋琬、费祎相继主政。', 'Zhuge Liang dies; Jiang Wan and then Fei Yi run the government.'],
+        '247': ['chengdu', '246年董允去世后，宦官黄皓开始干预朝政。', 'After the death of Dong Yun in 246 the eunuch Huang Hao begins to meddle in government.'],
+        '263': ['chengdu', '邓艾偷渡阴平，兵临成都，他出城投降。蜀汉灭亡。', 'Deng Ai crosses the mountains by the Yinping path and reaches Chengdu, and he surrenders. Shu Han is at an end.'],
+        '265': ['luoyang', '264年迁往洛阳，被封为安乐公。裴松之注引《汉晋春秋》说，司马昭问他是否思念蜀地，他答“此间乐，不思蜀”。', 'In 264 he is moved to Luoyang and made Duke of Anle. The Han Jin Chunqiu, quoted in Pei Songzhi’s notes, says that when Sima Zhao asked if he missed Shu, he answered, “I am happy here, and do not think of Shu.”'],
+        '271': ['luoyang', '在洛阳去世。', 'He dies at Luoyang.', 1]
+      }
+    },
+    sunliang: {
+      n: ['Sun Liang', '孙亮'], zh: '孫亮', ch: ['亮', '亮'], born: 243, died: 260, fac: 'sun', rule: ['wu', 2, '257'],
+      life: {
+        '251': ['jianye', '孙权的小儿子。250年孙权结束两个儿子的继承之争，废太子孙和，赐死鲁王孙霸，立他为太子。', 'Sun Quan’s youngest son. In 250 Sun Quan ends the feud between two older sons by deposing the heir Sun He and forcing Sun Ba to kill himself, and makes Sun Liang heir.'],
+        '253': ['jianye', '252年孙权去世，他九岁即位，诸葛恪辅政。诸葛恪北伐失败，十月被孙峻在宴席上杀死。', 'Sun Quan died in 252 and he took the throne aged nine, with Zhuge Ke as regent. After Zhuge Ke’s failed campaign, Sun Jun has him killed at a banquet in the tenth month.'],
+        '257': ['kuaiji', '257年开始亲政，与孙綝不和。258年他谋划除掉孙綝，事泄，被孙綝废为会稽王。', 'In 257 he begins to rule for himself and clashes with the regent Sun Chen. In 258 he plots against Sun Chen, is found out, and is deposed and made Prince of Kuaiji.'],
+        '260': [null, '有人传言他将重新做皇帝，他被贬为候官侯，遣往封地，陈寿说他在途中自杀。', 'Rumours that he will be emperor again get him demoted to Marquis of Houguan and sent to his fief. Chen Shou says he killed himself on the way.', 1]
+      }
+    },
+    sunxiu: {
+      n: ['Sun Xiu', '孙休'], zh: '孫休', ch: ['休', '休'], born: 235, died: 264, fac: 'sun', rule: ['wu', 3],
+      life: {
+        '253': ['kuaiji', '孙权的第六子，252年被封为琅邪王，离开都城，后来居住在会稽。', 'Sun Quan’s sixth son, made Prince of Langya in 252 and sent away from the capital; he settles at Kuaiji.'],
+        '257': ['jianye', '258年孙綝废孙亮，十月迎他即位。十二月他与张布、丁奉设计，在朝会上诛杀孙綝。', 'In 258 Sun Chen deposes Sun Liang and in the tenth month puts him on the throne. In the twelfth month, with Zhang Bu and Ding Feng, he has Sun Chen seized and killed at court.'],
+        '263': ['jianye', '魏军伐蜀，他发兵救援，来不及了。264年七月去世，大臣们没有立他年幼的儿子，而是迎立孙皓。', 'When Wei attacks Shu he sends troops to help, too late. He dies in the seventh month of 264, and his ministers pass over his young sons for Sun Hao.', 1]
+      }
+    },
+    sunhao: {
+      n: ['Sun Hao', '孙皓'], zh: '孫皓', ch: ['皓', '皓'], born: 242, died: 284, fac: 'sun', rule: ['wu', 4],
+      life: {
+        '253': [null, '孙权之孙，被废太子孙和的儿子。这一年孙峻派人赐死孙和。', 'Sun Quan’s grandson, son of the deposed heir Sun He. This year Sun Jun orders Sun He to kill himself.'],
+        '265': ['wuchang', '264年因大臣们想要一位年长的君主，他二十二岁即位。265年九月迁都武昌，次年迁回建业。', 'Ministers wanting a grown ruler put him on the throne in 264, aged twenty-two. In the ninth month of 265 he moves the capital to Wuchang, and moves it back to Jianye the next year.'],
+        '272': ['jianye', '他召西陵督步阐入朝，步阐不从，举城降晋。陆抗收复西陵。', 'He summons Bu Chan, commander at Xiling, to court; Bu Chan goes over to Jin instead, and Lu Kang retakes the city.'],
+        '280': ['jianye', '晋军六路伐吴，他向王濬投降。被送往洛阳，封为归命侯，284年在洛阳去世。', 'Jin attacks on six fronts and he surrenders to Wang Jun. He is taken to Luoyang and made Marquis Who Returns to Allegiance, and dies there in 284.']
       }
     }
   }

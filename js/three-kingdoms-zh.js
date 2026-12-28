@@ -22,7 +22,7 @@ window.TK_ZH = {
     p1a: '到2世纪后期，汉朝已统治中国近四百年。朝廷日益空虚：皇帝多是幼年即位，宦官与外戚争夺以皇帝名义执政的权力。在乡间，水灾、瘟疫和豪强兼并土地，迫使农民负债累累、流离失所。',
     p1b: '184年，一个名叫<b>张角</b>的方士把这种苦难变成了一场运动。他的信徒<b>黄巾军</b>在东部各地同日起事。起义不到一年就被镇压，但为此朝廷允许各州官员和地方豪强自行募兵。189年京城陷入混乱后，这些军队成了天下真正的主宰。接下来的不是一场战争，而是长达一个世纪的连年征战。',
     h2s: '<span class="n">第二部分</span>人物',
-    p2: '这里由六个人物串起整个故事。三位开国之君：北方的<b>曹操</b>、西部的<b>刘备</b>和东南的<b>孙权</b>。<b>诸葛亮</b>和<b>关羽</b>辅佐刘备。<b>司马懿</b>效力于曹氏，而他的家族最终夺取了曹氏的帝位。点击图中任何一人，即可在时间线中跟随他。',
+    p2: '这里由六个人物串起整个故事。三位开国之君：北方的<b>曹操</b>、西部的<b>刘备</b>和东南的<b>孙权</b>。<b>诸葛亮</b>和<b>关羽</b>辅佐刘备。<b>司马懿</b>效力于曹氏，而他的家族最终夺取了曹氏的帝位。点击图中任何一人，即可在时间线中跟随他。地图上方的“跟随一个人物”还收录了三国后来的各位君主，从曹丕、刘禅到孙皓。',
     castFt: '百年战乱中的六个人生',
     castFs: '各人的生卒年与重大事件对照。点击姓名，在下方时间线中跟随此人',
     castCap: '颜色表示各人效力的一方。史书未记载关羽的出生年份，因此以虚线表示。资料来源：陈寿《三国志》。',
@@ -79,6 +79,10 @@ window.TK_ZH = {
     cl12w1: "诸葛瑾 · 吴",
     cl12w2: "诸葛诞 · 魏",
     clanCap: "颜色表示各家族效力的一方，标签表示家族提供了什么。资料来源：陈寿《三国志》及裴松之注；陆康事见范晔《后汉书》；“龙、虎、狗”之说见刘义庆《世说新语》。",
+    p2d: '还有一种更流行的说法：整个三国时代其实是世家门阀的战争，军阀不过是台前的代理人。这确实是史学界解读这段历史的一条重要思路。但一部广为流传的中文视频在论证时把史实和推测混在了一起，下面把它的主要说法逐条与史料对照。',
+    famFt: '三国是门阀的三国吗？',
+    famFs: '一部热门视频中的十五个说法、史书的真实记载，以及原文',
+    famCap: '说法出自创作者“史哥”在抖音发布的讨论世家门阀与汉末三国的<a href="https://www.douyin.com/video/7709748492280909119" target="_blank" rel="noopener">视频</a>。资料来源：范晔《后汉书》；陈寿《三国志》及裴松之注；葛洪《抱朴子》。',
     h3s: '<span class="n">第三部分</span>时间线',
     p3: '向下滚动，穿越这一百年：曹操在世的部分基本逐年推进。地图显示各州由谁控制；圆点和虚线轨迹表示你所跟随的人物此时身在何处、曾经去过哪里。每张卡片都附有原文。若史书在某几年对该人物没有记载，卡片会如实说明，不作补写。',
     pick: '跟随一个人物',
@@ -103,6 +107,7 @@ window.TK_ZH = {
     pSrc: '本文史实的出处。',
     src1: '本文事件、地点、引文与人物生平的主要依据：陈寿《三国志》，尤其是《魏书·武帝纪》，以及裴松之5世纪的注。原文：<a href="https://ctext.org/sanguozhi/zhs" target="_blank" rel="noopener">中国哲学书电子化计划（ctext）</a>、<a href="https://www.diancang.xyz/lishizhuanji/9009/176660.html" target="_blank" rel="noopener">典藏</a>、<a href="https://chinesenotes.com/sanguozhi.html" target="_blank" rel="noopener">Chinese Notes</a>；白话译文：<a href="https://www.211cn.ca/book/san-guo-zhi-plain/" target="_blank" rel="noopener">211cn</a>。',
     src8: '第二部分的家族：《三国志》中夏侯惇、荀彧、袁绍、麋竺、马良、先主穆皇后（吴氏）、周瑜、陆逊、顾雍、诸葛瑾、诸葛诞各传，以及裴松之注中关于曹嵩出身的记载；《后汉书·陆康传》；《晋书》诸帝纪（司马氏）；刘义庆《世说新语·品藻》（龙、虎、狗之说）。江东大族另见德克雷斯皮尼（Rafe de Crespigny）《南方的将领》（<i>Generals of the South</i>），见上。',
+    src9: '第二部分“三国是门阀的三国吗？”：《后汉书》耿纯、袁安、杨震、许劭、袁绍、刘焉诸传，光武、和、安、质、桓、灵诸帝本纪及《党锢列传》；《三国志》孙策传、诸葛亮传及裴松之注（孙盛《异同杂语》论许劭评语，《吴录》记高岱，《襄阳记》记黄承彦）；葛洪《抱朴子·审举》中的民谣。原文据<a href="https://zh.wikisource.org/wiki/後漢書" target="_blank" rel="noopener">维基文库</a>。所核对的说法出自创作者“史哥”的<a href="https://www.douyin.com/video/7709748492280909119" target="_blank" rel="noopener">抖音视频</a>。',
     srcMap: '地图视图。人口：东汉永和五年（140年）各郡登记人口，出自《后汉书·郡国志》，据<a href="https://en.wikipedia.org/wiki/List_of_provinces_and_commanderies_of_the_Han_dynasty" target="_blank" rel="noopener">维基百科汉代州郡列表</a>按本图各州汇总（辽东、郁林、交趾缺140年数字，永昌郡数字存疑）。全国总数：140年49,140,220口（司马彪《续汉书·郡国志》，见 de Crespigny <a href="https://chinesereferenceshelf.brillonline.com/dictionary-han/prelims/sim-208573" target="_blank" rel="noopener">Provinces and Commandery Units of Later Han</a>），157年约5,650万（刘昭注引《帝王世纪》），280年西晋16,163,863口（《晋书·地理志》）。三国末年数字：魏（263年）据皇甫谧《帝王世纪》；蜀（263年）据王隐《蜀记》、吴（280年）据《晋阳秋》，均见裴松之注。经济：屯田、直百钱、大泉、以谷帛为市、盐官等见《三国志》，盐官、铁官分布见汉代地理志。蜀锦：诸葛亮“唯仰锦耳”之语与《丹阳记》魏、吴购锦之说，均见《太平御览》所引；成都“故锦官”见《华阳国志·蜀志》。司盐校尉、司金中郎将见《三国志》王连、张裔传；南中军资见《诸葛亮传》及《华阳国志·南中志》；都江堰堰官见《水经注·江水》。',
     src1b: '《三国志》以外的记载：范晔《后汉书》，用于155年至186年（《孝桓帝纪》《孝灵帝纪》；《皇甫嵩传》记张角与黄巾密谋，《蔡邕传》记熹平石经，《酷吏列传》记阳球；《党锢列传》）以及陶谦、孔融、伏皇后等事；《晋书》的《宣帝纪》（司马懿）、《武帝纪》（268年律令、羊祜镇荆州、279年伐吴）与羊祜、王濬传。原文：<a href="https://ctext.org/hou-han-shu/zhs" target="_blank" rel="noopener">中国哲学书电子化计划</a>（《后汉书》）、<a href="https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8" target="_blank" rel="noopener">维基文库</a>（《晋书》）。',
     src2: '曹操的生平与事业，以及历史、轶事与小说的分野：Rafe de Crespigny，<a href="https://www.degruyterbrill.com/document/isbn/9789004188303/html" target="_blank" rel="noopener"><i>Imperial Warlord: A Biography of Cao Cao 155–220 AD</i></a>（Brill，2010年）。',
@@ -122,5 +127,5 @@ window.TK_ZH = {
   prov: { liang: '凉州', bing: '并州', sili: '司隶', ji: '冀州', you: '幽州', liaodong: '辽东', qing: '青州', yan: '兖州', xu: '徐州', yu: '豫州', huainan: '淮南', jiangdong: '江东', jingN: '荆州北部', jingS: '荆州南部', hanzhong: '汉中', yi: '益州', jiaozhi: '交阯', jiao: '交州' },
   fac: { han: '汉廷', dong: '董卓', lijue: '李傕、郭汜', yuanshao: '袁绍', gongsun: '公孙瓒', gongsundu: '辽东公孙氏', yuanshu: '袁术', lubu: '吕布', liubiao: '刘表', liuzhang: '刘璋', zhanglu: '张鲁', mateng: '马腾、韩遂', shixie: '士燮', other: '地方割据', cao: '曹操', liubei: '刘备', sun: '孙权', jin: '晋' },
   city: { luoyang: '洛阳', changan: '长安', xu: '许', ye: '邺', chengdu: '成都', jianye: '建业', longzhong: '襄阳' },
-  place: { qiao: '谯县', zhuo: '涿县', xiapi: '下邳', langya: '琅琊', wen: '温县', yingchuan: '颍川', xingyang: '荥阳', chenliu: '陈留', puyang: '濮阳', shouzhang: '寿张', pengcheng: '彭城', yongqiu: '雍丘', wan: '宛城', guandu: '官渡', cangting: '仓亭', liyang: '黎阳', nanpi: '南皮', huguan: '壶关', bailang: '白狼山', chibi: '赤壁', hefei: '合肥', tongguan: '潼关', ruxu: '濡须', nanzheng: '南郑', changan: '长安', mopi: '摩陂', luoyang: '洛阳', ye: '邺城', xu: '许（许昌）', gaotang: '高唐', pingyuan: '平原', pei: '小沛', runan: '汝南', xinye: '新野', changban: '长坂', gongan: '公安', fu: '涪城', jiameng: '葭萌', luo: '雒城', chengdu: '成都', yangping: '阳平关', hanzhong: '汉中', yiling: '夷陵', baidi: '白帝城', shu: '庐江舒县', wu: '吴县', yangxian: '阳羡', chaisang: '柴桑', jingkou: '京口', jianye: '建业（南京）', jiangling: '江陵', wuchang: '武昌', yuzhang: '豫章', longzhong: '隆中', linzheng: '临烝', jieting: '街亭', wuzhang: '五丈原', baima: '白马', yiyang: '益阳', maicheng: '麦城', xiangping: '襄平', fancheng: '樊城' }
+  place: { qiao: '谯县', zhuo: '涿县', xiapi: '下邳', langya: '琅琊', wen: '温县', yingchuan: '颍川', xingyang: '荥阳', chenliu: '陈留', puyang: '濮阳', shouzhang: '寿张', pengcheng: '彭城', yongqiu: '雍丘', wan: '宛城', guandu: '官渡', cangting: '仓亭', liyang: '黎阳', nanpi: '南皮', huguan: '壶关', bailang: '白狼山', chibi: '赤壁', hefei: '合肥', tongguan: '潼关', ruxu: '濡须', nanzheng: '南郑', changan: '长安', mopi: '摩陂', luoyang: '洛阳', ye: '邺城', xu: '许（许昌）', gaotang: '高唐', pingyuan: '平原', pei: '小沛', runan: '汝南', xinye: '新野', changban: '长坂', gongan: '公安', fu: '涪城', jiameng: '葭萌', luo: '雒城', chengdu: '成都', yangping: '阳平关', hanzhong: '汉中', yiling: '夷陵', baidi: '白帝城', shu: '庐江舒县', wu: '吴县', yangxian: '阳羡', chaisang: '柴桑', jingkou: '京口', jianye: '建业（南京）', jiangling: '江陵', wuchang: '武昌', yuzhang: '豫章', longzhong: '隆中', linzheng: '临烝', jieting: '街亭', wuzhang: '五丈原', baima: '白马', yiyang: '益阳', maicheng: '麦城', xiangping: '襄平', fancheng: '樊城', shouchun: '寿春', kuaiji: '会稽' }
 };

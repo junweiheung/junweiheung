@@ -162,12 +162,14 @@ STEPS.reduce((prev, s) => { s.names = Object.assign({}, prev, s.nm || {}); retur
 const PEOPLE = DATA.people;
 // people grouped by where they stood: the court, the eight princes, the south, the northern peoples (the picker and the cast chart use this order)
 const GROUPS = [
-  { k: 'court', n: ['The Jin court', '晋室'], who: ['simayan', 'jianan'] },
+  { k: 'court', n: ['The Jin court', '晋室'], who: ['simayan', 'simazhong', 'simachi', 'simaye', 'jianan'] },
   { k: 'princes', n: ['The eight princes', '八王'], who: ['simaliang', 'simawei', 'simalun', 'simajiong', 'simaai', 'simaying', 'simayong', 'simayue'] },
   { k: 'south', n: ['The south', '南方'], who: ['luji', 'simarui'] },
-  { k: 'north', n: ['The northern peoples', '北方诸族'], who: ['liuyuan', 'shile'] }
+  { k: 'north', n: ['The northern peoples', '北方诸族'], who: ['liuyuan', 'liuhe', 'liucong', 'liucan', 'liuyao', 'shile'] }
 ];
-const ORDER = GROUPS.flatMap((g) => g.who);
+// the lifespan chart keeps the fourteen main lives; the picker also offers the later rulers of Jin and of Han–Zhao
+const CAST = ['simayan', 'jianan', 'simaliang', 'simawei', 'simalun', 'simajiong', 'simaai', 'simaying', 'simayong', 'simayue', 'luji', 'simarui', 'liuyuan', 'shile'];
+const ORDER = GROUPS.flatMap((g) => g.who).filter((k) => CAST.includes(k));
 // for each person: the step where they die, and where they first appear
 Object.values(PEOPLE).forEach((per) => {
   per.deathIdx = STEPS.findIndex((s) => per.life[s.id] && per.life[s.id][3]);
@@ -181,6 +183,13 @@ const stepTitle = (i) => STEPS[i][isZh() ? 'zh' : 'en'].t;
 const stepText = (i) => STEPS[i][isZh() ? 'zh' : 'en'].x;
 const perName = (k) => PEOPLE[k].n[L()];
 const perCh = (k) => PEOPLE[k].ch[L()];
+// picker label: rulers carry their place in their state's line, e.g. "司马衷（晋朝第二君主）", "Sima Zhong (2nd ruler of Jin)"
+const STATES = { jin: ['Jin', '晋朝'], han: ['Han–Zhao', '汉赵'] };
+const ORD_EN = ['', '1st', '2nd', '3rd', '4th', '5th', '6th'], ORD_ZH = '〇一二三四五六';
+const perLabel = (k) => {
+  const r = PEOPLE[k].rule; if (!r) return perName(k);
+  return isZh() ? `${perName(k)}（${STATES[r[0]][1]}第${ORD_ZH[r[1]]}君主）` : `${perName(k)} (${ORD_EN[r[1]]} ruler of ${STATES[r[0]][0]})`;
+};
 const placeName = (k) => (isZh() ? ZH.place[k] : PLACE[k]) || '';
 
 /* swap the page's static text; the English is remembered from the HTML on first use */
@@ -445,7 +454,8 @@ applyStatic();
     if (per.deathIdx >= 0 && i > per.deathIdx) return { kind: 'dead', e };
     if (e) return { kind: e[3] ? 'dies' : 'here', e, place: e[0] };
     if (per.born && s.y < per.born) return { kind: 'unborn' };
-    if (i < per.firstIdx) return { kind: 'early' };
+    // before their first entry: with a known birth year they are simply silent, otherwise their early life is unknown
+    if (i < per.firstIdx) return per.born ? { kind: 'silent', place: null } : { kind: 'early' };
     return { kind: 'silent', place: last };
   }
   function personBlock(i) {
@@ -478,7 +488,15 @@ applyStatic();
     return `<div class="tk-who${cls}" style="--pc:${col}">
       <div class="tk-av" aria-hidden="true">${perCh(who)}</div>
       <div><div class="tk-wn">${perName(who)}${sub}</div><div class="tk-wm">${meta}</div></div>
-    </div><p class="tk-wt${cls}">${text}</p>`;
+    </div><p class="tk-wt${cls}">${text}</p>${nextBtn(i)}`;
+  }
+  /* on the step where a ruler dies, a button to follow the next ruler of the same state */
+  function nextBtn(i) {
+    const r = PEOPLE[who].rule; if (!r || i !== PEOPLE[who].deathIdx) return '';
+    const k = Object.keys(PEOPLE).find((x) => { const q = PEOPLE[x].rule; return q && q[0] === r[0] && q[1] === r[1] + 1; });
+    if (!k) return '';
+    const tx = isZh() ? `跟随下一位君主：${perName(k)}` : `Follow the next ruler: ${perName(k)}`;
+    return `<button type="button" class="tk-next" data-next="${k}" style="--nc:${FAC[PEOPLE[k].fac].c}"><span class="tk-av" aria-hidden="true">${perCh(k)}</span>${tx}<span aria-hidden="true"> →</span></button>`;
   }
   function quoteBlock(i) {
     const q = STEPS[i].q; if (!q) return '';
@@ -517,11 +535,22 @@ applyStatic();
   const renderToggles = () => {
     toggles.forEach((box) => {
       const opts = GROUPS.map((g) => `<optgroup label="${g.n[L()]}">` +
-        g.who.map((k) => `<option value="${k}">${perName(k)}</option>`).join('') + '</optgroup>').join('');
+        g.who.map((k) => `<option value="${k}">${perLabel(k)}</option>`).join('') + '</optgroup>').join('');
       box.innerHTML = `<span class="tk-selav" aria-hidden="true" lang="zh"></span><select class="tk-sel" aria-label="${isZh() ? '选择要跟随的人物' : 'Choose whose life to follow'}">${opts}</select>`;
     });
     syncPicker();
   };
+  // the next-ruler button: switch to the successor and stay on this step, keeping keyboard focus on the card
+  stepsBox.addEventListener('click', (e) => {
+    const b = e.target.closest('.tk-next'); if (!b) return;
+    const el = b.closest('.tk-person');
+    pick(b.dataset.next);
+    // the new card can be shorter, which would let the next step slide under the reading line (mid-screen,
+    // or about 72% down on phones), so put this card back across that line
+    const r = el.getBoundingClientRect();
+    scrollBy(0, r.top + r.height / 2 - innerHeight * (NARROW ? 0.72 : 0.5));
+    el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true });
+  });
   toggles.forEach((box) => box.addEventListener('change', (e) => { if (e.target.matches('select')) pick(e.target.value); }));
   renderToggles();
   window.__wjPick = pick;

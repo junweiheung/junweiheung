@@ -53,6 +53,11 @@ window.BOTTLENECK_COUNTRIES = {
         { title: "The biggest bubble in history: Japan's lost decades", href: "explainers/japan-bubble.html" }
       ]
     },
+    "Italy": {
+      articles: [
+        { title: "The Roman Empire: how it was built and how the west was lost", href: "explainers/roman-empire.html" }
+      ]
+    },
     "China": {
       articles: [
         { title: "Three Kingdoms: how the Han empire broke apart", href: "explainers/three-kingdoms.html" },

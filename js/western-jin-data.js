@@ -206,7 +206,7 @@ window.WJ_DATA = {
      step they die. Entries after death have no place. `she: 1` marks a woman, for the "silent"/"died" lines. */
   people: {
     simayan: {
-      n: ['Sima Yan', '司马炎'], zh: '司馬炎', ch: ['炎', '炎'], born: 236, died: 290, fac: 'jin',
+      n: ['Sima Yan', '司马炎'], zh: '司馬炎', ch: ['炎', '炎'], born: 236, died: 290, fac: 'jin', rule: ['jin', 1],
       life: {
         '265': ['luoyang', '继承父亲司马昭的晋王之位，十二月受魏禅称帝，史称晋武帝，年约三十。', 'Succeeds his father as King of Jin and in the twelfth month takes the throne from Wei, as Emperor Wu of Jin. He is about thirty.'],
         '268': ['luoyang', '颁行《泰始律》，亲耕籍田。', 'Issues the Taishi law code and ploughs the sacred field himself.'],
@@ -346,7 +346,7 @@ window.WJ_DATA = {
       }
     },
     simarui: {
-      n: ['Sima Rui', '司马睿'], zh: '司馬睿', ch: ['睿', '睿'], born: 276, died: 322, fac: 'rui',
+      n: ['Sima Rui', '司马睿'], zh: '司馬睿', ch: ['睿', '睿'], born: 276, died: 322, fac: 'rui', rule: ['jin', 5],
       life: {
         '278': ['luoyang', '276年生于洛阳，司马懿的曾孙，琅邪王司马觐之子。', 'Born at Luoyang in 276, a great-grandson of Sima Yi and son of the Prince of Langya.'],
         '290': ['luoyang', '父亲去世，十五岁的他继承琅邪王爵位。他为人低调，在诸王的争斗中不显山露水。', 'On his father’s death he inherits the title Prince of Langya, aged fifteen. He keeps his head down while the other princes fight.'],
@@ -362,7 +362,7 @@ window.WJ_DATA = {
       }
     },
     liuyuan: {
-      n: ['Liu Yuan', '刘渊'], zh: '劉淵', ch: ['渊', '渊'], born: null, died: 310, fac: 'hanzhao',
+      n: ['Liu Yuan', '刘渊'], zh: '劉淵', ch: ['渊', '渊'], born: null, died: 310, fac: 'hanzhao', rule: ['han', 1],
       life: {
         '265': ['luoyang', '南匈奴左部首领刘豹之子，自幼作为人质住在洛阳。他熟读《左氏春秋》《孙吴兵法》和《史记》《汉书》，弓马过人，与洛阳名士交游。', 'Son of Liu Bao, chief of the Left division of the Southern Xiongnu, and a hostage in Luoyang since boyhood. He has studied the Zuo commentary, the classics of war and the histories of Sima Qian and Ban Gu, rides and shoots superbly, and moves among the capital’s literary men.'],
         '278': ['luoyang', '有大臣推荐他领兵伐吴，孔恂、杨珧反对，说他才能无人可比，若给他兵权，灭吴之后恐怕不会再回来，“非我族类，其心必异”。', 'Ministers propose him to lead troops against Wu. Kong Xun and Yang Yao object that his talents are matchless and, given an army, he might never come back: “not of our kind, his heart must be different.”'],
@@ -392,6 +392,81 @@ window.WJ_DATA = {
         '314': ['ji', '假意称臣，以献礼为名赶着牛羊进入蓟城，擒杀王浚，夺取幽州。', 'Pretends to submit to Wang Jun, drives herds into Ji as gifts, seizes and kills him, and takes You.'],
         '316': ['jinyang', '击败刘琨，夺取并州。', 'Beats Liu Kun and takes Bing.'],
         '318': ['xiangguo', '次年自立为赵王，史称后赵，330年称帝，333年去世。他目不识丁，却常让儒生为他读史书；听到郦食其劝刘邦分封六国后人时，他大惊：“此法当失，何得遂有天下！”', 'The next year he makes himself King of Zhao, emperor in 330, and dies in 333. He never learned to read, but had scholars read the histories to him; hearing that Li Yiji urged the founder of Han to restore the old kingdoms, he cried out that it would have lost him the empire.']
+      }
+    },
+    /* The other rulers of Jin and of Liu Yuan's Han (later Zhao). rule: [state, place in its line of rulers];
+       Sima Yan, Sima Rui and Liu Yuan carry rule too. The "next ruler" button sits on the card where each dies. */
+    simazhong: {
+      n: ['Sima Zhong', '司马衷'], zh: '司馬衷', ch: ['衷', '衷'], born: 259, died: 306, fac: 'jin', rule: ['jin', 2],
+      life: {
+        '268': ['luoyang', '晋武帝的次子，267年被立为太子。', 'Emperor Wu’s second son, made crown prince in 267.'],
+        '272': ['luoyang', '娶贾充之女贾南风为太子妃。', 'Marries Jia Nanfeng, daughter of the minister Jia Chong.'],
+        '290': ['luoyang', '四月父亲去世，他即位，是为晋惠帝；太后之父杨骏以太傅辅政。', 'His father dies in the fourth month and he takes the throne as Emperor Hui. Yang Jun, the empress dowager’s father, rules as regent.'],
+        '291': ['luoyang', '贾后发动政变，杀杨骏。此后朝政由贾后掌握，而不是他。', 'Empress Jia has Yang Jun killed. From now on she, not he, governs.'],
+        '296': ['luoyang', '《晋书·惠帝纪》记载，天下荒乱，百姓饿死，他听说后问：“何不食肉糜？”', 'The Book of Jin says that when he was told people were starving for want of grain, he asked, “Why don’t they eat meat porridge?”'],
+        '299': ['luoyang', '贾后诬陷太子司马遹谋反，他下诏把太子废为庶人。', 'Empress Jia frames his son, the crown prince Sima Yu, for treason, and he signs the order deposing him.'],
+        '301a': ['luoyang', '正月司马伦篡位，把他迁到金墉城，尊为“太上皇”。', 'In the first month Sima Lun takes his throne and moves him to the Jinyong fortress as “Retired Emperor”.'],
+        '301b': ['luoyang', '四月司马伦败亡，他复位。', 'Sima Lun falls in the fourth month and he is restored.'],
+        '304a': ['dangyin', '随东海王司马越北伐司马颖，在荡阴大败，面部受伤，侍中嵇绍以身护驾被杀，血溅帝衣。事后左右要洗衣，他说：“此嵇侍中血，勿去。”他被带到邺城。', 'Sent north with Sima Yue against Sima Ying, he is wounded in the face in the rout at Dangyin, where his attendant Ji Shao dies shielding him. When his servants want to wash the robe he says, “This is Attendant Ji’s blood. Do not wash it out.” He is taken to Ye.'],
+        '304b': ['changan', '十一月被张方挟持到长安，处于司马颙的控制之下。', 'In the eleventh month Zhang Fang carries him off to Chang’an, into the hands of Sima Yong.'],
+        '306': ['luoyang', '六月被迎回洛阳，十一月在洛阳去世，年四十八（虚岁）。《晋书》说有人怀疑是东海王司马越下毒。', 'Brought back to Luoyang in the sixth month, he dies there in the eleventh, aged forty-eight by Chinese count. The Book of Jin says some suspected Sima Yue of poisoning him.', 1]
+      }
+    },
+    simachi: {
+      n: ['Sima Chi', '司马炽'], zh: '司馬熾', ch: ['炽', '炽'], born: 284, died: 313, fac: 'jin', rule: ['jin', 3],
+      life: {
+        '289': ['luoyang', '284年出生，晋武帝的第二十五子。', 'Born in 284, the twenty-fifth son of Emperor Wu.'],
+        '304b': [null, '司马颖被废去皇太弟之位后，他被立为皇太弟，成为惠帝的继承人。', 'When Sima Ying is stripped of his title as heir, he is named heir to his brother, Emperor Hui, in his place.'],
+        '306': ['luoyang', '十一月惠帝去世，他即位，是为晋怀帝。', 'When Emperor Hui dies in the eleventh month he takes the throne as Emperor Huai.'],
+        '307': ['luoyang', '想亲自理政，与掌握大权的东海王司马越渐生矛盾。', 'He wants to govern for himself, and falls out with Sima Yue, who holds the real power.'],
+        '311a': ['luoyang', '下诏宣布司马越的罪状。司马越在项城忧惧病死，他的大军在宁平被石勒全歼。', 'He issues an edict denouncing Sima Yue. Yue dies of worry at Xiang, and his army is wiped out by Shi Le at Ningping.'],
+        '311b': ['pingyang', '六月洛阳陷落，他出逃被俘，被押到平阳，刘聪封他为会稽郡公。', 'When Luoyang falls in the sixth month he is caught trying to escape and taken to Pingyang, where Liu Cong makes him Duke of Kuaiji.'],
+        '313': ['pingyang', '正月刘聪大宴群臣，命他穿青衣为众人斟酒，晋朝旧臣见了放声痛哭。刘聪厌恶此事，二月毒杀了他，年三十（虚岁）。', 'At a New Year feast Liu Cong makes him pour wine in a servant’s blue robe, and the Jin officials present weep aloud. Displeased, Liu Cong has him poisoned in the second month.', 1]
+      }
+    },
+    simaye: {
+      n: ['Sima Ye', '司马邺'], zh: '司馬鄴', ch: ['邺', '邺'], born: 300, died: 318, fac: 'jin', rule: ['jin', 4],
+      life: {
+        '300': [null, '出生，晋武帝之孙，吴王司马晏之子，后来过继给秦王司马柬。', 'Born, a grandson of Emperor Wu and son of the Prince of Wu; he is later made heir to his uncle, the Prince of Qin.'],
+        '311b': [null, '洛阳陷落时他逃出城，辗转往关中去。', 'He escapes when Luoyang falls and makes his way west.'],
+        '312': ['changan', '晋军收复长安，九月他在长安被立为皇太子。', 'Jin troops retake Chang’an, and in the ninth month he is set up there as crown prince.'],
+        '313': ['changan', '四月得知怀帝死讯，他在长安即位，是为晋愍帝。', 'In the fourth month the news of Emperor Huai’s death arrives, and he takes the throne at Chang’an as Emperor Min.'],
+        '314': ['changan', '长安残破，《晋书》说城中“户不盈百”，公私车辆总共只有四辆。', 'Chang’an is a ruin: the Book of Jin says it has fewer than a hundred households, and only four carriages, public or private.'],
+        '316': ['changan', '刘曜围城，城中粮尽，十一月他乘羊车、口衔玉璧、带着棺材出城投降，被押往平阳。', 'Besieged by Liu Yao until the food runs out, in the eleventh month he surrenders, riding a goat cart with a jade disc in his mouth and a coffin carried behind him. He is taken to Pingyang.'],
+        '318': ['pingyang', '刘聪出猎时令他执戟前导，宴会上又让他斟酒洗杯，晋朝旧臣痛哭失声。317年十二月刘聪杀了他，年十八（虚岁）。', 'Liu Cong makes him march ahead of the hunt carrying a halberd, and pour wine and wash cups at feasts; the Jin officials there weep. Liu Cong has him killed in the twelfth month of 317, early in 318 by the Western calendar.', 1]
+      }
+    },
+    liuhe: {
+      n: ['Liu He', '刘和'], zh: '劉和', ch: ['和', '和'], born: null, died: 310, fac: 'hanzhao', rule: ['han', 2],
+      life: {
+        '310': ['pingyang', '刘渊的长子和太子。七月父亲死后即位，听信谗言，要除掉手握重兵的弟弟们，先攻刘聪，反被刘聪攻破宫城，即位七天就被杀。', 'Liu Yuan’s eldest son and heir. He succeeds in the seventh month and, urged to strike first at his brothers who command the armies, attacks Liu Cong. Liu Cong storms the palace and kills him, a week into his reign.', 1]
+      }
+    },
+    liucong: {
+      n: ['Liu Cong', '刘聪'], zh: '劉聰', ch: ['聪', '聪'], born: null, died: 318, fac: 'hanzhao', rule: ['han', 3],
+      life: {
+        '304b': ['lishi', '刘渊的第四子，随父起兵，是汉国的主将之一。', 'Liu Yuan’s fourth son, who rises with his father and is one of his chief generals.'],
+        '310': ['pingyang', '309年两次领兵进攻洛阳，都没有攻下。310年七月兄长刘和对他动手，他攻入宫中杀死刘和，自己即位。', 'He leads both failed attacks on Luoyang in 309. In the seventh month of 310 his brother Liu He moves against him; he storms the palace, kills Liu He and takes the throne.'],
+        '311b': ['pingyang', '派刘曜、王弥、石勒攻陷洛阳，俘虏晋怀帝。', 'His generals Liu Yao, Wang Mi and Shi Le take Luoyang and capture Emperor Huai.'],
+        '313': ['pingyang', '让晋怀帝穿青衣斟酒，随后毒杀了他。', 'He makes Emperor Huai pour wine in a servant’s robe, then has him poisoned.'],
+        '316': ['pingyang', '刘曜攻下长安，晋愍帝投降，西晋灭亡。', 'Liu Yao takes Chang’an and Emperor Min surrenders. Western Jin is finished.'],
+        '318': ['pingyang', '杀死晋愍帝后不久，七月病逝。', 'Soon after having Emperor Min killed, he dies of illness in the seventh month.', 1]
+      }
+    },
+    liucan: {
+      n: ['Liu Can', '刘粲'], zh: '劉粲', ch: ['粲', '粲'], born: null, died: 318, fac: 'hanzhao', rule: ['han', 4],
+      life: {
+        '317': ['pingyang', '刘聪之子。他诬陷皇太弟刘乂谋反，刘乂被废后遇害，他被立为皇太子。', 'Liu Cong’s son. He has the emperor’s brother and heir, Liu Yi, framed for treason; Liu Yi is deposed and killed, and Liu Can becomes crown prince.'],
+        '318': ['pingyang', '七月即位，把朝政交给岳父靳准。八月靳准发动政变，杀了他和平阳的刘氏宗族。', 'He takes the throne in the seventh month and leaves government to his father-in-law Jin Zhun, who in the eighth month kills him and the Liu clan in Pingyang.', 1]
+      }
+    },
+    liuyao: {
+      n: ['Liu Yao', '刘曜'], zh: '劉曜', ch: ['曜', '曜'], born: null, died: 329, fac: 'hanzhao', rule: ['han', 5],
+      life: {
+        '304b': ['lishi', '刘渊的族侄，自幼由刘渊抚养，随他起兵。', 'Liu Yuan’s kinsman, raised by him from childhood, who rises with him.'],
+        '311b': ['luoyang', '与王弥、石勒攻破洛阳，俘虏晋怀帝，纵兵烧掠。', 'With Wang Mi and Shi Le he takes Luoyang and captures Emperor Huai; his men burn and loot the city.'],
+        '316': ['changan', '围攻长安，迫使晋愍帝出降。', 'He besieges Chang’an until Emperor Min surrenders.'],
+        '318': ['changan', '靳准之乱后，他在十月即皇帝位，随后平定靳准。次年定都长安，改国号为赵。329年被石勒俘杀。', 'After Jin Zhun’s coup he declares himself emperor in the tenth month and destroys Jin Zhun. The next year he makes Chang’an his capital and renames the state Zhao. Shi Le captures and kills him in 329.']
       }
     }
   }

@@ -94,29 +94,30 @@ function setView(land){
 vChain.addEventListener("click",function(){setView(false);});
 vLand.addEventListener("click",function(){setView(true);});
 
-/* ---------- Part 2: chip-type table ---------- */
-var rows = $$("#cmp-body tr");
-makeFilter($("#cmp-filter"), function(active){
-  var n=0;
-  rows.forEach(function(tr){ var ok=matches(tr,active); tr.hidden=!ok; if(ok) n++; });
-  $("#cmp-live").textContent = active.length ? ("Showing "+n+" of "+rows.length+" chip types used in "+active.join(", ")+".") : ("Showing all "+rows.length+" chip types.");
-});
-var colBtns = $$("#cmp-cols [role=radio]");
-function setCols(btn,focus){
-  colBtns.forEach(function(b){var on=b===btn; b.setAttribute("aria-checked",on?"true":"false"); b.setAttribute("aria-pressed",on?"true":"false"); b.tabIndex=on?0:-1;});
-  var t=$("#cmp"), m=btn.getAttribute("data-cols");
-  t.classList.toggle("hide-deploy", m==="ratings"); t.classList.toggle("hide-ratings", m==="deploy");
-  if(focus) btn.focus();
-}
-colBtns.forEach(function(b,i){
-  b.addEventListener("click",function(){setCols(b,false);});
-  b.addEventListener("keydown",function(e){
-    var j=null,n=colBtns.length;
-    if(e.key==="ArrowRight"||e.key==="ArrowDown") j=(i+1)%n; else if(e.key==="ArrowLeft"||e.key==="ArrowUp") j=(i-1+n)%n;
-    if(j!==null){e.preventDefault(); setCols(colBtns[j],true);}
+/* ---------- Part 2: chip types head to head ---------- */
+var h2hA=$("#h2h-a"), h2hB=$("#h2h-b"), h2hAll=$("#h2h-all"), h2hGrid=$("#h2h-grid");
+var h2hCards=$$("#h2h-grid .h2h-card");
+function h2hName(k){ return $("#ct-"+k+"-h").textContent; }
+function h2hSync(changed){
+  var all = h2hAll.getAttribute("aria-pressed")==="true";
+  if(!all && h2hA.value===h2hB.value){
+    var other = changed===h2hA ? h2hB : h2hA, opts=other.options;
+    for(var i=0;i<opts.length;i++){ if(opts[i].value!==changed.value){ other.value=opts[i].value; break; } }
+  }
+  h2hGrid.classList.toggle("all", all);
+  h2hCards.forEach(function(c){
+    var k=c.getAttribute("data-ct");
+    c.hidden = !all && k!==h2hA.value && k!==h2hB.value;
+    c.style.order = all ? "" : (k===h2hA.value ? 1 : 2);
   });
-});
-setCols(colBtns[0],false);
+  h2hA.disabled = h2hB.disabled = $("#h2h-swap").disabled = all;
+  $("#h2h-live").textContent = all ? ("Showing all "+h2hCards.length+" chip types.") : ("Comparing "+h2hName(h2hA.value)+" with "+h2hName(h2hB.value)+".");
+}
+h2hA.addEventListener("change",function(){ h2hSync(h2hA); });
+h2hB.addEventListener("change",function(){ h2hSync(h2hB); });
+$("#h2h-swap").addEventListener("click",function(){ var t=h2hA.value; h2hA.value=h2hB.value; h2hB.value=t; h2hSync(h2hA); });
+h2hAll.addEventListener("click",function(){ h2hAll.setAttribute("aria-pressed", h2hAll.getAttribute("aria-pressed")==="true"?"false":"true"); h2hSync(h2hA); });
+h2hSync(h2hA);
 
 /* ---------- Part 5: battleground matrix ---------- */
 var bgBtns = $$("#matrix .bg-item"), bgPanels = $$("#bg-details .bg-detail");

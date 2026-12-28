@@ -40,7 +40,7 @@
       items: [['Glass cloth', 'glass-cloth'], ['Iodine', 'iodine']] },
     { id: 'beyond', x: 60, y: 920, w: 320, title: 'Beyond finance',
       note: 'Stories off the money map.',
-      items: [['Neurotech', 'implants'], ['AD 184–280', 'three-kingdoms'], ['AD 265–318', 'western-jin'], ['210–180 BC', 'chu-han'], ['Halal food', 'halal'], ['Taiwan', 'taiwan-seats']] }
+      items: [['Neurotech', 'implants'], ['AD 184–280', 'three-kingdoms'], ['AD 265–318', 'western-jin'], ['210–180 BC', 'chu-han'], ['44 BC–AD 476', 'roman-empire'], ['Halal food', 'halal'], ['Taiwan', 'taiwan-seats']] }
   ];
   const ARROWS = [
     ['savers', 'hub', 'invest in'],

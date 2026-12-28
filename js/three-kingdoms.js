@@ -112,9 +112,10 @@ const P = {
   wu: [120.6, 31.3], yangxian: [119.8, 31.36], chaisang: [115.97, 29.7], jingkou: [119.45, 32.2], jianye: [118.8, 32.05],
   jiangling: [112.2, 30.35], wuchang: [114.89, 30.39], yuzhang: [115.9, 28.68], longzhong: [112.05, 32.0], linzheng: [112.6, 26.9],
   jieting: [105.7, 34.9], wuzhang: [107.6, 34.3], baima: [114.6, 35.6], yiyang: [112.35, 28.55], maicheng: [111.75, 30.95],
-  xiangping: [123.17, 41.27], fancheng: [112.14, 32.05]
+  xiangping: [123.17, 41.27], fancheng: [112.14, 32.05],
+  shouchun: [116.78, 32.57], kuaiji: [120.58, 30.0]
 };
-const PLACE = { qiao: 'Qiao', zhuo: 'Zhuo', xiapi: 'Xiapi', langya: 'Langya', wen: 'Wen county', yingchuan: 'Yingchuan', xingyang: 'Xingyang', chenliu: 'Chenliu', puyang: 'Puyang', shouzhang: 'Shouzhang', pengcheng: 'Pengcheng', yongqiu: 'Yongqiu', wan: 'Wan', guandu: 'Guandu', cangting: 'Cangting', liyang: 'Liyang', nanpi: 'Nanpi', huguan: 'Huguan', bailang: 'White Wolf Mountain', chibi: 'Red Cliffs', hefei: 'Hefei', tongguan: 'Tong Pass', ruxu: 'Ruxu', nanzheng: 'Nanzheng', changan: 'Chang’an', mopi: 'Mopi', luoyang: 'Luoyang', ye: 'Ye', xu: 'Xu (Xuchang)', gaotang: 'Gaotang', pingyuan: 'Pingyuan', pei: 'Xiaopei', runan: 'Runan', xinye: 'Xinye', changban: 'Changban', gongan: 'Gong’an', fu: 'Fu', jiameng: 'Jiameng', luo: 'Luo', chengdu: 'Chengdu', yangping: 'Yangping Pass', hanzhong: 'Hanzhong', yiling: 'Yiling', baidi: 'Baidi', shu: 'Shu, Lujiang', wu: 'Wu', yangxian: 'Yangxian', chaisang: 'Chaisang', jingkou: 'Jingkou', jianye: 'Jianye (Nanjing)', jiangling: 'Jiangling', wuchang: 'Wuchang', yuzhang: 'Yuzhang', longzhong: 'Longzhong', linzheng: 'Linzheng', jieting: 'Jieting', wuzhang: 'Wuzhang Plains', baima: 'Baima', yiyang: 'Yiyang', maicheng: 'Maicheng', xiangping: 'Xiangping', fancheng: 'Fancheng' };
+const PLACE = { qiao: 'Qiao', zhuo: 'Zhuo', xiapi: 'Xiapi', langya: 'Langya', wen: 'Wen county', yingchuan: 'Yingchuan', xingyang: 'Xingyang', chenliu: 'Chenliu', puyang: 'Puyang', shouzhang: 'Shouzhang', pengcheng: 'Pengcheng', yongqiu: 'Yongqiu', wan: 'Wan', guandu: 'Guandu', cangting: 'Cangting', liyang: 'Liyang', nanpi: 'Nanpi', huguan: 'Huguan', bailang: 'White Wolf Mountain', chibi: 'Red Cliffs', hefei: 'Hefei', tongguan: 'Tong Pass', ruxu: 'Ruxu', nanzheng: 'Nanzheng', changan: 'Chang’an', mopi: 'Mopi', luoyang: 'Luoyang', ye: 'Ye', xu: 'Xu (Xuchang)', gaotang: 'Gaotang', pingyuan: 'Pingyuan', pei: 'Xiaopei', runan: 'Runan', xinye: 'Xinye', changban: 'Changban', gongan: 'Gong’an', fu: 'Fu', jiameng: 'Jiameng', luo: 'Luo', chengdu: 'Chengdu', yangping: 'Yangping Pass', hanzhong: 'Hanzhong', yiling: 'Yiling', baidi: 'Baidi', shu: 'Shu, Lujiang', wu: 'Wu', yangxian: 'Yangxian', chaisang: 'Chaisang', jingkou: 'Jingkou', jianye: 'Jianye (Nanjing)', jiangling: 'Jiangling', wuchang: 'Wuchang', yuzhang: 'Yuzhang', longzhong: 'Longzhong', linzheng: 'Linzheng', jieting: 'Jieting', wuzhang: 'Wuzhang Plains', baima: 'Baima', yiyang: 'Yiyang', maicheng: 'Maicheng', xiangping: 'Xiangping', fancheng: 'Fancheng', shouchun: 'Shouchun', kuaiji: 'Kuaiji' };
 
 /* Capitals and seats shown on the map. */
 const CITIES = [['Luoyang', 'luoyang'], ["Chang'an", 'changan'], ['Xu', 'xu'], ['Ye', 'ye'], ['Chengdu', 'chengdu'], ['Jianye', 'jianye'], ['Xiangyang', 'longzhong']];
@@ -182,11 +183,13 @@ STEPS.reduce((prev, s) => { s.names = Object.assign({}, prev, s.nm || {}); retur
 const PEOPLE = DATA.people;
 // people grouped by the side they served: Wei, Shu, Wu (the picker and the cast chart both use this order)
 const GROUPS = [
-  { k: 'wei', n: ['Wei', '魏'], fac: 'cao', who: ['caocao', 'simayi'] },
-  { k: 'shu', n: ['Shu', '蜀'], fac: 'liubei', who: ['liubei', 'zhuge', 'guanyu'] },
-  { k: 'wu', n: ['Wu', '吴'], fac: 'sun', who: ['sunquan'] }
+  { k: 'wei', n: ['Wei', '魏'], fac: 'cao', who: ['caocao', 'caopi', 'caorui', 'caofang', 'caomao', 'caohuan', 'simayi'] },
+  { k: 'shu', n: ['Shu', '蜀'], fac: 'liubei', who: ['liubei', 'liushan', 'zhuge', 'guanyu'] },
+  { k: 'wu', n: ['Wu', '吴'], fac: 'sun', who: ['sunquan', 'sunliang', 'sunxiu', 'sunhao'] }
 ];
-const ORDER = GROUPS.flatMap((g) => g.who);
+// the lifespan chart keeps the six main lives; the picker also offers the later rulers of each state
+const CAST = ['caocao', 'simayi', 'liubei', 'zhuge', 'guanyu', 'sunquan'];
+const ORDER = GROUPS.flatMap((g) => g.who).filter((k) => CAST.includes(k));
 // for each person: the step where they die, and where they first appear
 Object.values(PEOPLE).forEach((per) => {
   per.deathIdx = STEPS.findIndex((s) => per.life[s.id] && per.life[s.id][3]);
@@ -200,6 +203,13 @@ const stepTitle = (i) => STEPS[i][isZh() ? 'zh' : 'en'].t;
 const stepText = (i) => STEPS[i][isZh() ? 'zh' : 'en'].x;
 const perName = (k) => PEOPLE[k].n[L()];
 const perCh = (k) => PEOPLE[k].ch[L()];
+// picker label: rulers carry their place in their state's line, e.g. "曹丕（魏国第二君主）", "Cao Pi (2nd ruler of Wei)"
+const ORD_EN = ['', '1st', '2nd', '3rd', '4th', '5th', '6th'], ORD_ZH = '〇一二三四五六';
+const perLabel = (k) => {
+  const r = PEOPLE[k].rule; if (!r) return perName(k);
+  const g = GROUPS.find((x) => x.k === r[0]);
+  return isZh() ? `${perName(k)}（${g.n[1]}国第${ORD_ZH[r[1]]}君主）` : `${perName(k)} (${ORD_EN[r[1]]} ruler of ${g.n[0]})`;
+};
 const placeName = (k) => (isZh() ? ZH.place[k] : PLACE[k]) || '';
 
 /* swap the page's static text; the English is remembered from the HTML on first use */
@@ -485,7 +495,8 @@ applyStatic();
     if (per.deathIdx >= 0 && i > per.deathIdx) return { kind: 'dead', e };
     if (e) return { kind: e[3] ? 'dies' : 'here', e, place: e[0] };
     if (per.born && s.y < per.born) return { kind: 'unborn' };
-    if (i < per.firstIdx) return { kind: 'early' };
+    // before their first entry: with a known birth year they are simply silent, otherwise their early life is unknown
+    if (i < per.firstIdx) return per.born ? { kind: 'silent', place: null } : { kind: 'early' };
     return { kind: 'silent', place: last };
   }
   function personBlock(i) {
@@ -508,6 +519,11 @@ applyStatic();
       const a = age(per, s.y);
       const ageTx = a === null ? (zh ? '年龄不详' : 'Age unknown') : a === 0 ? (zh ? '出生' : 'Born') : (zh ? `约${a}岁` : `Age about ${a}`);
       meta = ageTx + (st.place ? ` · ${placeName(st.place)}` : '') + (st.kind === 'dies' ? (zh ? ' · 去世' : ' · dies') : '');
+      // a death recorded on a step that covers several years: give the real year and age instead
+      if (st.kind === 'dies' && per.died && per.died !== s.y) {
+        const d = age(per, per.died);
+        meta = (zh ? `${per.died}年去世` : `Died ${per.died}`) + (d === null ? '' : zh ? `，约${d}岁` : `, aged about ${d}`) + (st.place ? ` · ${placeName(st.place)}` : '');
+      }
       if (st.kind === 'silent') {
         text = zh ? '本时期《三国志》对他没有专门记载。' : 'The Records say nothing specific about him in these years.';
         cls = ' quiet';
@@ -518,7 +534,17 @@ applyStatic();
     return `<div class="tk-who${cls}" style="--pc:${col}">
       <div class="tk-av" aria-hidden="true">${perCh(who)}</div>
       <div><div class="tk-wn">${perName(who)}${sub}</div><div class="tk-wm">${meta}</div></div>
-    </div><p class="tk-wt${cls}">${text}</p>`;
+    </div><p class="tk-wt${cls}">${text}</p>${nextBtn(i)}`;
+  }
+  /* on the step where a ruler's reign ends (death, or rule[2] if deposed), a button to follow the next ruler */
+  function nextBtn(i) {
+    const r = PEOPLE[who].rule; if (!r) return '';
+    const end = r[2] ? STEPS.findIndex((s) => s.id === r[2]) : PEOPLE[who].deathIdx;
+    if (i !== end) return '';
+    const k = Object.keys(PEOPLE).find((x) => { const q = PEOPLE[x].rule; return q && q[0] === r[0] && q[1] === r[1] + 1; });
+    if (!k) return '';
+    const tx = isZh() ? `跟随下一位君主：${perName(k)}` : `Follow the next ruler: ${perName(k)}`;
+    return `<button type="button" class="tk-next" data-next="${k}" style="--nc:${FAC[PEOPLE[k].fac].c}"><span class="tk-av" aria-hidden="true">${perCh(k)}</span>${tx}<span aria-hidden="true"> →</span></button>`;
   }
   function quoteBlock(i) {
     const q = STEPS[i].q; if (!q) return '';
@@ -557,11 +583,22 @@ applyStatic();
   const renderToggles = () => {
     toggles.forEach((box) => {
       const opts = GROUPS.map((g) => `<optgroup label="${g.n[L()]}">` +
-        g.who.map((k) => `<option value="${k}">${perName(k)}</option>`).join('') + '</optgroup>').join('');
+        g.who.map((k) => `<option value="${k}">${perLabel(k)}</option>`).join('') + '</optgroup>').join('');
       box.innerHTML = `<span class="tk-selav" aria-hidden="true" lang="zh"></span><select class="tk-sel" aria-label="${isZh() ? '选择要跟随的人物' : 'Choose whose life to follow'}">${opts}</select>`;
     });
     syncPicker();
   };
+  // the next-ruler button: switch to the successor and stay on this step, keeping keyboard focus on the card
+  stepsBox.addEventListener('click', (e) => {
+    const b = e.target.closest('.tk-next'); if (!b) return;
+    const el = b.closest('.tk-person');
+    pick(b.dataset.next);
+    // the new card can be shorter, which would let the next step slide under the reading line (the observer's
+    // band below: mid-screen, or about 72% down on phones), so put this card back across that line
+    const r = el.getBoundingClientRect();
+    scrollBy(0, r.top + r.height / 2 - innerHeight * (NARROW ? 0.72 : 0.5));
+    el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true });
+  });
   toggles.forEach((box) => box.addEventListener('change', (e) => { if (e.target.matches('select')) pick(e.target.value); }));
   renderToggles();
   window.__tkPick = pick;
@@ -586,7 +623,7 @@ applyStatic();
     es.forEach((e) => { if (e.isIntersecting) wideOn.add(e.target); else wideOn.delete(e.target); });
     document.body.classList.toggle('tk-wide', wideOn.size > 0);
   }, { rootMargin: '-20% 0px -20% 0px' });
-  ['tkScrolly', 'novelFig'].forEach((id) => { const el = document.getElementById(id); if (el) wideObs.observe(el); });
+  ['tkScrolly', 'famFig', 'novelFig'].forEach((id) => { const el = document.getElementById(id); if (el) wideObs.observe(el); });
   renderPeople(); setStep(0);
 })();
 
@@ -626,14 +663,16 @@ applyStatic();
   langHooks.push(build);
 })();
 
-/* ================= HISTORY AND THE NOVEL: the table, built from js/three-kingdoms-novel.js ================= */
-(function () {
-  const N = window.TK_NOVEL, fig = document.getElementById('novelFig'); if (!N || !fig) return;
+/* ================= CLAIM TABLES: "Was it the families' war?" (js/three-kingdoms-families.js, Part 2) and
+   "What the novel added" (js/three-kingdoms-novel.js, Part 4): claim, verdict, one version, the record ================= */
+[[window.TK_FAMILIES, 'famFig', ['Claim', 'The video says', 'The sources say'], ['说法', '视频怎么说', '史书怎么说']],
+ [window.TK_NOVEL, 'novelFig', ['Scene', 'In the novel', 'In the history'], ['情节', '小说怎么写', '史书怎么写']]].forEach(([N, id, headEn, headZh]) => {
+  const fig = document.getElementById(id); if (!N || !fig) return;
   const table = fig.querySelector('table'); if (!table) return;
   table.classList.add('tk-novel');
   function build() {
     const zh = isZh(), i = zh ? 1 : 0;
-    const head = zh ? ['情节', '小说怎么写', '史书怎么写'] : ['Scene', 'In the novel', 'In the history'];
+    const head = zh ? headZh : headEn;
     table.innerHTML = `<thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>` +
       N.rows.map((r) => {
         const [ven, vzh, vc] = N.verdicts[r.v];
@@ -644,7 +683,7 @@ applyStatic();
   }
   build();
   langHooks.push(build);
-})();
+});
 
 /* ================= THE CLANS: an ARIA tablist, one side at a time ================= */
 (function () {

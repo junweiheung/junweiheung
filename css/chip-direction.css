@@ -73,16 +73,6 @@ figure.fig.cd{font-family:var(--sans)}
 .tcard dd{font-size:14px;line-height:1.5;color:var(--ink2);margin-top:2px}
 
 /* ---------- Comparison table ---------- */
-.tbl-wrap{overflow-x:auto;border:1px solid var(--rule);background:#fff}
-table.cmp{border-collapse:collapse;width:100%;min-width:1080px;font-size:13px;line-height:1.45}
-table.cmp caption{text-align:left;caption-side:top;font-size:12px;color:var(--muted);padding:10px 12px}
-table.cmp th,table.cmp td{text-align:left;vertical-align:top;padding:9px 10px;border-top:1px solid #eee}
-table.cmp thead th{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-top:0;border-bottom:2px solid var(--ink);white-space:nowrap}
-table.cmp tbody th{font-weight:700;color:var(--ink);position:sticky;left:0;background:#fff;z-index:1;min-width:120px;box-shadow:1px 0 0 #eee}
-table.cmp td{min-width:92px}
-table.cmp td.g-d,table.cmp td:last-child{min-width:160px}
-table.cmp.hide-ratings,table.cmp.hide-deploy{min-width:640px}
-table.cmp.hide-ratings .g-r,table.cmp.hide-deploy .g-d{display:none}
 .rate{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
 .pips{display:inline-flex;gap:2px}
 .pips i{width:8px;height:8px;background:#e6e2d8;display:inline-block}
@@ -92,6 +82,32 @@ table.cmp.hide-ratings .g-r,table.cmp.hide-deploy .g-d{display:none}
 .rnote{display:block;font-size:11.5px;color:var(--muted);white-space:normal;font-weight:400;margin-top:2px}
 
 /* ---------- Company and scenario panels ---------- */
+/* ---------- Part 2: chip types head to head ---------- */
+.h2h-pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:13px;font-weight:600;color:var(--ink2)}
+.h2h-pick select{font:inherit;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--rule);padding:8px 10px;min-height:38px;max-width:100%}
+.h2h-pick select:disabled,.h2h-pick .cd-btn:disabled{opacity:.45;cursor:default}
+.h2h{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.h2h.all{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.h2h-card{display:grid;grid-row:span 8;grid-template-rows:subgrid;row-gap:0;background:#fff;border:1px solid var(--rule);border-top:3px solid var(--ink);padding:14px 16px 6px;margin-bottom:14px}
+.h2h-card[hidden]{display:none}
+.h2h-card h4{font-family:var(--serif);font-size:21px;line-height:1.2;margin:0 0 4px;color:var(--ink)}
+.h2h-sum{font-size:14px;line-height:1.5;color:var(--ink2);margin:0 0 6px}
+.h2h-row{border-top:1px solid #eee;padding:9px 0 10px;font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.h2h-row p{margin:0}
+.h2h-row p.h2h-l{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
+.h2h-ex{list-style:none;margin:0;padding:0}
+.h2h-ex li+li{margin-top:8px}
+.h2h-ex b{color:var(--ink)}
+.h2h-ex .who{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.h2h-rates{list-style:none;margin:0;padding:0}
+.h2h-rates li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px;padding:2px 0}
+.h2h-rates .rl{color:var(--ink2)}
+.h2h-rates .rnote{font-size:11.5px}
+@media(max-width:620px){
+  .h2h{grid-template-columns:1fr}
+  .h2h-card{grid-row:auto;grid-template-rows:none;display:block}
+}
+
 .cd-panel{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--ink);padding:18px 20px}
 .cd-panel .sum{font-size:14.5px;color:var(--ink2);line-height:1.55}
 .co-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 22px;margin-top:14px}
@@ -199,18 +215,6 @@ details.x .body{padding:0 12px 12px;font-size:14px;line-height:1.55;color:var(--
 @media(max-width:760px){
   .kv{grid-template-columns:1fr;gap:2px}
   .kv dd{margin-bottom:8px}
-  /* the comparison table becomes one card per chip type */
-  .tbl-wrap{overflow:visible;border:0;background:none}
-  table.cmp,table.cmp.hide-ratings,table.cmp.hide-deploy{min-width:0}
-  table.cmp,table.cmp tbody,table.cmp tr,table.cmp th,table.cmp td{display:block;width:100%}
-  table.cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  table.cmp caption{display:block;padding:0 0 8px}
-  table.cmp tbody tr{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--ink);margin-bottom:10px;padding:4px 12px 8px}
-  table.cmp tbody tr[hidden]{display:none}
-  table.cmp tbody th{position:static;box-shadow:none;border-top:0;font-size:16px;padding:8px 0 4px}
-  table.cmp td,table.cmp td.g-d,table.cmp td:last-child{min-width:0;display:grid;grid-template-columns:minmax(92px,36%) minmax(0,1fr);gap:10px;padding:7px 0}
-  table.cmp td::before{content:attr(data-label);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:2px}
-  table.cmp.hide-ratings td.g-r,table.cmp.hide-deploy td.g-d{display:none}
   .rate{white-space:normal}
   .scen,.scen tbody,.scen tr,.scen th,.scen td{display:block;width:100%}
   .scen th{padding-bottom:0}
@@ -220,7 +224,6 @@ details.x .body{padding:0 12px 12px;font-size:14px;line-height:1.55;color:var(--
 }
 @media(max-width:400px){
   .cd-btn{padding:7px 10px;font-size:12.5px}
-  table.cmp td,table.cmp td.g-d,table.cmp td:last-child{grid-template-columns:1fr;gap:2px}
   .vc-panel,.cd-panel{padding:14px}
   figure.fig.cd{padding:16px 12px 12px}
 }
@@ -236,6 +239,8 @@ html:not(.js) [role=tabpanel][hidden],html:not(.js) .cd-view[hidden],html:not(.j
 html:not(.js) .vc{display:block}
 html:not(.js) .vc-panel+.vc-panel,html:not(.js) .cd-panel+.cd-panel{margin-top:12px}
 html:not(.js) #vc-land{margin-top:18px}
+html:not(.js) .h2h{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+html:not(.js) .h2h-card[hidden]{display:grid}
 
 /* ---------- Print: every tab, layer and battleground, no controls ---------- */
 @media print{
@@ -244,11 +249,8 @@ html:not(.js) #vc-land{margin-top:18px}
   [role=tabpanel][hidden],.cd-view[hidden],.bg-detail[hidden]{display:block!important}
   .art{display:block;max-width:none}
   .vc-panel,.cd-panel,.arena,.tcard,details.x,.vs .side{break-inside:avoid;margin-bottom:8px}
-  .tbl-wrap{overflow:visible}
-  table.cmp{min-width:0;font-size:8.5pt}
-  table.cmp .g-r,table.cmp .g-d{display:table-cell!important}
-  table.cmp tbody tr[hidden]{display:table-row!important}
-  table.cmp tbody th{position:static}
+  .h2h{display:block}
+  .h2h-card,.h2h-card[hidden]{display:block!important;break-inside:avoid}
   .sources a::after{content:" <" attr(href) ">";font-size:8pt;color:#555;word-break:break-all}
   .term{border-bottom:0}
 }

@@ -32,16 +32,14 @@
 #ts .rg.flip{stroke:var(--ink);stroke-width:1.8}
 #ts .rg.sel{stroke:var(--ink);stroke-width:2.2}
 #ts .rg.dim{opacity:.3}
+#ts .cty-labs text{fill:var(--ink,#111);stroke:#fff;paint-order:stroke;stroke-linejoin:round;font-weight:600;pointer-events:none}
 #ts .mesh{fill:none;stroke:#fff;stroke-width:1.5;pointer-events:none}
 #ts .tw{stroke:#fff;stroke-width:1;transition:fill .5s}
 #ts .seatline{fill:none;stroke:var(--ink);stroke-width:2.2;pointer-events:none}
 #ts .oldline{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4;pointer-events:none}
 #ts .inset{fill:transparent;stroke:#b9b6ad;stroke-width:1;cursor:pointer}
 #ts .inset:hover{stroke:var(--ink)}
-#ts #map .pinbtn{cursor:pointer}
-#ts #map .pinbtn *{pointer-events:all}
 #ts #map text{font-family:var(--sans);fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-linejoin:round}
-#ts .storydot{fill:var(--ink);stroke:#fff;pointer-events:none}
 
 #ts .keybox{position:absolute;left:20px;bottom:88px;max-width:270px;font-size:12.5px;line-height:1.45;color:var(--ink2);transition:opacity .3s}
 #ts .keybox h2{font:700 25px/1.15 var(--serif);color:var(--ink);margin-bottom:6px}

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山河紀 · 歷史地圖介面</title>
+<meta name="description" content="一個以古籍、紙張和歷史輿圖為靈感的互動地圖介面原型。">
+<style>
+  :root {
+    --ink:#29251d; --muted:#756c5b; --paper:#e9dfc5; --paper-2:#d8c9a6;
+    --line:rgba(65,51,31,.22); --red:#9e3d2f; --panel:rgba(245,238,216,.91);
+    --shadow:0 12px 38px rgba(43,34,21,.18),0 2px 8px rgba(43,34,21,.12);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#d4c39d;color:var(--ink)}
+  body{font-family:"Songti SC","Noto Serif TC","Source Han Serif TC",Georgia,serif}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .app{position:relative;width:100%;height:100%;isolation:isolate;background:
+    radial-gradient(ellipse at 45% 40%,rgba(255,250,228,.9),transparent 58%),
+    repeating-linear-gradient(7deg,rgba(86,65,31,.025) 0 1px,transparent 1px 5px),#ddcfad}
+  .app:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:20;box-shadow:inset 0 0 100px rgba(66,45,20,.2)}
+
+  .topbar{position:absolute;z-index:10;left:18px;right:18px;top:16px;display:flex;align-items:flex-start;gap:12px;pointer-events:none}
+  .brand,.search,.tools,.card,.legend,.timeline,.zoom{pointer-events:auto;background:var(--panel);border:1px solid rgba(75,57,30,.2);box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+  .brand{height:50px;display:flex;align-items:center;padding:0 18px 0 13px;border-radius:4px;gap:11px;white-space:nowrap}
+  .seal{width:29px;height:29px;display:grid;place-items:center;background:var(--red);color:#f5e8c8;border-radius:3px;font-size:15px;box-shadow:inset 0 0 0 2px rgba(255,245,215,.25)}
+  .brand b{font-size:18px;letter-spacing:.15em}.brand small{display:block;color:var(--muted);font:10px/1.1 system-ui,sans-serif;letter-spacing:.12em;margin-top:3px}
+  .search-shell{position:relative;width:min(430px,40vw);pointer-events:auto}.search{width:100%;height:50px;border-radius:24px;position:relative;display:flex;align-items:center;transition:border-color .18s ease,box-shadow .18s ease}.search-shell:focus-within .search{border-color:#a84432;box-shadow:0 0 0 1px rgba(168,68,50,.22),var(--shadow)}
+  .search svg{width:18px;margin:0 10px 0 14px;opacity:.55}.search input{border:0;background:transparent;outline:0;width:100%;height:100%;font-family:system-ui,sans-serif;font-size:13px;padding-right:40px}
+  .search kbd{position:absolute;right:14px;border:1px solid var(--line);background:rgba(255,255,255,.28);border-radius:3px;padding:2px 6px;color:var(--muted);font:10px system-ui,sans-serif}.search-clear{display:none;position:absolute;right:8px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(97,84,65,.1);color:#756b5d;font:22px/1 system-ui,sans-serif}.search-shell.has-query .search-clear{display:block}.search-shell.has-query kbd{display:none}
+  .search-results{display:none;position:absolute;top:56px;left:0;width:100%;max-height:min(620px,calc(100vh - 100px));overflow:auto;padding:5px 7px 8px;border:1px solid rgba(75,57,30,.2);border-radius:12px;background:rgba(250,246,235,.96);box-shadow:var(--shadow);backdrop-filter:blur(16px);scrollbar-width:thin;overscroll-behavior:contain}.search-results.open{display:block}.search-empty{padding:18px;text-align:center;color:#8b8275;font:12px system-ui,sans-serif}.search-result{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;padding:9px 9px;border:0;border-bottom:1px dashed rgba(83,67,45,.16);border-radius:7px;background:transparent;text-align:left}.search-result:last-child{border-bottom:0}.search-result:hover,.search-result.active{background:#eee0d4}.search-result-main{min-width:0}.search-result-title{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700}.search-result-title mark{background:transparent;color:#a13d2d}.search-result-sub{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px;color:#8a8276;font:10px system-ui,sans-serif}.search-result-badge{padding:4px 8px;border-radius:999px;background:#e8e1d3;color:#5f574c;font:700 9px system-ui,sans-serif;white-space:nowrap}.search-result.person .search-result-badge{background:#ead9c6;color:#85521f}.search-result.regime .search-result-badge{background:#ead9d4;color:#a33e2d}.search-result.city .search-result-badge{background:#dce7e7;color:#365f68}.search-result.idiom .search-result-badge{background:#e3dcc0;color:#6d5a1f}.search-result.idiom .search-result-title{color:#6d5a1f}.search-result.story .search-result-badge{background:#d9c9b0;color:#7a3f22}.search-result.story .search-result-title{color:#7a3f22}
+  .tools{margin-left:auto;border-radius:4px;display:flex;height:50px;padding:5px}
+  .tools button{border:0;background:transparent;padding:0 14px;border-right:1px solid var(--line);font-size:13px}.tools button:last-child{border:0}.tools button:hover,.tools button.on{background:rgba(131,91,41,.1)}
+  .map-actions{height:38px;margin-left:0;padding:0}.map-actions button{height:38px;padding:0 12px}
+  .layers{position:absolute;z-index:11;right:340px;top:auto;bottom:180px;width:225px;padding:10px 13px 12px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:4px;display:none;transition:right .25s ease}.layers.panel-closed{right:18px}
+  .layers.open{display:block}.layers h3{font-size:12px;letter-spacing:.15em;margin:4px 2px 8px;color:var(--muted)}
+  .layers label{display:flex;align-items:center;gap:9px;padding:8px 3px;border-top:1px solid rgba(70,50,26,.1);font-size:13px}.layers input{accent-color:var(--red)}
+
+  .mapstage{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  #atlas{width:100%;height:100%;display:block;background:radial-gradient(ellipse at 48% 40%,#e5e2d8 0%,#cfd8d3 100%)}
+  #atlas text{user-select:none;-webkit-user-select:none;pointer-events:none}
+  .mapworld{transform-origin:0 0;will-change:transform}.mapworld.resetting,.mapworld.animating{transition:transform .58s cubic-bezier(.22,.72,.24,1)}
+  .terrain-relief{opacity:.76;mix-blend-mode:multiply;pointer-events:none}.terrain-relief.hide{display:none}
+  .terrain path{fill:none;stroke:#7f785f;stroke-width:5;opacity:.13;stroke-linecap:round}
+  .earth-country{fill:rgba(236,229,213,.12);stroke:rgba(91,80,64,.38);stroke-width:.48;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+  .land-base{fill:rgba(233,225,208,.07);stroke:none;pointer-events:none}
+  .world-context{fill:none;stroke:rgba(91,77,58,.42);stroke-width:.58;stroke-dasharray:4 4;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;transition:stroke .4s ease;cursor:pointer}
+  .world-label{text-anchor:middle;pointer-events:none;fill:#70685b;paint-order:stroke;stroke:rgba(238,233,220,.7);stroke-width:1.5px;font-size:8px;letter-spacing:.06em}
+  .lake{fill:rgba(151,187,197,.72);stroke:rgba(64,116,139,.72);stroke-width:.65;vector-effect:non-scaling-stroke;pointer-events:none}
+  .river{fill:none;stroke:#4f87a5;stroke-width:1.35;opacity:.72;vector-effect:non-scaling-stroke}
+  .river.minor{stroke-width:.62;opacity:.43}.hydro-label{text-anchor:middle;fill:#497a94;paint-order:stroke;stroke:rgba(238,234,222,.84);stroke-width:1.25px;font-size:6.7px;font-style:italic;letter-spacing:.08em;pointer-events:none}.hydro-label.minor{display:none}.mapworld.detail .hydro-label.minor{display:block}
+  .region{fill-opacity:.64;stroke:rgba(63,52,38,.68);stroke-width:1.05;stroke-linejoin:round;stroke-linecap:round;filter:saturate(.72);transition:fill .5s ease,fill-opacity .2s ease,filter .2s ease;vector-effect:non-scaling-stroke;cursor:pointer}
+  .region:hover{fill-opacity:.78;filter:saturate(.86) brightness(1.04);stroke:#3f3528;stroke-width:1.35}.region.dim{opacity:.34;filter:saturate(.32) brightness(1.08)}.region.hot{opacity:1;fill-opacity:.82;filter:saturate(.9) brightness(1.04) drop-shadow(0 2px 2px rgba(49,38,23,.15))}
+  .admin-region{fill:none;stroke:rgba(59,50,38,.46);stroke-width:.72;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
+  .prefecture{fill:none;stroke:rgba(68,58,43,.38);stroke-width:.46;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
+  .prefecture-label{display:none;text-anchor:middle;fill:#332d23;paint-order:stroke;stroke:#eadfbe;stroke-width:1.4px;font-size:6.4px;pointer-events:none}
+  .ghost{fill:none;stroke:#8f493b;stroke-width:.9;stroke-dasharray:5 4;opacity:.48;vector-effect:non-scaling-stroke}
+  .maplabel{text-anchor:middle;pointer-events:none;fill:#342f27;paint-order:stroke;stroke:rgba(239,233,217,.82);stroke-width:1.8px;font-size:15.5px;font-weight:650;letter-spacing:.13em}.maplabel.compact{font-size:7.5px;letter-spacing:.04em;font-family:system-ui,sans-serif;font-weight:700}
+  .city{cursor:pointer}.city .city-dot{fill:#372e23;stroke:#f5ead0;stroke-width:1.15;vector-effect:non-scaling-stroke}.city text{font-size:7.4px;fill:#342d23;paint-order:stroke;stroke:#f0e5c9;stroke-width:1.65px;pointer-events:none}.city.capital text{font-size:8.5px;font-weight:700}.city .city-capital,.city .city-fortress{display:none;vector-effect:non-scaling-stroke}.city.capital .city-dot{display:none}.city.capital .city-capital{display:block;fill:#fff4d8;stroke:#b64231;stroke-width:1.35}.city.fortress .city-dot{display:none}.city.fortress .city-fortress{display:block;fill:#a63f2f;stroke:#fff0d2;stroke-width:1.1;stroke-linejoin:round}.city.fortress text{font-weight:700;fill:#6d3027}
+  .person-leg{fill:none;stroke:#a43f2c;stroke-width:2.6;stroke-linecap:round;opacity:.95;vector-effect:non-scaling-stroke;pointer-events:none;marker-end:url(#routeArrow)}
+  .person-stop{cursor:pointer}.person-stop circle{fill:#f5ead2;stroke:#9f3d2d;stroke-width:2;vector-effect:non-scaling-stroke}.person-stop text{fill:#8f3427;stroke:none!important;font:700 6px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+  .person-stop.leg circle{stroke:#a83f2d;stroke-width:2.4}
+  .person-stop.active circle{fill:#a83f2d;stroke:#fff3d8;stroke-width:2.5}.person-stop.active text{fill:#fff}
+  .city.secondary{display:none}.mapworld.detail .city.secondary{display:block}.city.focus{display:block}.city.focus .city-dot{r:5;fill:#fff;stroke:var(--red);stroke-width:2.5}.world.hide,.regions.hide,.admin-regions.hide,.prefectures.hide,.cities.hide,.rivers.hide,.labels.hide{display:none}
+  .card{position:absolute;z-index:8;left:18px;top:auto;bottom:150px;width:min(350px,calc(100vw - 36px));border-radius:9px;padding:9px 10px 8px}
+  .card.closed{display:none}.phase-heading{font:700 10.5px system-ui,sans-serif;color:#b44131;letter-spacing:.01em}.phase-dots{display:flex;gap:4px;align-items:center;height:14px;padding-bottom:5px;border-bottom:1px solid var(--line)}.phase-dots i{width:5px;height:5px;border-radius:50%;background:#c9c5bc}.phase-dots i.active{background:#bd4935;transform:scale(1.15)}
+  .card h2{margin:5px 0;padding-bottom:5px;border-bottom:1px dashed var(--line);font-size:11px;line-height:1.3}.card .meta{display:flex;align-items:center;gap:5px;margin-top:4px;padding-top:5px;border-top:1px dashed var(--line);font:9px system-ui,sans-serif;color:#5e5549;min-width:0}.card .meta strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card .meta .event-icon{color:#a33e2e;font-size:10px}.card .meta #eventPlace{margin-left:auto;color:var(--muted);font-size:7.5px;white-space:nowrap;max-width:42%;overflow:hidden;text-overflow:ellipsis}
+  .legend{display:flex;flex-wrap:wrap;gap:2px 5px;padding:0}.legend h3{display:none}.legend button{display:flex;align-items:center;border:0;background:transparent;padding:2px 1px;border-radius:3px;font-size:10px;text-align:left}.legend button:hover{background:rgba(90,63,31,.08)}
+  .swatch{width:10px;height:10px;border:1.5px solid rgba(40,30,18,.45);margin-right:3px;border-radius:2px}.legend em{display:none}.legend .neighbor-key .swatch{background:transparent!important;border:1.5px dashed #845c3d}.legend .neighbor-key{color:#655b4d}
+  .map-control-dock{position:absolute;z-index:8;right:340px;bottom:136px;height:40px;display:flex;align-items:stretch;border-radius:5px;overflow:hidden;pointer-events:auto;background:var(--panel);border:1px solid rgba(75,57,30,.2);box-shadow:var(--shadow);backdrop-filter:blur(14px);transition:right .25s ease}.map-control-dock .tools,.map-control-dock .zoom{position:static;margin:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
+  .zoom{display:flex;flex-direction:row;border-radius:0;overflow:hidden}.zoom button{width:39px;height:38px;border:0;border-left:1px solid var(--line);background:transparent;font:19px system-ui,sans-serif}.zoom button:hover{background:rgba(90,63,31,.09)}
+
+  .chronicle{position:absolute;z-index:7;right:0;top:0;bottom:150px;width:322px;padding:16px 15px 14px;background:rgba(246,241,226,.96);border-left:1px solid rgba(78,61,39,.22);box-shadow:-8px 0 26px rgba(48,37,23,.08);display:flex;flex-direction:column;overflow:hidden;transition:transform .25s ease}.chronicle.closed{transform:translateX(100%)}
+  .chronicle-head{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:8px;padding-bottom:7px;border-bottom:2px solid #835437}.chronicle-head h2{margin:0;color:#75492f;font-size:24px;line-height:1.05;font-weight:700;letter-spacing:.07em}.chronicle-head span{font:11px system-ui,sans-serif;color:#6f6658;white-space:nowrap}.chronicle-back{display:none;width:24px;height:24px;margin:0 0 -1px;padding:0;border:1px solid rgba(103,76,49,.25);border-radius:50%;background:rgba(255,255,255,.35);font-size:17px;line-height:1}.chronicle-back.show{display:grid;place-items:center}.chronicle-back:hover{background:#fff8e8}
+  .chronicle-seat{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:7px;padding:8px 0 5px}.chronicle-seat .badge{padding:3px 6px;border-radius:5px;background:#e7e1d4;color:#655b4d;font:700 9px system-ui,sans-serif}.chronicle-seat strong{font-size:11.5px;line-height:1.35}.chronicle-seat .chronicle-link{color:#b43e2d;font-size:10px}
+  .chronicle-summary{margin:6px 0 12px;font-size:11px;line-height:1.58;color:#403a31}
+  .chronicle-idiom{display:block;margin-bottom:6px;padding:6px 8px;border-radius:6px;background:#efe8cf;border:1px solid rgba(109,90,31,.28);color:#5f511f;font-size:11px;line-height:1.5}.chronicle-idiom b{color:#8a5a1f}.chronicle h3{flex:none;margin:0 0 6px;padding-top:1px;font-size:11.5px;color:#645b4f;letter-spacing:.08em}
+  .person-profile{flex:none;margin:1px 0 10px;padding:10px;border:1px solid rgba(137,79,51,.22);border-radius:9px;background:rgba(255,251,241,.58)}.person-profile[hidden]{display:none}
+  .person-profile-top{display:grid;grid-template-columns:42px 1fr;gap:9px;align-items:center}.person-avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#835437;color:#fff9e9;font-size:20px;font-weight:700;box-shadow:inset 0 0 0 2px rgba(255,255,255,.48)}.person-profile-name{display:block;font-size:16px;line-height:1.2;color:#342d24}.person-profile-meta{display:block;margin-top:3px;color:#81776a;font:9.5px system-ui,sans-serif}
+  .person-lifespan{position:relative;height:25px;margin-top:10px}.person-lifespan-rail{position:absolute;left:0;right:0;top:7px;height:5px;border-radius:5px;background:#d8d1c2}.person-lifespan-fill{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:inherit;background:var(--person-color,#835437)}.person-life-ticks{position:absolute;inset:0}.person-life-ticks i{position:absolute;top:4px;width:3px;height:11px;border-radius:2px;background:#fff8e9;border:1px solid var(--person-color,#835437);transform:translateX(-50%)}.person-life-now{position:absolute;top:1px;width:1px;height:16px;background:#27231e;transform:translateX(-50%)}.person-life-labels{position:absolute;left:0;right:0;top:15px;display:flex;justify-content:space-between;color:#81786c;font:8px system-ui,sans-serif}
+  .person-related{display:flex;gap:4px;margin-top:8px;overflow-x:auto;padding-bottom:1px;scrollbar-width:none}.person-related::-webkit-scrollbar{display:none}.person-related button{flex:none;border:1px solid rgba(98,73,46,.2);border-radius:12px;padding:3px 7px;background:rgba(255,255,255,.45);color:#51483c;font:9px system-ui,sans-serif}.person-related button:hover,.person-related button.active{border-color:var(--person-color,#a43f2f);background:#fff9eb;color:#a23b2b}
+  .event-list{display:flex;flex:1;min-height:0;flex-direction:column;gap:5px;overflow:auto;padding-right:3px;scrollbar-width:thin;scrollbar-color:rgba(109,86,56,.34) transparent;overscroll-behavior:contain}.event-item{display:grid;grid-template-columns:62px 1fr;gap:6px;width:100%;padding:8px 8px;border:1px solid rgba(85,68,46,.18);border-radius:7px;background:rgba(255,255,255,.45);text-align:left;box-shadow:0 1px 2px rgba(48,35,20,.04)}.event-item.country-phase{grid-template-columns:72px 1fr}.event-item:hover{background:#fffaf0;border-color:rgba(158,61,47,.38)}.event-item.active{border-color:#bb452f;box-shadow:inset 3px 0 0 #a74230;background:rgba(255,255,255,.72)}.event-year{color:#b63f2d;font-size:10.5px;font-weight:700;white-space:nowrap}.country-phase .event-year{white-space:normal;line-height:1.3}.event-copy{font-size:10px;line-height:1.42;color:#3f3930}.event-site{display:block;margin-top:2px;color:#8a8173;font:8px system-ui,sans-serif}.event-idioms{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}.event-idiom-chip{padding:1px 6px;border-radius:9px;background:#efe8cf;border:1px solid rgba(109,90,31,.3);color:#7a6420;font:8.5px system-ui,sans-serif;white-space:nowrap}
+  .event-cite{display:block;margin-top:4px;text-align:right;color:#9a9284;font:8.5px/1.5 system-ui,sans-serif;letter-spacing:.02em}.event-cite .cite-src{margin-left:10px}.event-cite .cite-src:first-child{margin-left:0}
+  .person-event .event-copy>strong{display:block;font-size:10.5px;color:#332d25}.person-event .event-detail{display:block;margin-top:3px;color:#6d6458;font-size:9px;line-height:1.48;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.person-event.active .event-detail{display:block;-webkit-line-clamp:unset}.person-event .event-age{display:block;margin-top:3px;color:#a23d2d;font:700 8px system-ui,sans-serif}
+  .chronicle-toggle{position:absolute;z-index:9;right:322px;top:47%;width:25px;height:58px;border:1px solid rgba(75,57,30,.22);border-right:0;border-radius:8px 0 0 8px;background:rgba(246,241,226,.94);box-shadow:-3px 2px 9px rgba(44,34,21,.1);font-size:18px;transition:right .25s ease,background .15s}.chronicle-toggle:hover{background:#fff9e9}.chronicle.closed+.chronicle-toggle{right:0}.chronicle.closed~.map-control-dock{right:18px}
+
+  .timeline{--progress:0%;position:absolute;z-index:9;left:18px;right:18px;bottom:16px;height:118px;border-radius:5px;padding:12px 17px 10px;display:grid;grid-template-columns:150px 1fr;align-items:center;gap:14px}
+  .timeline-controls{display:flex;align-items:center;gap:8px}.timeline-controls button{display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.2);transition:background .15s,transform .15s}.timeline-controls button:hover{background:rgba(158,61,47,.1)}.timeline-controls button:active{transform:scale(.94)}
+  .timeline-controls #play{width:38px;height:38px;border-radius:50%;background:var(--red);border-color:var(--red);color:#fff;font:14px system-ui,sans-serif}.timeline-controls #prev,.timeline-controls #next{width:30px;height:30px;border-radius:50%;font:18px system-ui,sans-serif}
+  .year-readout{min-width:54px;margin-left:3px}.year-readout b{font-size:14px}.year-readout small{display:block;font:10px system-ui,sans-serif;color:var(--muted);margin-top:3px;white-space:nowrap}
+  .track{position:relative;height:91px;padding-top:31px}.era-bands{position:absolute;z-index:1;left:0;right:0;top:31px;height:48px;border-radius:3px 10px 10px 3px;overflow:hidden;background:#a2684f;box-shadow:inset 0 0 0 1px rgba(62,43,25,.14)}
+  .era-band{position:absolute;top:0;height:100%;border-right:2px solid rgba(244,234,210,.56);color:#fff;text-shadow:0 1px 2px rgba(45,31,20,.45);overflow:hidden}.era-band span{position:absolute;inset:7px 2px auto;white-space:nowrap;text-align:center;font-size:13px;letter-spacing:.06em}.era-band.narrow span{display:none}.era-band:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,.08),rgba(48,31,18,.08));pointer-events:none}
+  .track input{position:absolute;z-index:6;left:0;right:0;top:26px;width:100%;height:58px;margin:0;cursor:ew-resize;appearance:none;-webkit-appearance:none;background:transparent;outline:0}.track input::-webkit-slider-runnable-track{height:48px;background:transparent}.track input::-moz-range-track{height:48px;background:transparent}.track input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:10px;height:58px;margin-top:-5px;border:0;background:transparent}.track input::-moz-range-thumb{width:10px;height:58px;border:0;background:transparent}
+  .year-bubble{position:absolute;z-index:8;left:var(--progress);top:0;transform:translateX(-50%);max-width:290px;padding:5px 10px;border-radius:7px;background:#302a24;color:#fffdf5;text-align:center;font:600 11px system-ui,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 3px 9px rgba(40,29,18,.25)}
+  .playhead{position:absolute;z-index:7;left:var(--progress);top:27px;width:4px;height:57px;border-radius:3px;background:#342c24;transform:translateX(-2px);pointer-events:none}.playhead:before{content:"";position:absolute;left:50%;top:-5px;width:8px;height:8px;border:2px solid #342c24;background:#f2ead7;border-radius:50%;transform:translateX(-50%)}
+  .ticks{position:absolute;z-index:3;left:0;right:0;bottom:0;height:12px;color:var(--muted);font:9px system-ui,sans-serif}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+  .event-dots{position:absolute;z-index:4;left:0;right:0;top:68px;height:8px;pointer-events:none}.event-dots i{position:absolute;top:0;width:4px;height:4px;border-radius:50%;background:rgba(255,248,230,.86);box-shadow:0 0 0 1px rgba(54,38,23,.1)}
+  .status{position:absolute;right:19px;bottom:118px;z-index:7;font:10px system-ui,sans-serif;color:rgba(60,49,35,.7)}
+
+  @media (max-width:820px){
+    .topbar{left:10px;right:10px;top:10px}.brand{height:45px;padding-right:11px}.brand small{display:none}.search-shell{flex:1;width:auto;min-width:0}.search{height:45px}.search kbd{display:none}.search-results{top:50px}
+    .card{left:10px;top:auto;bottom:126px;width:min(330px,calc(100vw - 20px));padding:8px 10px}.card h2{font-size:10.5px}.phase-heading{font-size:9.5px}.legend{max-height:48px;overflow:hidden}.legend button{font-size:9px}.card .meta #eventPlace{display:none}
+    .map-control-dock{right:10px;bottom:122px}.map-actions{display:none}.zoom button:first-child{border-left:0}
+    .chronicle,.chronicle-toggle{display:none}
+    .timeline{left:10px;right:10px;bottom:10px;height:108px;grid-template-columns:106px 1fr;gap:7px;padding:8px}.timeline-controls{gap:3px}.timeline-controls #prev,.timeline-controls #next{width:25px;height:25px}.timeline-controls #play{width:32px;height:32px}.year-readout{display:none}.era-band span{font-size:10px}.ticks span:nth-child(even){display:none}.year-bubble{font-size:9px;max-width:180px}.status{display:none}
+  }
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="mapstage" id="mapstage" aria-label="互動歷史地圖，可拖曳與縮放">
+    <svg id="atlas" viewBox="0 0 1200 760" role="img" aria-label="山河紀互動歷史地圖" aria-describedby="mapDesc">
+      <desc id="mapDesc">中國歷代疆域、政區、城市、河流與歷史時間軸。</desc>
+      <defs>
+        <filter id="paperNoise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feBlend in="SourceGraphic" in2="n" mode="multiply"/></filter>
+        <radialGradient id="sea" cx="48%" cy="40%"><stop offset="0" stop-color="#dce6e3"/><stop offset="1" stop-color="#bacdce"/></radialGradient>
+        <marker id="routeArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0 0.5 L9 5 L0 9.5 Z" fill="#a43f2c"/></marker>
+      </defs>
+      <g class="mapworld" id="mapworld">
+        <image class="terrain-relief" id="terrainRelief" href="../images/jiangshan-terrain-relief.webp" x="20" y="-10" width="1160" height="780" preserveAspectRatio="none"/>
+        <g class="earth" id="earth" aria-label="世界地理底圖"></g>
+        <g class="land" id="land" aria-hidden="true"></g>
+        <g class="world" id="world" aria-label="周邊世界"></g>
+        <g class="terrain" aria-hidden="true">
+          <path d="M180 210 Q250 140 330 198 T495 182 T660 158"/><path d="M212 243 Q305 176 395 232 T574 213"/><path d="M250 520 Q340 448 436 500 T620 478 T778 492"/><path d="M405 285 Q478 240 548 276 T690 257"/>
+        </g>
+        <g class="regions" id="regions">
+          <path class="region" data-key="northwest" d="M187 201 287 153 399 176 462 246 430 332 326 348 234 306 168 262Z"/>
+          <path class="region" data-key="north" d="M462 246 545 185 674 190 750 245 731 325 628 354 535 326 430 332Z"/>
+          <path class="region" data-key="northeast" d="M674 190 781 145 906 183 1000 252 947 318 838 300 731 325 750 245Z"/>
+          <path class="region" data-key="central" d="M430 332 535 326 628 354 641 448 551 497 448 456 382 398Z"/>
+          <path class="region" data-key="east" d="M628 354 731 325 838 300 897 362 851 451 762 485 641 448Z"/>
+          <path class="region" data-key="southwest" d="M382 398 448 456 551 497 520 601 421 638 320 576 302 482Z"/>
+          <path class="region" data-key="south" d="M551 497 641 448 762 485 789 568 713 644 612 625 520 601Z"/>
+          <path class="region" data-key="southeast" d="M762 485 851 451 926 503 901 591 811 639 713 644 789 568Z"/>
+        </g>
+        <g class="admin-regions" id="adminRegions" aria-label="一級政區界"></g>
+        <g class="prefectures" id="prefectures" aria-label="郡州府界"></g>
+        <path class="ghost" id="ghost" d="M201 196 291 164 392 183 455 249 540 191 670 199 774 154 899 188 985 252 941 308 842 293 900 365 851 443 927 509 895 584 808 631 712 637 613 618 520 592 424 630 326 571 311 486 389 399 438 334 329 341 236 300 176 259Z"/>
+        <g class="lakes" id="lakes"></g>
+        <g class="rivers" id="rivers">
+          <path class="river" d="M259 255 Q372 277 461 261 T650 290 T850 275"/><path class="river" d="M332 449 Q445 415 532 454 T714 478 T877 492"/><path class="river minor" d="M540 212 Q576 294 553 382 T592 537"/>
+          <text class="river-label" x="700" y="275">黃河</text><text class="river-label" x="720" y="478">長江</text>
+        </g>
+        <g class="hydro-labels" id="hydroLabels"></g>
+        <g class="labels" id="labels">
+          <text class="maplabel" data-for="northwest" x="316" y="252">秦</text><text class="maplabel" data-for="north" x="588" y="263">趙</text><text class="maplabel" data-for="northeast" x="833" y="231">燕</text>
+          <text class="maplabel" data-for="central" x="505" y="405">魏</text><text class="maplabel" data-for="east" x="750" y="391">齊</text><text class="maplabel" data-for="southwest" x="417" y="527">蜀</text><text class="maplabel" data-for="south" x="647" y="549">楚</text><text class="maplabel" data-for="southeast" x="832" y="546">吳</text>
+        </g>
+        <g class="cities" id="cities">
+          <g class="city capital" data-name="長安" transform="translate(407 316)"><circle r="5"/><text x="10" y="4">長安</text></g>
+          <g class="city capital" data-name="洛陽" transform="translate(550 347)"><circle r="5"/><text x="10" y="4">洛陽</text></g>
+          <g class="city" data-name="成都" transform="translate(430 512)"><circle r="4"/><text x="9" y="4">成都</text></g>
+          <g class="city" data-name="建業" transform="translate(758 515)"><circle r="4"/><text x="9" y="4">建業</text></g>
+          <g class="city" data-name="襄陽" transform="translate(589 457)"><circle r="4"/><text x="9" y="4">襄陽</text></g>
+          <g class="city" data-name="臨淄" transform="translate(747 354)"><circle r="4"/><text x="9" y="4">臨淄</text></g>
+          <g class="city" data-name="薊" transform="translate(751 248)"><circle r="4"/><text x="9" y="4">薊</text></g>
+        </g>
+        <g class="person-route" id="personRoute" aria-label="人物生平足跡"></g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="topbar">
+    <div class="brand"><span class="seal">紀</span><span><b>山河紀</b><small>CHRONICLES OF THE REALM</small></span></div>
+    <div class="search-shell" id="searchShell">
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="search" autocomplete="off" placeholder="搜尋人物、地名、政權、史事、典故或事件脈絡" aria-controls="searchResults" aria-expanded="false"><kbd>⌘ K</kbd><button class="search-clear" id="searchClear" type="button" aria-label="清除搜尋">×</button></label>
+      <div class="search-results" id="searchResults" role="listbox"></div>
+    </div>
+  </div>
+
+  <div class="layers" id="layers">
+    <h3>圖層</h3>
+    <label><input type="checkbox" data-layer="terrainRelief" checked> 地形陰影</label>
+    <label><input type="checkbox" data-layer="world" checked> 周邊世界</label>
+    <label><input type="checkbox" data-layer="regions" checked> 歷史疆域</label>
+    <label><input type="checkbox" data-layer="adminRegions" checked> 一級政區</label>
+    <label><input type="checkbox" data-layer="prefectures" checked> 郡州府界</label>
+    <label><input type="checkbox" data-layer="labels" checked> 政權名稱</label>
+    <label><input type="checkbox" data-layer="cities" checked> 古代城邑</label>
+    <label><input type="checkbox" data-layer="rivers" checked> 山川水系</label>
+  </div>
+
+  <aside class="card" id="eventCard">
+    <div class="phase-heading" id="phaseHeading">戰國 · 階段 1/18（前403—前376）</div>
+    <div class="phase-dots" id="phaseDots" aria-hidden="true"></div>
+    <h2 id="eventText">戰國初期前葉 · 三家分晉、田氏代齊與鄭國尚存</h2>
+    <div class="legend" id="legend"><h3>政權圖例</h3></div>
+    <div class="meta"><span class="event-icon">♜</span><strong id="eventTitle">三家分晉</strong><span id="eventPlace">洛陽 · 晉陽</span></div>
+  </aside>
+  <aside class="chronicle" id="chronicle" aria-label="歷代大事記">
+    <div class="chronicle-head"><button class="chronicle-back" id="chronicleBack" aria-label="返回朝代大事記">‹</button><h2 id="chronicleEra">戰國</h2><span id="chronicleRange">前403 — 前221</span></div>
+    <div class="chronicle-seat"><span class="badge" id="chronicleBadge">都城</span><strong id="chronicleSeat">洛陽（周） · 七雄諸都</strong><span class="chronicle-link" id="chronicleLink">圖志</span></div>
+    <p class="chronicle-summary" id="chronicleSummary"></p>
+    <section class="person-profile" id="personProfile" hidden aria-label="人物生平概覽">
+      <div class="person-profile-top"><span class="person-avatar" id="personAvatar"></span><div><strong class="person-profile-name" id="personProfileName"></strong><span class="person-profile-meta" id="personProfileMeta"></span></div></div>
+      <div class="person-lifespan" id="personLifespan"><div class="person-lifespan-rail"><span class="person-lifespan-fill"></span></div><div class="person-life-ticks" id="personLifeTicks"></div><span class="person-life-now" id="personLifeNow"></span><div class="person-life-labels"><span id="personBorn"></span><span id="personDied"></span></div></div>
+      <div class="person-related" id="personRelated" aria-label="同期人物"></div>
+    </section>
+    <h3 id="chronicleSectionTitle">重大事件</h3>
+    <div class="event-list" id="eventList"></div>
+  </aside>
+  <button class="chronicle-toggle" id="chronicleToggle" aria-label="收起大事記" aria-expanded="true">›</button>
+  <div class="map-control-dock">
+    <div class="tools map-actions"><button id="reset">復位</button><button id="about">圖志</button><button id="layerBtn">圖層 ▾</button></div>
+    <div class="zoom"><button id="zoomIn" aria-label="放大">+</button><button id="zoomOut" aria-label="縮小">−</button></div>
+  </div>
+  <div class="status">地形：江山時序 GPL-3.0 · 郡州府界：CHGIS V6 / Hartwell CHGIS，本機使用 · 滾輪縮放 · 拖曳平移</div>
+
+  <section class="timeline" aria-label="歷史時間軸">
+    <div class="timeline-controls"><button id="prev" aria-label="上一年">‹</button><button id="play" aria-label="播放">▶</button><button id="next" aria-label="下一年">›</button><span class="year-readout"><b id="yearLabel">前403</b><small id="phaseLabel">戰國初期</small></span></div>
+    <div class="track"><output class="year-bubble" id="yearBubble" for="time">公元前403年 · 戰國</output><div class="era-bands" id="eraBands" aria-hidden="true"></div><div class="event-dots" id="eventDots" aria-hidden="true"></div><div class="playhead" aria-hidden="true"></div><div class="ticks" id="ticks"></div><input id="time" type="range" min="0" max="7" value="0" step="1" aria-label="按年選擇年代"></div>
+  </section>
+</main>
+
+<script src="../js/vendor/d3.v7.min.js"></script>
+<script src="../js/vendor/topojson-client.min.js"></script>
+<script src="../js/vendor/world-110m.js"></script>
+<script src="../js/jiangshan-atlas-data.js"></script>
+<script src="../private/jiangshan-atlas-prefectures.js"></script>
+<script src="../js/jiangshan-map-data.js"></script>
+<script src="../js/jiangshan-china-geo-data.js"></script>
+<script src="../private/jiangshan-atlas-snapshots.js"></script>
+<script src="../js/jiangshan-preqin-snapshots.js"></script>
+<script type="text/plain" id="legacy-atlas-prototype">
+(() => {
+  const phases = [
+    {year:'前403',yearNum:-403,key:'zhanguo',snap:'s_zhanguo_a',era:'戰國',dynasty:'列國並立',reign:'公元前 403 年 · 周威烈王二十三年',title:'三家分晉',text:'周威烈王冊命韓、趙、魏為諸侯。晉國舊地至此由三家分立，戰國時代的格局逐漸成形。',place:'河東 · 中原'},
+    {year:'前221',yearNum:-221,key:'qin',snap:'s_qin_a',era:'秦',dynasty:'天下一統',reign:'公元前 221 年 · 秦始皇二十六年',title:'秦滅六國',text:'秦王政完成兼併，建立第一個大一統帝國。郡縣制、度量衡與文字的整合重塑了天下。',place:'咸陽 · 關中'},
+    {year:'200',yearNum:200,key:'donghan',snap:'s_donghan_200',era:'東漢末',dynasty:'群雄逐鹿',reign:'公元 200 年 · 漢獻帝建安五年',title:'官渡之戰',text:'曹操在官渡擊敗袁紹，北方力量的消長由此逆轉。各地仍由不同軍閥與州牧控制。',place:'官渡 · 黃河之南'},
+    {year:'208',yearNum:208,key:'donghan',snap:'s_donghan_e0',era:'東漢末',dynasty:'赤壁風雲',reign:'公元 208 年 · 漢獻帝建安十三年',title:'赤壁之戰',text:'孫劉聯軍在長江擊退曹操。北方、荊益與江東的三分格局自此逐漸清晰。',place:'赤壁 · 長江'},
+    {year:'229',yearNum:229,key:'sanguo',snap:'s_sanguo_a',era:'三國',dynasty:'魏蜀吳',reign:'公元 229 年 · 吳大帝黃龍元年',title:'三國鼎立',text:'孫權稱帝後，魏、蜀、吳三個皇權並立。山川險阻、糧運與人口共同塑造了疆界。',place:'建業 · 江東'},
+    {year:'280',yearNum:280,key:'xijin',snap:'s_xijin_a',era:'西晉',dynasty:'短暫一統',reign:'公元 280 年 · 晉武帝太康元年',title:'晉滅吳',text:'王濬樓船順江而下，吳主孫皓投降。分裂近百年的天下重新歸於一朝。',place:'建業 · 長江下游'},
+    {year:'755',yearNum:755,key:'tang',snap:'s_tang_b0a',era:'唐',dynasty:'盛世轉折',reign:'公元 755 年 · 唐玄宗天寶十四載',title:'安史之亂',text:'安祿山自范陽起兵。帝國的軍鎮、財政與地方秩序在此後數十年間深刻改變。',place:'范陽 · 河北'},
+    {year:'1127',yearNum:1127,key:'nansong',snap:'s_nansong_1127',era:'宋金',dynasty:'南北對峙',reign:'公元 1127 年 · 宋高宗建炎元年',title:'靖康之變',text:'北宋都城陷落，宋室南渡。此後金與南宋隔淮河、秦嶺長期對峙。',place:'汴京 · 中原'}
+  ];
+  const atlas=window.JIANGSHAN_ATLAS_DATA;
+  const privateAtlas=window.JIANGSHAN_PREFECTURES;
+  const legend=document.querySelector('#legend'), time=document.querySelector('#time'), ticks=document.querySelector('#ticks');
+  const allPolities=Object.values(atlas.snapshots).flatMap(s=>s.features.filter(f=>f.properties.layer==='polity'&&f.properties.role!=='neighbor'));
+  const chinaFrame={type:'Polygon',coordinates:[[[80,18],[132,18],[132,50],[80,50],[80,18]]]};
+  const projection=d3.geoIdentity().reflectY(true).fitExtent([[130,105],[1070,690]],chinaFrame);
+  const path=d3.geoPath(projection), palette=['#9d4b3e','#5f8175','#b18443','#8c6b54','#5b8187','#947750','#728d59','#6d8097','#80688a','#a06d55'];
+  let regionEls=[],labelEls=[],index=0,timer=null,scale=1,tx=0,ty=0,drag=null,currentNames=[];
+  const $=s=>document.querySelector(s);
+
+  ['regions','prefectures','labels','cities','rivers'].forEach(id=>document.getElementById(id).innerHTML='');
+  phases.forEach(p=>{const s=document.createElement('span');s.textContent=p.year;ticks.appendChild(s)});
+  function colorFor(name,tint){
+    if(tint&&tint!=='#3d3934'&&tint!=='#5a554f')return tint;
+    let n=0;for(const c of name)n=(n*31+c.charCodeAt(0))>>>0;return palette[n%palette.length];
+  }
+  function renderMap(p){
+    const snap=atlas.snapshots[p.snap],polities=snap.features.filter(f=>f.properties.layer==='polity'&&f.properties.role!=='neighbor');
+    polities.forEach(f=>f._color=colorFor(f.properties.title,f.properties.tint));
+    d3.select('#regions').selectAll('path').data(polities,f=>f.properties.title).join('path')
+      .attr('class','region').attr('d',path).style('fill',f=>f._color).attr('data-power',f=>f.properties.title);
+    regionEls=[...document.querySelectorAll('#regions .region')];
+    const prefectures=privateAtlas&&privateAtlas.snapshots[p.snap]?privateAtlas.snapshots[p.snap].features:[];
+    d3.select('#prefectures').selectAll('path').data(prefectures).join('path').attr('class','prefecture').attr('d',path);
+
+    const shown=polities.filter(f=>f.properties.role==='main'||path.area(f)>260);
+    d3.select('#labels').selectAll('text').data(shown,f=>f.properties.title).join('text').attr('class','maplabel')
+      .attr('x',f=>projection(f.properties.anchor||d3.geoCentroid(f))[0]).attr('y',f=>projection(f.properties.anchor||d3.geoCentroid(f))[1]).text(f=>f.properties.title);
+    labelEls=[...document.querySelectorAll('#labels .maplabel')];
+
+    const activeCities=atlas.settlements.features.filter(f=>{const x=f.properties;return x.dynasty===p.key&&(x.appear==null||p.yearNum>=x.appear)&&(x.vanish==null||p.yearNum<=x.vanish)}).sort((a,b)=>(b.properties.capital?4:b.properties.tier===1?2:0)-(a.properties.capital?4:a.properties.tier===1?2:0)).slice(0,18);
+    const city=d3.select('#cities').selectAll('g').data(activeCities,f=>f.properties.ancient).join('g').attr('class',f=>'city'+(f.properties.capital?' capital':'')).attr('data-name',f=>f.properties.ancient).attr('transform',f=>'translate('+projection(f.geometry.coordinates).join(' ')+')');
+    city.selectAll('*').remove();city.append('circle').attr('r',f=>f.properties.capital?5:3.5);city.append('text').attr('x',8).attr('y',4).text(f=>f.properties.ancient);
+
+    d3.select('#rivers').selectAll('path').data(atlas.rivers.features).join('path').attr('class',f=>'river'+((f.properties.rank||5)>2?' minor':'')).attr('d',path);
+    d3.select('#rivers').selectAll('text').remove();
+    const prev=phases[Math.max(0,index-1)],ghost=atlas.snapshots[prev.snap].features.filter(f=>f.properties.layer==='polity'&&f.properties.role!=='neighbor');
+    d3.select('#ghost').attr('d',path({type:'FeatureCollection',features:ghost})).style('opacity',index?'.48':'.14');
+    document.querySelector('.terrain').innerHTML='';
+    currentNames=[...new Set(polities.map(f=>f.properties.title))];
+    const list=$('#places');list.innerHTML='';[...activeCities.map(f=>f.properties.ancient),...currentNames].forEach(name=>{const o=document.createElement('option');o.value=name;list.appendChild(o)});
+    return polities;
+  }
+  function render(i){
+    index=Math.max(0,Math.min(phases.length-1,i)); const p=phases[index]; time.value=index;
+    $('#era').textContent=p.era;$('#dynasty').textContent=p.dynasty;$('#reign').textContent=p.reign;
+    $('#eventTitle').textContent=p.title;$('#eventText').textContent=p.text;$('#eventPlace').textContent=p.place;
+    $('#yearLabel').textContent=p.year;$('#phaseLabel').textContent=p.era;
+    const polities=renderMap(p);
+    legend.querySelectorAll('button').forEach(b=>b.remove());
+    currentNames.forEach(name=>{
+      const matches=polities.filter(f=>f.properties.title===name),b=document.createElement('button');b.dataset.power=name;
+      b.innerHTML=`<span class="swatch" style="background:${matches[0]._color}"></span>${name}<em>${matches.length} 地</em>`;
+      b.onmouseenter=()=>highlight(name);b.onmouseleave=()=>highlight();b.onclick=()=>highlight(name,true);legend.appendChild(b);
+    });
+  }
+  function highlight(name,lock=false){regionEls.forEach(el=>{el.classList.toggle('dim',!!name&&el.dataset.power!==name);el.classList.toggle('hot',!!name&&el.dataset.power===name)});if(lock&&name)setTimeout(()=>highlight(),1600)}
+  function step(d){render((index+d+phases.length)%phases.length)}
+  function play(){if(timer){clearInterval(timer);timer=null;$('#play').textContent='▶'}else{timer=setInterval(()=>step(1),1800);$('#play').textContent='Ⅱ'}}
+  time.oninput=e=>render(+e.target.value);$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);$('#play').onclick=play;
+  addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#search').focus()}else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);else if(e.key===' '&&e.target.tagName!=='INPUT'){e.preventDefault();play()}});
+
+  $('#layerBtn').onclick=()=>$('#layers').classList.toggle('open');
+  document.querySelectorAll('[data-layer]').forEach(x=>x.onchange=()=>$('#'+x.dataset.layer).classList.toggle('hide',!x.checked));
+  $('#about').onclick=()=>$('#eventCard').classList.toggle('closed');
+  $('#search').onchange=e=>{
+    const q=e.target.value.trim(),city=[...document.querySelectorAll('.city')].find(c=>c.dataset.name===q),power=currentNames.find(n=>n===q);
+    document.querySelectorAll('.city').forEach(c=>c.classList.remove('focus'));
+    if(city){city.classList.add('focus');const m=city.getAttribute('transform').match(/[\d.]+/g).map(Number);scale=1.55;tx=600-m[0]*scale;ty=370-m[1]*scale;applyTransform()}
+    else if(power)highlight(power,true);
+  };
+
+  const world=$('#mapworld'),stage=$('#mapstage');
+  function applyTransform(){scale=Math.max(.65,Math.min(3.2,scale));world.style.transform=`translate(${tx}px,${ty}px) scale(${scale})`}
+  function reset(){scale=1;tx=0;ty=0;applyTransform();document.querySelectorAll('.city').forEach(c=>c.classList.remove('focus'))}
+  function zoom(f,cx=600,cy=380){const old=scale;scale*=f;scale=Math.max(.65,Math.min(3.2,scale));tx=cx-(cx-tx)*scale/old;ty=cy-(cy-ty)*scale/old;applyTransform()}
+  $('#zoomIn').onclick=()=>zoom(1.25);$('#zoomOut').onclick=()=>zoom(.8);$('#reset').onclick=reset;
+  stage.addEventListener('wheel',e=>{e.preventDefault();const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*1200,y=(e.clientY-r.top)/r.height*760;zoom(e.deltaY<0?1.12:.89,x,y)},{passive:false});
+  stage.addEventListener('pointerdown',e=>{if(e.target.closest('.topbar,.card,.legend,.timeline,.zoom,.layers'))return;drag={x:e.clientX,y:e.clientY,tx,ty};stage.setPointerCapture(e.pointerId)});
+  stage.addEventListener('pointermove',e=>{if(!drag)return;const r=stage.getBoundingClientRect();tx=drag.tx+(e.clientX-drag.x)*1200/r.width;ty=drag.ty+(e.clientY-drag.y)*760/r.height;applyTransform()});
+  stage.addEventListener('pointerup',()=>drag=null);stage.addEventListener('pointercancel',()=>drag=null);
+  render(0);
+})();
+</script>
+<script src="../js/three-kingdoms-data.js"></script>
+<script src="../js/jiangshan-persons-lore.js"></script>
+<script src="../js/jiangshan-idioms.js"></script>
+<script src="../js/jiangshan-storylines.js"></script>
+<script src="../js/jiangshan-atlas-ui.js"></script>
+</body>
+</html>

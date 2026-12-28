@@ -1,0 +1,46 @@
+/* Roman Empire explainer. The map, timeline cards and cast chart use css/three-kingdoms.css;
+   this file adds the legends table widths, the "Why did the West fall?" cards and each step's
+   "Emperors in these years" list. */
+table.re-myth td:first-child{width:30%;font-weight:700}
+.tk-step .tk-q p[lang] i{font-style:italic}
+
+.re-why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.re-card{background:#fff;border:1px solid var(--rule);border-top:4px solid var(--card-c,#a8322d);padding:14px 16px 12px}
+.re-card:nth-child(2){--card-c:#3e6aa8}
+.re-card:nth-child(3){--card-c:#c2672d}
+.re-card:nth-child(4){--card-c:#4f8a55}
+.re-card:nth-child(5){--card-c:#6d4b3d}
+.re-card:nth-child(6){--card-c:#7c8f63}
+.re-card h4{font-family:var(--sans);font-size:16px;font-weight:800;margin:0 0 4px}
+.re-card p{font-size:15px;line-height:1.5;margin:0 0 8px}
+.re-card .re-who{font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.re-card .re-now{font-size:14px;color:#4a463f;border-top:1px dashed var(--rule);padding-top:8px;margin:0}
+@media(max-width:1000px){.re-why{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){
+  .re-why{grid-template-columns:1fr}
+  table.re-myth td:first-child{width:auto}
+}
+@media print{.re-card{break-inside:avoid}}
+
+/* "Emperors in these years": collapsed by default, so the steps stay short */
+.re-reigns{margin:14px 0 4px;border:1px solid var(--rule);background:#fff;font-family:var(--sans)}
+.re-reigns summary{cursor:pointer;padding:9px 12px;font-size:13.5px;line-height:1.35;list-style:none;display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}
+.re-reigns summary::-webkit-details-marker{display:none}
+.re-reigns summary::before{content:'+';font-weight:800;width:12px;flex:none;color:var(--muted)}
+.re-reigns[open] summary::before{content:'–'}
+.re-reigns summary:focus-visible{outline:2px solid #a8322d;outline-offset:2px}
+.re-rs{font-weight:800}
+.re-rn{color:var(--muted)}
+.re-rlist{list-style:none;margin:0;padding:0 12px 10px;border-top:1px solid var(--rule)}
+.re-r{padding:10px 0 6px;border-bottom:1px dashed var(--rule)}
+.re-r:last-child{border-bottom:0}
+.re-rh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.re-rh .tk-av{width:26px;height:26px;font-size:11.5px}
+.re-rr{color:var(--muted);font-size:12.5px}
+.re-follow{margin-left:auto;font:inherit;font-size:12px;font-weight:700;padding:3px 10px;border:1.5px solid var(--pc);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.re-follow:hover,.re-r.on .re-follow{background:var(--pc);color:#fff}
+.re-follow:focus-visible{outline:2px solid var(--pc);outline-offset:2px}
+.re-ev{list-style:none;margin:6px 0 0 34px;padding:0;font-size:13.5px;line-height:1.45;color:#3d3a35}
+.re-ev li{display:flex;gap:8px;margin:2px 0}
+.re-y{flex:none;min-width:44px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+@media(max-width:620px){.re-ev{margin-left:0}}

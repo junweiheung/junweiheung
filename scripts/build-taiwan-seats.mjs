@@ -206,14 +206,22 @@ for (const t of lyThemes) {
   t2[y] = await seatVote('ELC', 'L0', 'L1', t.theme_id, code, '02', t.vote_date);
 }
 t2['2013'] = await seatVote('BEL', 'L0', 'L1', '3e6717538cbdc339051862a62fc2ff79', '05_000', '02', '2013-01-26');
-const kh = (out.seats['kaohsiung-mayor'] = {}), tp = (out.seats['taipei-mayor'] = {});
-for (const t of await themes('ELC_C1')) {
-  const all = rows(await get(`data/tickets/ELC/C1/00/${t.theme_id}/C/${ALL}.json`));
-  for (const [name, o] of [['高雄市', kh], ['臺北市', tp]]) {
-    const r = all.find(x => x.area_name === name);
-    if (r) o[t.vote_date.slice(0, 4)] = await seatVote('ELC', 'C1', '00', t.theme_id, `${r.prv_code}_${r.city_code}`, null, t.vote_date);
+// Each head seat told in full, by the names its area went by: a county that became a city keeps its story
+const HEADS = { 'kaohsiung-mayor': ['高雄市'], 'taipei-mayor': ['臺北市'], 'newtaipei-mayor': ['臺北縣', '新北市'],
+  'taoyuan-mayor': ['桃園縣', '桃園市'], 'taichung-mayor': ['臺中市'], 'tainan-mayor': ['臺南市'],
+  'keelung-mayor': ['基隆市'], 'hsinchucity-mayor': ['新竹市'], 'hsinchucounty-mayor': ['新竹縣'], 'miaoli-mayor': ['苗栗縣'],
+  'changhua-mayor': ['彰化縣'], 'nantou-mayor': ['南投縣'], 'yunlin-mayor': ['雲林縣'], 'chiayicity-mayor': ['嘉義市'],
+  'chiayicounty-mayor': ['嘉義縣'], 'pingtung-mayor': ['屏東縣'], 'yilan-mayor': ['宜蘭縣'], 'hualien-mayor': ['花蓮縣'],
+  'taitung-mayor': ['臺東縣'], 'penghu-mayor': ['澎湖縣'], 'kinmen-mayor': ['金門縣'], 'lienchiang-mayor': ['連江縣'] };
+for (const k of Object.keys(HEADS)) out.seats[k] = {};
+for (const sub of ['C2', 'C1']) for (const t of await themes('ELC_' + sub)) {
+  const all = rows(await get(`data/tickets/ELC/${sub}/00/${t.theme_id}/C/${ALL}.json`));
+  for (const [k, names] of Object.entries(HEADS)) {
+    const r = all.find(x => names.includes(norm(x.area_name)));
+    if (r) out.seats[k][t.vote_date.slice(0, 4)] = await seatVote('ELC', sub, '00', t.theme_id, `${r.prv_code}_${r.city_code}`, null, t.vote_date);
   }
 }
+const kh = out.seats['kaohsiung-mayor'];
 kh['2020b'] = await seatVote('BEL', 'C1', '00', '4f9c64c708b10bbee8ff568fcc3529b8', '64_000', null, '2020-08-15');
 kh['2020r'] = await seatVote('RCL', 'C1', '00', '4352353c46fd35c96f5a332e231e67d4', '64_000', null, '2020-06-06');
 

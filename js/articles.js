@@ -1191,10 +1191,34 @@ window.BOTTLENECK = {
       ],
       // A psychology reader's guide. It profiles no company, so nothing is added to the company map.
       chain: []
+    },
+    {
+      id: "roman-empire",
+      href: "explainers/roman-empire.html",
+      title: "The Roman Empire: How It Was Built and How the West Was Lost, 44 BC\u2013AD 476",
+      short: "The Roman Empire",
+      kicker: "Explainer",
+      topic: "Roman Empire",
+      category: "History",
+      date: "2026-12-11",
+      readMins: 21,
+      dek: "In 44 BC a republic that already ruled the Mediterranean killed the man who had made himself its master. His heir turned it into an empire that lasted five centuries in the west and a thousand more years in the east. A scrolling map of the borders, and one life followed through it: Augustus, Hadrian, Marcus Aurelius, Zenobia, Constantine or Galla Placidia.",
+      summary: "A scrolling map of Rome from the Ides of March to the last western emperor, with six lives to follow through it",
+      thumb: "../images/thumbs/roman-empire.svg",
+      stats: [
+        { big: "27 BC", text: "Octavian becomes Augustus. Every office of the republic carried on, and he held the ones that mattered." },
+        { big: "117", text: "The empire at its largest, under Trajan. His successor Hadrian gave the newest conquests back at once." },
+        { big: "260", text: "An emperor taken prisoner by Persia, and the empire split three ways until 274." },
+        { big: "476", text: "The last western emperor pensioned off. The eastern empire lasted until 1453." }
+      ],
+      // A history explainer about Rome. Linked on the country map to Italy;
+      // it profiles no company, so it adds nothing to the company map.
+      chain: []
     }
   ],
 
   related: [
+    ["roman-empire", "three-kingdoms", "Two empires in pieces at once: Rome\u2019s third-century crisis came while China was split three ways"],
     ["psych-effects", "degree-pay", "The Peter Principle: promotions reward the job you have, not the one you get"],
     ["psych-effects", "card-abroad", "Weber\u2013Fechner: a fee in percent is easy to miss on a large purchase"],
     ["chip-direction", "smile", "Where value is moving in chips, and who keeps the money at each step"],
