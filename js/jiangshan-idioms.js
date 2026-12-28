@@ -4,9 +4,9 @@
    with a well-attested single source figure are included (no fabricated attributions). */
 window.PERSON_IDIOMS = [
   // 韩信 (Han Xin) — 与韩信相关的经典成语
-  { idiom: '胯下之辱', person: 'hanxin', note: '少年受辱于淮阴屠中少年，忍胯下之辱' },
-  { idiom: '一饭千金', person: 'hanxin', note: '报答曾施饭的漂母以千金' },
-  { idiom: '国士无双', person: 'hanxin', note: '萧何荐韩信：诸将易得，至如信者，国士无双' },
+  { idiom: '胯下之辱', person: 'hanxin', note: '少年受辱于淮阴屠中少年，忍胯下之辱', year: -210 },
+  { idiom: '一饭千金', person: 'hanxin', note: '报答曾施饭的漂母以千金', year: -210 },
+  { idiom: '国士无双', person: 'hanxin', note: '萧何荐韩信：诸将易得，至如信者，国士无双', year: -206 },
   { idiom: '明修栈道，暗度陈仓', person: 'hanxin', note: '佯修栈道，暗出陈仓袭取关中', year: -206 },
   { idiom: '明修栈道暗度陈仓', person: 'hanxin', note: '佯修栈道，暗出陈仓袭取关中', year: -206 },
   { idiom: '暗度陈仓', person: 'hanxin', note: '暗出陈仓奇袭关中', year: -206 },
@@ -14,12 +14,12 @@ window.PERSON_IDIOMS = [
   { idiom: '置之死地而后生', person: 'hanxin', note: '井陉背水阵，陷之死地而后生', year: -204 },
   { idiom: '十面埋伏', person: 'hanxin', note: '垓下合围项羽', year: -202 },
   { idiom: '四面楚歌', person: 'xiangyu', note: '垓下被围，夜闻四面楚歌', year: -202 },
-  { idiom: '多多益善', person: 'hanxin', note: '韩信将兵，多多益善' },
+  { idiom: '多多益善', person: 'hanxin', note: '韩信将兵，多多益善（降为淮阴侯后与高祖论兵）', year: -201 },
   { idiom: '成也萧何，败也萧何', person: 'hanxin', note: '成于萧何之荐，败于萧何之谋', year: -196 },
   { idiom: '成也萧何败也萧何', person: 'hanxin', note: '成于萧何之荐，败于萧何之谋', year: -196 },
-  { idiom: '妇人之仁', person: 'hanxin', note: '韩信评项羽，不能任贤授能' },
-  { idiom: '独当一面', person: 'hanxin', note: '张良荐韩信可独当一面' },
-  { idiom: '愚者千虑', person: 'hanxin', note: '广武君语：智者千虑必有一失，愚者千虑必有一得' },
+  { idiom: '妇人之仁', person: 'hanxin', note: '韩信评项羽，不能任贤授能', year: -206 },
+  { idiom: '独当一面', person: 'hanxin', note: '张良荐韩信可独当一面', year: -205 },
+  { idiom: '愚者千虑', person: 'hanxin', note: '广武君语：智者千虑必有一失，愚者千虑必有一得', year: -204 },
 
   // 项羽 (Xiang Yu)
   { idiom: '破釜沉舟', person: 'xiangyu', note: '巨鹿之战破釜沉舟，以示死战', year: -207 },
@@ -53,7 +53,6 @@ window.PERSON_IDIOMS = [
   { idiom: '人为刀俎我为鱼肉', person: 'liubang', note: '鸿门宴樊哙语', year: -206 },
 
   // 其他名将/名士
-  { idiom: '背城借一', person: 'hanxin', note: '背城决一死战' },
   { idiom: '闻鸡起舞', person: 'zuti', note: '祖逖与刘琨闻鸡起舞' },
   { idiom: '中流击楫', person: 'zuti', note: '祖逖北伐渡江击楫而誓', year: 313 },
   { idiom: '枕戈待旦', person: 'liukun', note: '刘琨与祖逖共勉，枕戈待旦' },
